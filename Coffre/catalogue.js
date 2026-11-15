@@ -151,5 +151,14 @@ window.COFFRE_CATALOGUE = [
     "nom": "TP_1_9_reponses.pdf",
     "type": "application/pdf",
     "taille": 136823
+  },
+  {
+    "id": "dm4-ondes-bts2",
+    "titre": "DM 4 : La course à la milliseconde (ondes)",
+    "niveau": "BTS2",
+    "date": "",
+    "nom": "DM4_Ondes_BTS2_corrige.pdf",
+    "type": "application/pdf",
+    "taille": 244568
   }
 ];
