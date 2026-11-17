@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" width="420" height="80" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Système entrée-sortie : la tension PWM e(t) commande la vitesse s(t) du ventilateur">
+<rect id="fond-blanc" x="0" y="0" width="420" height="80" fill="#ffffff"/>
+<text x="2.0" y="36.0" font-size="16" fill="#111" font-weight="bold">Entrée <tspan font-style="italic">e(t)</tspan></text>
+<text x="2.0" y="56.0" font-size="13" fill="#1f6f8b">tension PWM</text>
+<line x1="100.0" y1="40.0" x2="133.0" y2="40.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="140.0,40.0 133.0,43.8 133.0,36.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="142.0" y="12.0" width="126.0" height="56.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="205.0" y="38.0" font-size="15" text-anchor="middle" fill="#111">Système</text>
+<text x="205.0" y="54.0" font-size="13" text-anchor="middle" fill="#777">ventilateur</text>
+<line x1="268.0" y1="40.0" x2="301.0" y2="40.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="308.0,40.0 301.0,43.8 301.0,36.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="314.0" y="36.0" font-size="16" fill="#111" font-weight="bold">Sortie <tspan font-style="italic">s(t)</tspan></text>
+<text x="314.0" y="56.0" font-size="13" fill="#1f6f8b">vitesse</text>
+</svg>

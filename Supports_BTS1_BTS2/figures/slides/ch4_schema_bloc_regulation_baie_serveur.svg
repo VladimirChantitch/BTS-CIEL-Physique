@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 205" width="900" height="205" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Schéma-bloc d'une régulation de température de baie serveur">
+<rect id="fond-blanc" x="0" y="0" width="900" height="205" fill="#ffffff"/>
+<!-- Consigne -->
+<text x="4.0" y="58.0" font-size="16" fill="#111" font-weight="bold">Consigne</text>
+<text x="4.0" y="78.0" font-size="14" fill="#1f6f8b">25 °C</text>
+<line x1="78.0" y1="62.0" x2="102.0" y2="62.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="109.0,62.0 102.0,65.8 102.0,58.2" fill="#111" stroke="#111" stroke-width="1"/>
+<!-- Comparateur -->
+<circle cx="128.0" cy="62.0" r="18.0" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<line x1="115.3" y1="49.3" x2="140.7" y2="74.7" stroke="#111" stroke-width="1.1"/>
+<line x1="140.7" y1="49.3" x2="115.3" y2="74.7" stroke="#111" stroke-width="1.1"/>
+<text x="102.0" y="50.0" font-size="15" fill="#111" font-weight="bold">+</text>
+<text x="136.0" y="96.0" font-size="17" fill="#111" font-weight="bold">−</text>
+<text x="128.0" y="36.0" font-size="13" text-anchor="middle" fill="#777">comparateur</text>
+<line x1="146.0" y1="62.0" x2="179.0" y2="62.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="186.0,62.0 179.0,65.8 179.0,58.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="166.0" y="55.0" font-size="13" text-anchor="middle" fill="#d9480f">écart</text>
+<!-- Chaine directe -->
+<rect x="188.0" y="40.0" width="128.0" height="44.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="252.0" y="67.0" font-size="15" text-anchor="middle" fill="#111">Correcteur</text>
+<text x="252.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f6f8b">contrôleur de la baie</text>
+<line x1="316.0" y1="62.0" x2="343.0" y2="62.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="350.0,62.0 343.0,65.8 343.0,58.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="352.0" y="40.0" width="128.0" height="44.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="416.0" y="67.0" font-size="15" text-anchor="middle" fill="#111">Actionneur</text>
+<text x="416.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f6f8b">ventilateurs PWM</text>
+<line x1="480.0" y1="62.0" x2="507.0" y2="62.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="514.0,62.0 507.0,65.8 507.0,58.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="516.0" y="40.0" width="128.0" height="44.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="580.0" y="67.0" font-size="15" text-anchor="middle" fill="#111">Système</text>
+<text x="580.0" y="102.0" font-size="13" text-anchor="middle" fill="#1f6f8b">air de la baie serveur</text>
+<!-- Perturbation -->
+<line x1="580.0" y1="4.0" x2="580.0" y2="31.0" stroke="#45700f" stroke-width="1.8"/>
+<polygon points="580.0,38.0 576.2,31.0 583.8,31.0" fill="#45700f" stroke="#45700f" stroke-width="1"/>
+<text x="590.0" y="16.0" font-size="13" fill="#45700f">perturbation (porte ouverte, charge CPU)</text>
+<!-- Sortie -->
+<line x1="644.0" y1="62.0" x2="761.0" y2="62.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="768.0,62.0 761.0,65.8 761.0,58.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="774.0" y="58.0" font-size="16" fill="#111" font-weight="bold">Sortie</text>
+<text x="774.0" y="78.0" font-size="13" fill="#1f6f8b">température réelle</text>
+<!-- Boucle de retour -->
+<circle cx="735.0" cy="62.0" r="3.5" fill="#111" stroke="none" stroke-width="1.4"/>
+<polyline points="735.0,62.0 735.0,168.0 482.0,168.0" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="482.0,168.0 489.0,164.2 489.0,171.8" fill="#1f6f8b" stroke="#1f6f8b" stroke-width="1"/>
+<rect x="352.0" y="146.0" width="128.0" height="44.0" rx="6" fill="#e8f0f3" stroke="#1f6f8b" stroke-width="1.6"/>
+<text x="416.0" y="173.0" font-size="15" text-anchor="middle" fill="#111">Capteur</text>
+<text x="608.0" y="188.0" font-size="13" text-anchor="middle" fill="#1f6f8b">sonde de température</text>
+<polyline points="352.0,168.0 128.0,168.0 128.0,82.0" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="128.0,80.0 131.8,87.0 124.2,87.0" fill="#1f6f8b" stroke="#1f6f8b" stroke-width="1"/>
+<text x="240.0" y="160.0" font-size="13" text-anchor="middle" fill="#1f6f8b">mesure (retour)</text>
+</svg>

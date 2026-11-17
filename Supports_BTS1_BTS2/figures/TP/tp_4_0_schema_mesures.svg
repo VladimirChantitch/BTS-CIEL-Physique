@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Schéma des mesures du TP 4.0. À gauche, voltmètre en dérivation aux bornes de la LED D1 : borne VΩ côté anode, borne COM côté cathode. À droite, ampèremètre en série à la place du fil qui relie la cathode à GND : borne mA côté cathode, borne COM côté GND.">
+  <!-- Fichier produit par Outils/figures-arduino/generer_figures_arduino.py -->
+  <rect id="fond-blanc" x="0" y="0" width="720" height="380" fill="#ffffff"/>
+
+  <!-- Séparation des deux montages -->
+  <g>
+    <line x1="362" y1="20" x2="362" y2="360" stroke="#bdbdbd" stroke-width="1" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- Montage : mesurer une tension -->
+  <g>
+    <text x="180" y="30" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">Mesurer une tension</text>
+    <text x="180" y="48" font-size="11" fill="#444444" text-anchor="middle">voltmètre en dérivation, aux bornes du dipôle</text>
+    <text x="180" y="366" font-size="11" fill="#444444" font-style="italic" text-anchor="middle">sélecteur sur DCV, calibre 20 V</text>
+    <polyline points="150,82 150,100" stroke="#ef6c00" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="150,160 150,192" stroke="#c2185b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="150,242 150,300" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="150,176 250,176 250,202" stroke="#c2185b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="250,238 250,272 150,272" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="150" cy="176" r="4" fill="#c2185b"/>
+    <circle cx="150" cy="272" r="4" fill="#222222"/>
+    <circle cx="150" cy="78" r="4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="138" y="82" font-size="12" font-weight="bold" fill="#ef6c00" text-anchor="end">D9</text>
+    <line x1="150" y1="100" x2="150" y2="112" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="150" y1="148" x2="150" y2="160" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="156,112 144,112 144,148 156,148" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="134" y="127" font-size="12" fill="#000000" font-weight="bold" text-anchor="end">R1</text>
+    <text x="134" y="141" font-size="11" fill="#333333" text-anchor="end">220 Ω</text>
+    <line x1="150" y1="192" x2="150" y2="209" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="150" y1="225" x2="150" y2="242" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="159,209 141,209 150,225" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="160" y1="225" x2="140" y2="225" stroke="#000000" stroke-width="2.5"/>
+    <line x1="162" y1="218" x2="168.36" y2="212.8" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="173,209 170.07,214.89 166.65,210.71" fill="#000000"/>
+    <line x1="162" y1="226" x2="168.36" y2="220.8" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="173,217 170.07,222.89 166.65,218.71" fill="#000000"/>
+    <text x="180" y="222" font-size="12" fill="#000000" font-weight="bold" text-anchor="start">D1</text>
+    <line x1="139" y1="300" x2="161" y2="300" stroke="#000000" stroke-width="2"/>
+    <line x1="143" y1="305" x2="157" y2="305" stroke="#000000" stroke-width="2"/>
+    <line x1="147" y1="310" x2="153" y2="310" stroke="#000000" stroke-width="2"/>
+    <circle cx="250" cy="220" r="18" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="250" y="226" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">V</text>
+    <circle cx="250" cy="202" r="3.2" fill="#d32f2f"/>
+    <text x="260" y="206" font-size="10.5" fill="#d32f2f" font-weight="bold">borne VΩ</text>
+    <circle cx="250" cy="238" r="3.2" fill="#222222"/>
+    <text x="260" y="242" font-size="10.5" fill="#222222" font-weight="bold">borne COM</text>
+    <line x1="120" y1="240" x2="120" y2="202" stroke="#000000" stroke-width="1.6"/>
+    <polygon points="120,194 123.6,202 116.4,202" fill="#000000"/>
+    <text x="112" y="222" font-size="13" font-weight="bold" font-style="italic" fill="#000000" text-anchor="end">U<tspan font-size="9.75" dy="3">LED</tspan></text>
+  </g>
+
+  <!-- Montage : mesurer une intensité -->
+  <g>
+    <text x="542" y="30" font-size="14" font-weight="bold" fill="#222222" text-anchor="middle">Mesurer une intensité</text>
+    <text x="542" y="48" font-size="11" fill="#444444" text-anchor="middle">ampèremètre en série, à la place d'un fil</text>
+    <text x="542" y="366" font-size="11" fill="#444444" font-style="italic" text-anchor="middle">sélecteur sur DCA, calibre 200 mA</text>
+    <polyline points="512,82 512,100" stroke="#ef6c00" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="512,160 512,192" stroke="#c2185b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="512,242 512,262" stroke="#607d8b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="512,298 512,318" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="512" cy="78" r="4" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="500" y="82" font-size="12" font-weight="bold" fill="#ef6c00" text-anchor="end">D9</text>
+    <line x1="512" y1="100" x2="512" y2="112" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="512" y1="148" x2="512" y2="160" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="518,112 506,112 506,148 518,148" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="496" y="127" font-size="12" fill="#000000" font-weight="bold" text-anchor="end">R1</text>
+    <text x="496" y="141" font-size="11" fill="#333333" text-anchor="end">220 Ω</text>
+    <line x1="512" y1="192" x2="512" y2="209" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="512" y1="225" x2="512" y2="242" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="521,209 503,209 512,225" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="522" y1="225" x2="502" y2="225" stroke="#000000" stroke-width="2.5"/>
+    <line x1="524" y1="218" x2="530.36" y2="212.8" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="535,209 532.07,214.89 528.65,210.71" fill="#000000"/>
+    <line x1="524" y1="226" x2="530.36" y2="220.8" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="535,217 532.07,222.89 528.65,218.71" fill="#000000"/>
+    <text x="542" y="222" font-size="12" fill="#000000" font-weight="bold" text-anchor="start">D1</text>
+    <line x1="501" y1="318" x2="523" y2="318" stroke="#000000" stroke-width="2"/>
+    <line x1="505" y1="323" x2="519" y2="323" stroke="#000000" stroke-width="2"/>
+    <line x1="509" y1="328" x2="515" y2="328" stroke="#000000" stroke-width="2"/>
+    <circle cx="512" cy="280" r="18" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="512" y="286" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">A</text>
+    <circle cx="512" cy="262" r="3.2" fill="#d32f2f"/>
+    <text x="522" y="266" font-size="10.5" fill="#d32f2f" font-weight="bold">borne mA</text>
+    <circle cx="512" cy="298" r="3.2" fill="#222222"/>
+    <text x="522" y="302" font-size="10.5" fill="#222222" font-weight="bold">borne COM</text>
+    <polygon points="512,183 507,173 517,173" fill="#000000"/>
+    <text x="523" y="182" font-size="13" font-weight="bold" font-style="italic" fill="#000000">I</text>
+  </g>
+</svg>

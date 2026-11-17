@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 70" width="480" height="70" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Boucle ouverte : commande, actionneur, système, sortie">
+<rect id="fond-blanc" x="0" y="0" width="480" height="70" fill="#ffffff"/>
+<text x="2.0" y="40.0" font-size="15" fill="#111">Commande</text>
+<line x1="82.0" y1="35.0" x2="117.0" y2="35.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="124.0,35.0 117.0,38.8 117.0,31.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="126.0" y="13.0" width="116.0" height="44.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="184.0" y="40.0" font-size="15" text-anchor="middle" fill="#111">Actionneur</text>
+<line x1="242.0" y1="35.0" x2="275.0" y2="35.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="282.0,35.0 275.0,38.8 275.0,31.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="284.0" y="13.0" width="100.0" height="44.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="334.0" y="40.0" font-size="15" text-anchor="middle" fill="#111">Système</text>
+<line x1="384.0" y1="35.0" x2="417.0" y2="35.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="424.0,35.0 417.0,38.8 417.0,31.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="428.0" y="40.0" font-size="15" fill="#111">Sortie</text>
+</svg>

@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 482" width="790" height="482" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Schéma de câblage du TP 4.0 : la broche D9 de la carte Arduino Uno alimente la LED rouge D1 à travers la résistance R1 de 220 ohms ; la cathode de la LED est reliée à GND ; l'entrée A0 est reliée à D9 pour mesurer sa tension. La photorésistance RL, éclairée par la LED et par la lumière de la salle, forme avec R2 de 1 kilohm un diviseur entre 5V et GND dont le point milieu est relié à A1.">
+  <!-- Fichier produit par Outils/figures-arduino/generer_figures_arduino.py -->
+  <rect id="fond-blanc" x="0" y="0" width="790" height="482" fill="#ffffff"/>
+
+  <!-- Fils (couleur par équipotentielle) -->
+  <g>
+    <polyline points="290,270 340,270" stroke="#ef6c00" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="50,190 30,190 30,444 318,444 318,270" stroke="#1565c0" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="420,270 540,270 540,300" stroke="#c2185b" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="540,350 540,386" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="170,400 170,414" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="303" y="263" font-size="11" fill="#ef6c00" font-weight="bold" text-anchor="middle">D9</text>
+    <text x="170" y="437" font-size="11" fill="#1565c0" font-weight="bold" text-anchor="middle">A0 mesure la tension de D9</text>
+    <circle cx="318" cy="270" r="4" fill="#ef6c00"/>
+    <polyline points="170,40 170,26 670,26 670,250" stroke="#d32f2f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="200" y="20" font-size="11" fill="#d32f2f" font-weight="bold" text-anchor="middle">5V</text>
+    <polyline points="670,330 670,360" stroke="#7b1fa2" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="670,420 670,438" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="50,210 18,210 18,466 735,466 735,346 670,346" stroke="#7b1fa2" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="702.5" y="339" font-size="11" fill="#7b1fa2" font-weight="bold" text-anchor="middle">A1</text>
+    <circle cx="670" cy="346" r="4" fill="#7b1fa2"/>
+  </g>
+
+  <!-- Carte Arduino Uno (Rev3) : broches grises, extrémité verte = broche utilisée -->
+  <g>
+    <rect x="70" y="60" width="200" height="320" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+    <line x1="270" y1="90" x2="290" y2="90" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="94" font-size="11" fill="#444444" text-anchor="end">D0 RX</text>
+    <line x1="270" y1="110" x2="290" y2="110" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="114" font-size="11" fill="#444444" text-anchor="end">D1 TX</text>
+    <line x1="270" y1="130" x2="290" y2="130" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="134" font-size="11" fill="#444444" text-anchor="end">D2</text>
+    <line x1="270" y1="150" x2="290" y2="150" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="154" font-size="11" fill="#444444" text-anchor="end">D3 PWM</text>
+    <line x1="270" y1="170" x2="290" y2="170" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="174" font-size="11" fill="#444444" text-anchor="end">D4</text>
+    <line x1="270" y1="190" x2="290" y2="190" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="194" font-size="11" fill="#444444" text-anchor="end">D5 PWM</text>
+    <line x1="270" y1="210" x2="290" y2="210" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="214" font-size="11" fill="#444444" text-anchor="end">D6 PWM</text>
+    <line x1="270" y1="230" x2="290" y2="230" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="234" font-size="11" fill="#444444" text-anchor="end">D7</text>
+    <line x1="270" y1="250" x2="290" y2="250" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="254" font-size="11" fill="#444444" text-anchor="end">D8</text>
+    <line x1="270" y1="270" x2="290" y2="270" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="283" y1="270" x2="290" y2="270" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="264" y="274" font-size="11" fill="#444444" text-anchor="end">D9 PWM</text>
+    <line x1="270" y1="290" x2="290" y2="290" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="294" font-size="11" fill="#444444" text-anchor="end">D10 PWM</text>
+    <line x1="270" y1="310" x2="290" y2="310" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="314" font-size="11" fill="#444444" text-anchor="end">D11 PWM</text>
+    <line x1="270" y1="330" x2="290" y2="330" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="334" font-size="11" fill="#444444" text-anchor="end">D12</text>
+    <line x1="270" y1="350" x2="290" y2="350" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="354" font-size="11" fill="#444444" text-anchor="end">D13</text>
+    <line x1="70" y1="90" x2="50" y2="90" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="94" font-size="11" fill="#444444">RESET</text>
+    <line x1="70" y1="130" x2="50" y2="130" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="134" font-size="11" fill="#444444">AREF</text>
+    <line x1="70" y1="150" x2="50" y2="150" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="154" font-size="11" fill="#444444">IOREF</text>
+    <line x1="70" y1="190" x2="50" y2="190" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="57" y1="190" x2="50" y2="190" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="76" y="194" font-size="11" fill="#444444">A0</text>
+    <line x1="70" y1="210" x2="50" y2="210" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="57" y1="210" x2="50" y2="210" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="76" y="214" font-size="11" fill="#444444">A1</text>
+    <line x1="70" y1="230" x2="50" y2="230" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="234" font-size="11" fill="#444444">A2</text>
+    <line x1="70" y1="250" x2="50" y2="250" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="254" font-size="11" fill="#444444">A3</text>
+    <line x1="70" y1="270" x2="50" y2="270" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="274" font-size="11" fill="#444444">A4</text>
+    <line x1="70" y1="290" x2="50" y2="290" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="294" font-size="11" fill="#444444">A5</text>
+    <line x1="140" y1="60" x2="140" y2="40" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="144" y="66" font-size="11" transform="rotate(-90 144 66)" fill="#444444" text-anchor="end">3V3</text>
+    <line x1="170" y1="60" x2="170" y2="40" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="170" y1="47" x2="170" y2="40" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="174" y="66" font-size="11" transform="rotate(-90 174 66)" fill="#444444" text-anchor="end">5V</text>
+    <line x1="200" y1="60" x2="200" y2="40" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="204" y="66" font-size="11" transform="rotate(-90 204 66)" fill="#444444" text-anchor="end">VIN</text>
+    <line x1="170" y1="380" x2="170" y2="400" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="170" y1="393" x2="170" y2="400" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="170" y="372" font-size="11" fill="#444444" text-anchor="middle">GND</text>
+    <text x="170" y="214" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle">Arduino Uno</text>
+    <text x="170" y="231" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle">(Rev3)</text>
+  </g>
+  <text x="460" y="220" font-size="12" fill="#7a7a7a" font-weight="bold" text-anchor="middle">LED de signalisation</text>
+  <line x1="320" y1="225" x2="600" y2="225" stroke="#bdbdbd" stroke-width="1"/>
+
+  <!-- R1 : résistance de protection 220 Ω -->
+  <g>
+    <line x1="340" y1="270" x2="362" y2="270" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="398" y1="270" x2="420" y2="270" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="362,264 362,276 398,276 398,264" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="380" y="256" font-size="12" font-weight="bold" fill="#000000" text-anchor="middle">R1</text>
+    <text x="380" y="293" font-size="11" fill="#333333" text-anchor="middle">220 Ω</text>
+  </g>
+
+  <!-- D1 : LED rouge (anode en haut, cathode en bas) -->
+  <g>
+    <line x1="540" y1="300" x2="540" y2="317" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="540" y1="333" x2="540" y2="350" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="549,317 531,317 540,333" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="550" y1="333" x2="530" y2="333" stroke="#000000" stroke-width="2.5"/>
+    <line x1="552" y1="326" x2="558.36" y2="320.8" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="563,317 560.07,322.89 556.65,318.71" fill="#000000"/>
+    <line x1="552" y1="334" x2="558.36" y2="328.8" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="563,325 560.07,330.89 556.65,326.71" fill="#000000"/>
+    <text x="522" y="322" font-size="12" fill="#000000" font-weight="bold" text-anchor="end">D1</text>
+    <text x="522" y="336" font-size="11" fill="#333333" text-anchor="end">LED rouge</text>
+  </g>
+  <text x="733" y="220" font-size="12" fill="#7a7a7a" font-weight="bold" text-anchor="middle">Capteur de lumière</text>
+  <line x1="680" y1="225" x2="786" y2="225" stroke="#bdbdbd" stroke-width="1"/>
+
+  <!-- RL : photorésistance éclairée par D1 et par la salle ; R2 : 1 kΩ (diviseur, nœud A1) -->
+  <g>
+    <line x1="670" y1="250" x2="670" y2="272" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="670" y1="308" x2="670" y2="330" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="676,272 664,272 664,308 676,308" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <line x1="640" y1="265" x2="654.86" y2="273.91" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="660,277 653.47,276.23 656.24,271.6" fill="#000000"/>
+    <line x1="640" y1="277" x2="654.86" y2="285.91" stroke="#000000" stroke-width="1.5"/>
+    <polygon points="660,289 653.47,288.23 656.24,283.6" fill="#000000"/>
+    <text x="684" y="286" font-size="12" fill="#000000" font-weight="bold" text-anchor="start">RL</text>
+    <text x="684" y="300" font-size="11" fill="#333333" text-anchor="start">photo-</text>
+    <text x="684" y="314" font-size="11" fill="#333333" text-anchor="start">résistance</text>
+    <line x1="670" y1="360" x2="670" y2="372" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="670" y1="408" x2="670" y2="420" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="676,372 664,372 664,408 676,408" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="684" y="388" font-size="12" fill="#000000" font-weight="bold" text-anchor="start">R2</text>
+    <text x="684" y="402" font-size="11" fill="#333333" text-anchor="start">1 kΩ</text>
+  </g>
+
+  <!-- Lumière de la LED reçue par la photorésistance -->
+  <g>
+    <line x1="578" y1="316" x2="616" y2="300" stroke="#e65100" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <line x1="610" y1="302.5" x2="622.64" y2="297.13" stroke="#e65100" stroke-width="1.8"/>
+    <polygon points="630,294 624.05,300.44 621.23,293.82" fill="#e65100"/>
+    <text x="606" y="348" font-size="11" fill="#e65100" font-style="italic" text-anchor="middle">lumière de la LED</text>
+  </g>
+
+  <!-- Lumière de la salle reçue elle aussi par la photorésistance -->
+  <g>
+    <circle cx="622" cy="196" r="6.5" fill="#ffd54f" stroke="#b8860b" stroke-width="1.2"/>
+    <line x1="631" y1="196" x2="635" y2="196" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="628.36" y1="202.36" x2="631.19" y2="205.19" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="622" y1="205" x2="622" y2="209" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="615.64" y1="202.36" x2="612.81" y2="205.19" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="613" y1="196" x2="609" y2="196" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="615.64" y1="189.64" x2="612.81" y2="186.81" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="622" y1="187" x2="622" y2="183" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="628.36" y1="189.64" x2="631.19" y2="186.81" stroke="#b8860b" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="630" y1="212" x2="646" y2="248" stroke="#b8860b" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <line x1="643" y1="242" x2="648.72" y2="254.7" stroke="#b8860b" stroke-width="1.8"/>
+    <polygon points="652,262 645.43,256.18 652,253.23" fill="#b8860b"/>
+    <text x="604" y="200" font-size="11" fill="#b8860b" font-style="italic" text-anchor="end">lumière de la salle</text>
+  </g>
+
+  <!-- Masses -->
+  <g>
+    <line x1="529" y1="386" x2="551" y2="386" stroke="#000000" stroke-width="2"/>
+    <line x1="533" y1="391" x2="547" y2="391" stroke="#000000" stroke-width="2"/>
+    <line x1="537" y1="396" x2="543" y2="396" stroke="#000000" stroke-width="2"/>
+    <line x1="159" y1="414" x2="181" y2="414" stroke="#000000" stroke-width="2"/>
+    <line x1="163" y1="419" x2="177" y2="419" stroke="#000000" stroke-width="2"/>
+    <line x1="167" y1="424" x2="173" y2="424" stroke="#000000" stroke-width="2"/>
+    <line x1="659" y1="438" x2="681" y2="438" stroke="#000000" stroke-width="2"/>
+    <line x1="663" y1="443" x2="677" y2="443" stroke="#000000" stroke-width="2"/>
+    <line x1="667" y1="448" x2="673" y2="448" stroke="#000000" stroke-width="2"/>
+  </g>
+</svg>

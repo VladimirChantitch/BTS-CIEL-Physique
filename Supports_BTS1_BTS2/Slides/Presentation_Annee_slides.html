@@ -213,12 +213,18 @@
 <script>
 (function(){
   // Niveaux : chaque <section> porte data-niveau="bts1", "bts2" ou "bts1 bts2" (absent = les deux).
-  // Touches 1 / 2 / 0 : n'afficher que les slides BTS1, que les slides BTS2, ou toutes.
+  // Touches 1 / 2 / 0 : n'afficher que les slides BTS1, que les slides BTS2, ou toutes, sans les slides bonus.
+  // Touche 3 : toutes les slides, bonus compris. Une slide est bonus si son surtitre (avant le titre)
+  // contient « · BONUS », ou si sa <section> porte l'attribut data-bonus.
   var all=Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var notes=document.getElementById('notes'),counter=document.getElementById('counter'),modeLbl=document.getElementById('mode');
   var mode='0';try{mode=localStorage.getItem('deck-niveau')||'0';}catch(e){}
   var niveaux=function(el){var s=el.querySelector('section');return ((s&&s.getAttribute('data-niveau'))||'bts1 bts2').split(/\s+/);};
   var COULEUR={bts1:'#d9480f',bts2:'#1f6f8b'};
+  var estBonus=function(el){var s=el.querySelector('section');if(!s)return false;if(s.hasAttribute('data-bonus'))return true;
+    var h=s.querySelector('h1,h2');return Array.prototype.some.call(s.querySelectorAll('p'),function(p){
+      return (!h||(p.compareDocumentPosition(h)&Node.DOCUMENT_POSITION_FOLLOWING))&&/·\s*BONUS\b/.test(p.textContent);});};
+  var aDesBonus=all.some(estBonus);
   all.forEach(function(el){
     var s=el.querySelector('section');if(!s)return;
     var b=document.createElement('div');b.className='niveau-badge';
@@ -228,11 +234,15 @@
       p.style.cssText='font:600 22px Inter,Arial,sans-serif;letter-spacing:2px;color:#fff;background:'+COULEUR[n]+';padding:6px 16px;border-radius:999px';
       b.appendChild(p);
     });
+    if(estBonus(el)){var q=document.createElement('span');q.textContent='BONUS';
+      q.style.cssText='font:600 22px Inter,Arial,sans-serif;letter-spacing:2px;color:#fff;background:#17212b;padding:6px 16px;border-radius:999px';
+      b.appendChild(q);}
     s.appendChild(b);
   });
   var slides=[],i=0;
-  function filtrer(){slides=all.filter(function(el){return mode==='0'||niveaux(el).indexOf('bts'+mode)>=0;});
-    modeLbl.textContent=mode==='0'?'Toutes les slides':'Mode BTS'+mode;
+  function filtrer(){if(mode==='3'&&!aDesBonus)mode='0';
+    slides=all.filter(function(el){return (mode==='3'||!estBonus(el))&&(mode==='0'||mode==='3'||niveaux(el).indexOf('bts'+mode)>=0);});
+    modeLbl.textContent=mode==='3'?'Toutes les slides + bonus':mode==='0'?(aDesBonus?'Toutes les slides (sans bonus)':'Toutes les slides'):'Mode BTS'+mode+(aDesBonus?' (sans bonus)':'');
     slides.forEach(function(el,k){var f=el.querySelector('.sd-footer');
       if(f)f.textContent=f.textContent.replace(/\d+ \/ \d+\s*$/,(k+1)+' / '+slides.length);});}
   function fit(){var s=Math.min(innerWidth/1920,(innerHeight-40)/1080);all.forEach(function(el){el.style.transform='scale('+s+')';});}
@@ -248,14 +258,14 @@
     if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')show(i+1);
     else if(e.key==='ArrowLeft'||e.key==='PageUp')show(i-1);
     else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
-    else if(e.key==='0'||e.key==='1'||e.key==='2')changerMode(e.key);
+    else if(e.key==='0'||e.key==='1'||e.key==='2'||e.key==='3')changerMode(e.key);
     else if(e.key.toLowerCase()==='n')notes.classList.toggle('show');
     else if(e.key.toLowerCase()==='f')toggleFs();
   });
   document.getElementById('stage').addEventListener('click',function(e){show(e.clientX>innerWidth/2?i+1:i-1);});
   document.getElementById('prev').onclick=function(){show(i-1);};
   document.getElementById('next').onclick=function(){show(i+1);};
-  modeLbl.onclick=function(){changerMode(mode==='0'?'1':mode==='1'?'2':'0');};
+  modeLbl.onclick=function(){changerMode(mode==='0'?'1':mode==='1'?'2':(mode==='2'&&aDesBonus)?'3':'0');};
   function toggleFs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}
   document.getElementById('fs').onclick=toggleFs;
   filtrer();

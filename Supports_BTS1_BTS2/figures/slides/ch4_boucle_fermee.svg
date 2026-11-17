@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 84" width="480" height="84" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Boucle fermée : la sortie est mesurée par un capteur et comparée à la consigne">
+<rect id="fond-blanc" x="0" y="0" width="480" height="84" fill="#ffffff"/>
+<text x="2.0" y="33.0" font-size="15" fill="#111">Consigne</text>
+<line x1="68.0" y1="28.0" x2="85.0" y2="28.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="92.0,28.0 85.0,31.8 85.0,24.2" fill="#111" stroke="#111" stroke-width="1"/>
+<circle cx="106.0" cy="28.0" r="13.0" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<line x1="96.8" y1="18.8" x2="115.2" y2="37.2" stroke="#111" stroke-width="1.1"/>
+<line x1="115.2" y1="18.8" x2="96.8" y2="37.2" stroke="#111" stroke-width="1.1"/>
+<text x="84.0" y="20.0" font-size="14" fill="#111" font-weight="bold">+</text>
+<text x="112.0" y="56.0" font-size="16" fill="#111" font-weight="bold">−</text>
+<line x1="119.0" y1="28.0" x2="143.0" y2="28.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="150.0,28.0 143.0,31.8 143.0,24.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="152.0" y="7.0" width="110.0" height="42.0" rx="6" fill="#e8f0f3" stroke="#1f6f8b" stroke-width="1.6"/>
+<text x="207.0" y="33.0" font-size="15" text-anchor="middle" fill="#111">Actionneur</text>
+<line x1="262.0" y1="28.0" x2="281.0" y2="28.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="288.0,28.0 281.0,31.8 281.0,24.2" fill="#111" stroke="#111" stroke-width="1"/>
+<rect x="290.0" y="7.0" width="96.0" height="42.0" rx="6" fill="#e8f0f3" stroke="#1f6f8b" stroke-width="1.6"/>
+<text x="338.0" y="33.0" font-size="15" text-anchor="middle" fill="#111">Système</text>
+<line x1="386.0" y1="28.0" x2="467.0" y2="28.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="474.0,28.0 467.0,31.8 467.0,24.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="432.0" y="20.0" font-size="14" text-anchor="middle" fill="#111">Sortie</text>
+<circle cx="440.0" cy="28.0" r="3.0" fill="#111" stroke="none" stroke-width="1.4"/>
+<polyline points="440.0,28.0 440.0,72.0 106.0,72.0 106.0,50.0" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="106.0,42.0 109.8,49.0 102.2,49.0" fill="#1f6f8b" stroke="#1f6f8b" stroke-width="1"/>
+<text x="270.0" y="66.0" font-size="13" text-anchor="middle" fill="#1f6f8b">mesure (capteur)</text>
+</svg>

@@ -1,0 +1,355 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 660" width="860" height="660" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Diagramme de câblage du TP 4.0 avec un multimètre en voltmètre (sélecteur sur DCV) : pointe rouge (borne V) sur la colonne de l'anode de la LED, pointe noire (borne COM) sur la colonne de la cathode.">
+  <!-- Fichier produit par Outils/figures-arduino/generer_figures_arduino.py -->
+  <rect id="fond-blanc" x="0" y="0" width="860" height="660" fill="#ffffff"/>
+  <defs>
+    <pattern id="trous" x="44" y="378" width="12" height="12" patternUnits="userSpaceOnUse"><rect x="3.5" y="3.5" width="5" height="5" rx="0.8" fill="#575757"/></pattern>
+    <pattern id="trous-alim" x="56" y="378" width="72" height="12" patternUnits="userSpaceOnUse"><path d="M3.5 3.5h5v5h-5z M15.5 3.5h5v5h-5z M27.5 3.5h5v5h-5z M39.5 3.5h5v5h-5z M51.5 3.5h5v5h-5z" fill="#575757"/></pattern>
+  </defs>
+
+  <!-- Plaque d'essai 830 points (63 colonnes, rangées a à j, lignes + et -) -->
+  <g>
+    <rect x="16" y="316" width="812" height="256" rx="6" fill="#e4e4e4" stroke="#bdbdbd" stroke-width="1.5"/>
+    <rect x="20" y="440" width="804" height="8" fill="#cfcfcf"/>
+    <line x1="46" y1="326" x2="798" y2="326" stroke="#e53935" stroke-width="2"/>
+    <line x1="46" y1="358" x2="798" y2="358" stroke="#1e63c8" stroke-width="2"/>
+    <text x="29" y="340.5" font-size="13" font-weight="bold" fill="#e53935" text-anchor="middle">+</text>
+    <text x="29" y="352.5" font-size="13" font-weight="bold" fill="#1e63c8" text-anchor="middle">−</text>
+    <text x="815" y="340.5" font-size="13" font-weight="bold" fill="#e53935" text-anchor="middle">+</text>
+    <text x="815" y="352.5" font-size="13" font-weight="bold" fill="#1e63c8" text-anchor="middle">−</text>
+    <rect x="56" y="330" width="720" height="24" fill="url(#trous-alim)"/>
+    <line x1="46" y1="530" x2="798" y2="530" stroke="#e53935" stroke-width="2"/>
+    <line x1="46" y1="562" x2="798" y2="562" stroke="#1e63c8" stroke-width="2"/>
+    <text x="29" y="544.5" font-size="13" font-weight="bold" fill="#e53935" text-anchor="middle">+</text>
+    <text x="29" y="556.5" font-size="13" font-weight="bold" fill="#1e63c8" text-anchor="middle">−</text>
+    <text x="815" y="544.5" font-size="13" font-weight="bold" fill="#e53935" text-anchor="middle">+</text>
+    <text x="815" y="556.5" font-size="13" font-weight="bold" fill="#1e63c8" text-anchor="middle">−</text>
+    <rect x="56" y="534" width="720" height="24" fill="url(#trous-alim)"/>
+    <rect x="44" y="378" width="756" height="60" fill="url(#trous)"/>
+    <rect x="44" y="450" width="756" height="60" fill="url(#trous)"/>
+    <text x="50" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">1</text>
+    <text x="50" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">1</text>
+    <text x="98" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">5</text>
+    <text x="98" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">5</text>
+    <text x="158" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">10</text>
+    <text x="158" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">10</text>
+    <text x="218" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">15</text>
+    <text x="218" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">15</text>
+    <text x="278" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">20</text>
+    <text x="278" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">20</text>
+    <text x="338" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">25</text>
+    <text x="338" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">25</text>
+    <text x="398" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">30</text>
+    <text x="398" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">30</text>
+    <text x="458" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">35</text>
+    <text x="458" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">35</text>
+    <text x="518" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">40</text>
+    <text x="518" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">40</text>
+    <text x="578" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">45</text>
+    <text x="578" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">45</text>
+    <text x="638" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">50</text>
+    <text x="638" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">50</text>
+    <text x="698" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">55</text>
+    <text x="698" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">55</text>
+    <text x="758" y="374" font-size="7.5" fill="#6d6d6d" text-anchor="middle">60</text>
+    <text x="758" y="520" font-size="7.5" fill="#6d6d6d" text-anchor="middle">60</text>
+    <text x="29" y="387" font-size="8" fill="#6d6d6d" text-anchor="middle">a</text>
+    <text x="815" y="387" font-size="8" fill="#6d6d6d" text-anchor="middle">a</text>
+    <text x="29" y="399" font-size="8" fill="#6d6d6d" text-anchor="middle">b</text>
+    <text x="815" y="399" font-size="8" fill="#6d6d6d" text-anchor="middle">b</text>
+    <text x="29" y="411" font-size="8" fill="#6d6d6d" text-anchor="middle">c</text>
+    <text x="815" y="411" font-size="8" fill="#6d6d6d" text-anchor="middle">c</text>
+    <text x="29" y="423" font-size="8" fill="#6d6d6d" text-anchor="middle">d</text>
+    <text x="815" y="423" font-size="8" fill="#6d6d6d" text-anchor="middle">d</text>
+    <text x="29" y="435" font-size="8" fill="#6d6d6d" text-anchor="middle">e</text>
+    <text x="815" y="435" font-size="8" fill="#6d6d6d" text-anchor="middle">e</text>
+    <text x="29" y="459" font-size="8" fill="#6d6d6d" text-anchor="middle">f</text>
+    <text x="815" y="459" font-size="8" fill="#6d6d6d" text-anchor="middle">f</text>
+    <text x="29" y="471" font-size="8" fill="#6d6d6d" text-anchor="middle">g</text>
+    <text x="815" y="471" font-size="8" fill="#6d6d6d" text-anchor="middle">g</text>
+    <text x="29" y="483" font-size="8" fill="#6d6d6d" text-anchor="middle">h</text>
+    <text x="815" y="483" font-size="8" fill="#6d6d6d" text-anchor="middle">h</text>
+    <text x="29" y="495" font-size="8" fill="#6d6d6d" text-anchor="middle">i</text>
+    <text x="815" y="495" font-size="8" fill="#6d6d6d" text-anchor="middle">i</text>
+    <text x="29" y="507" font-size="8" fill="#6d6d6d" text-anchor="middle">j</text>
+    <text x="815" y="507" font-size="8" fill="#6d6d6d" text-anchor="middle">j</text>
+  </g>
+
+  <!-- Carte Arduino Uno (Rev3) vue de dessus -->
+  <g>
+    <rect x="74" y="40" width="324" height="252" rx="9" fill="#0b3c7d" stroke="#06244d" stroke-width="1.5"/>
+    <!-- trous de fixation -->
+    <circle cx="146" cy="52" r="7.56" fill="#ffffff" stroke="#b8c4d6" stroke-width="2"/>
+    <circle cx="140" cy="280" r="7.56" fill="#ffffff" stroke="#b8c4d6" stroke-width="2"/>
+    <circle cx="386" cy="124" r="7.56" fill="#ffffff" stroke="#b8c4d6" stroke-width="2"/>
+    <circle cx="386" cy="256" r="7.56" fill="#ffffff" stroke="#b8c4d6" stroke-width="2"/>
+    <!-- prise USB-B (argentée) et jack d'alimentation (noir) -->
+    <rect x="44.24" y="74.96" width="77.01" height="57.64" rx="2" fill="#c9ced4" stroke="#6f7780" stroke-width="1.2"/>
+    <rect x="44.24" y="83.46" width="18.9" height="40.63" fill="#9aa2ab"/>
+    <line x1="83.45" y1="78.74" x2="83.45" y2="128.82" stroke="#8a929b" stroke-width="1"/>
+    <rect x="65.02" y="208.19" width="67.56" height="43.46" rx="2" fill="#1c1c1c" stroke="#000000" stroke-width="1"/>
+    <rect x="65.02" y="217.64" width="11.34" height="24.57" fill="#3d3d3d"/>
+    <!-- bouton reset -->
+    <rect x="91.01" y="44.25" width="28.35" height="28.35" rx="1.5" fill="#d5d5d5" stroke="#7a7a7a" stroke-width="1"/>
+    <circle cx="105.18" cy="58.43" r="8.5" fill="#5a5a5a"/>
+    <text x="125.02" y="88.19" font-size="6" fill="#ffffff">RESET</text>
+    <!-- condensateurs, régulateur, quartz -->
+    <circle cx="102.35" cy="168.5" r="14.17" fill="#b9bec4" stroke="#7d848c" stroke-width="1"/>
+    <circle cx="102.35" cy="168.5" r="7.56" fill="none" stroke="#8f969e" stroke-width="1"/>
+    <circle cx="135.42" cy="168.5" r="14.17" fill="#b9bec4" stroke="#7d848c" stroke-width="1"/>
+    <circle cx="135.42" cy="168.5" r="7.56" fill="none" stroke="#8f969e" stroke-width="1"/>
+    <rect x="147.23" y="214.8" width="25.98" height="28.35" fill="#2a2a2a" stroke="#000000" stroke-width="0.8"/>
+    <rect x="151.95" y="174.17" width="28.35" height="13.23" rx="6.61" fill="#d4d7db" stroke="#808890" stroke-width="0.8"/>
+    <!-- LED L, TX, RX et ON -->
+    <rect x="185.02" y="99.86" width="11.34" height="5" fill="#f2c200" stroke="#8a6d00" stroke-width="0.6"/>
+    <text x="181.72" y="104.56" font-size="6" fill="#ffffff" text-anchor="end">L</text>
+    <rect x="185.02" y="113.09" width="11.34" height="5" fill="#f2c200" stroke="#8a6d00" stroke-width="0.6"/>
+    <text x="181.72" y="117.79" font-size="6" fill="#ffffff" text-anchor="end">TX</text>
+    <rect x="185.02" y="126.32" width="11.34" height="5" fill="#f2c200" stroke="#8a6d00" stroke-width="0.6"/>
+    <text x="181.72" y="131.02" font-size="6" fill="#ffffff" text-anchor="end">RX</text>
+    <rect x="350.38" y="126.32" width="11.34" height="5" fill="#7cd67c" stroke="#2e7d32" stroke-width="0.6"/>
+    <text x="348.02" y="131.02" font-size="6" fill="#ffffff" text-anchor="end">ON</text>
+    <!-- connecteur ICSP -->
+    <rect x="369.58" y="153.22" width="6" height="6" fill="#1b1b1b"/>
+    <rect x="371.18" y="154.82" width="2.8" height="2.8" fill="#c8a640"/>
+    <rect x="369.58" y="165.22" width="6" height="6" fill="#1b1b1b"/>
+    <rect x="371.18" y="166.82" width="2.8" height="2.8" fill="#c8a640"/>
+    <rect x="369.58" y="177.22" width="6" height="6" fill="#1b1b1b"/>
+    <rect x="371.18" y="178.82" width="2.8" height="2.8" fill="#c8a640"/>
+    <rect x="381.58" y="153.22" width="6" height="6" fill="#1b1b1b"/>
+    <rect x="383.18" y="154.82" width="2.8" height="2.8" fill="#c8a640"/>
+    <rect x="381.58" y="165.22" width="6" height="6" fill="#1b1b1b"/>
+    <rect x="383.18" y="166.82" width="2.8" height="2.8" fill="#c8a640"/>
+    <rect x="381.58" y="177.22" width="6" height="6" fill="#1b1b1b"/>
+    <rect x="383.18" y="178.82" width="2.8" height="2.8" fill="#c8a640"/>
+    <!-- microcontrôleur ATmega328P (boîtier DIP 28 broches) -->
+    <rect x="208.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="208.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="220.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="220.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="232.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="232.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="244.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="244.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="256.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="256.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="268.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="268.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="280.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="280.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="292.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="292.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="304.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="304.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="316.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="316.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="328.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="328.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="340.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="340.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="352.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="352.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="364.19" y="194.3" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="364.19" y="233.7" width="4.4" height="3.5" fill="#c0c4c8"/>
+    <rect x="204.39" y="197.8" width="168.19" height="35.91" rx="1.5" fill="#1d1d1d" stroke="#000000" stroke-width="1"/>
+    <path d="M 204.39 210.75 A 5 5 0 0 1 204.39 220.75" fill="#3a3a3a"/>
+    <text x="288.49" y="218.75" font-size="8" fill="#d0d0d0" text-anchor="middle" letter-spacing="0.5">ATMEGA328P</text>
+    <text x="293.69" y="165.67" font-size="22" font-weight="bold" font-style="italic" fill="#ffffff" text-anchor="middle">UNO R3</text>
+    <!-- connecteurs femelles et sérigraphie des broches -->
+    <rect x="156.3" y="45.5" width="121" height="13" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
+    <rect x="160.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="165.1" y="61" font-size="6.5" transform="rotate(-90 165.1 61)" fill="#ffffff" text-anchor="end">SCL</text>
+    <rect x="172.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="177.1" y="61" font-size="6.5" transform="rotate(-90 177.1 61)" fill="#ffffff" text-anchor="end">SDA</text>
+    <rect x="184.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="189.1" y="61" font-size="6.5" transform="rotate(-90 189.1 61)" fill="#ffffff" text-anchor="end">AREF</text>
+    <rect x="196.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="201.1" y="61" font-size="6.5" transform="rotate(-90 201.1 61)" fill="#ffffff" text-anchor="end">GND</text>
+    <rect x="208.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="213.1" y="61" font-size="6.5" transform="rotate(-90 213.1 61)" fill="#ffffff" text-anchor="end">13</text>
+    <rect x="220.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="225.1" y="61" font-size="6.5" transform="rotate(-90 225.1 61)" fill="#ffffff" text-anchor="end">12</text>
+    <rect x="232.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="237.1" y="61" font-size="6.5" transform="rotate(-90 237.1 61)" fill="#ffffff" text-anchor="end">~11</text>
+    <rect x="244.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="249.1" y="61" font-size="6.5" transform="rotate(-90 249.1 61)" fill="#ffffff" text-anchor="end">~10</text>
+    <rect x="256.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="261.1" y="61" font-size="6.5" transform="rotate(-90 261.1 61)" fill="#ffffff" text-anchor="end">~9</text>
+    <rect x="268.2" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="273.1" y="61" font-size="6.5" transform="rotate(-90 273.1 61)" fill="#ffffff" text-anchor="end">8</text>
+    <rect x="283.5" y="45.5" width="97" height="13" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
+    <rect x="287.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="292.3" y="61" font-size="6.5" transform="rotate(-90 292.3 61)" fill="#ffffff" text-anchor="end">7</text>
+    <rect x="299.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="304.3" y="61" font-size="6.5" transform="rotate(-90 304.3 61)" fill="#ffffff" text-anchor="end">~6</text>
+    <rect x="311.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="316.3" y="61" font-size="6.5" transform="rotate(-90 316.3 61)" fill="#ffffff" text-anchor="end">~5</text>
+    <rect x="323.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="328.3" y="61" font-size="6.5" transform="rotate(-90 328.3 61)" fill="#ffffff" text-anchor="end">4</text>
+    <rect x="335.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="340.3" y="61" font-size="6.5" transform="rotate(-90 340.3 61)" fill="#ffffff" text-anchor="end">~3</text>
+    <rect x="347.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="352.3" y="61" font-size="6.5" transform="rotate(-90 352.3 61)" fill="#ffffff" text-anchor="end">2</text>
+    <rect x="359.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="364.3" y="61" font-size="6.5" transform="rotate(-90 364.3 61)" fill="#ffffff" text-anchor="end">1 TX</text>
+    <rect x="371.4" y="49.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="376.3" y="61" font-size="6.5" transform="rotate(-90 376.3 61)" fill="#ffffff" text-anchor="end">0 RX</text>
+    <rect x="199.5" y="273.5" width="97" height="13" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
+    <rect x="203.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <rect x="215.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="220.3" y="271" font-size="6.5" transform="rotate(-90 220.3 271)" fill="#ffffff">IOREF</text>
+    <rect x="227.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="232.3" y="271" font-size="6.5" transform="rotate(-90 232.3 271)" fill="#ffffff">RESET</text>
+    <rect x="239.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="244.3" y="271" font-size="6.5" transform="rotate(-90 244.3 271)" fill="#ffffff">3.3V</text>
+    <rect x="251.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="256.3" y="271" font-size="6.5" transform="rotate(-90 256.3 271)" fill="#ffffff">5V</text>
+    <rect x="263.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="268.3" y="271" font-size="6.5" transform="rotate(-90 268.3 271)" fill="#ffffff">GND</text>
+    <rect x="275.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="280.3" y="271" font-size="6.5" transform="rotate(-90 280.3 271)" fill="#ffffff">GND</text>
+    <rect x="287.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="292.3" y="271" font-size="6.5" transform="rotate(-90 292.3 271)" fill="#ffffff">VIN</text>
+    <rect x="307.5" y="273.5" width="73" height="13" fill="#1b1b1b" stroke="#000000" stroke-width="0.8"/>
+    <rect x="311.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="316.3" y="271" font-size="6.5" transform="rotate(-90 316.3 271)" fill="#ffffff">A0</text>
+    <rect x="323.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="328.3" y="271" font-size="6.5" transform="rotate(-90 328.3 271)" fill="#ffffff">A1</text>
+    <rect x="335.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="340.3" y="271" font-size="6.5" transform="rotate(-90 340.3 271)" fill="#ffffff">A2</text>
+    <rect x="347.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="352.3" y="271" font-size="6.5" transform="rotate(-90 352.3 271)" fill="#ffffff">A3</text>
+    <rect x="359.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="364.3" y="271" font-size="6.5" transform="rotate(-90 364.3 271)" fill="#ffffff">A4</text>
+    <rect x="371.4" y="277.4" width="5.2" height="5.2" fill="#000000" stroke="#5c5c5c" stroke-width="0.6"/>
+    <text x="376.3" y="271" font-size="6.5" transform="rotate(-90 376.3 271)" fill="#ffffff">A5</text>
+    <text x="268.41" y="83" font-size="7" fill="#ffffff" text-anchor="middle">DIGITAL (PWM ~)</text>
+    <text x="254" y="249" font-size="7" fill="#ffffff" text-anchor="middle">POWER</text>
+    <text x="344" y="249" font-size="7" fill="#ffffff" text-anchor="middle">ANALOG IN</text>
+  </g>
+
+  <!-- R1 : résistance 220 Ω (rouge rouge marron or) -->
+  <g>
+    <line x1="470" y1="396" x2="480" y2="396" stroke="#9a9a9a" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="508" y1="396" x2="518" y2="396" stroke="#9a9a9a" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="470" cy="396" r="1.7" fill="#6b6b6b"/>
+    <circle cx="518" cy="396" r="1.7" fill="#6b6b6b"/>
+    <ellipse cx="483.5" cy="396" rx="5.5" ry="5.3" fill="#e7cfa2" stroke="#a88a5c" stroke-width="0.8"/>
+    <ellipse cx="504.5" cy="396" rx="5.5" ry="5.3" fill="#e7cfa2" stroke="#a88a5c" stroke-width="0.8"/>
+    <rect x="483.5" y="392" width="21" height="8" fill="#e7cfa2"/>
+    <line x1="488.8" y1="392" x2="499.2" y2="392" stroke="#a88a5c" stroke-width="0.8"/>
+    <line x1="488.8" y1="400" x2="499.2" y2="400" stroke="#a88a5c" stroke-width="0.8"/>
+    <rect x="482.25" y="390.9" width="2.5" height="10.2" fill="#d32f2f"/>
+    <rect x="487.55" y="392.1" width="2.5" height="7.8" fill="#d32f2f"/>
+    <rect x="491.75" y="392.1" width="2.5" height="7.8" fill="#7b3f00"/>
+    <rect x="502.35" y="390.9" width="2.5" height="10.2" fill="#c9a227"/>
+  </g>
+
+  <!-- Fils de câblage (rouge 5V, noir GND, couleurs des signaux) -->
+  <g>
+    <!-- fil orange : ('carte', 'D9') -> (36, 'a') -->
+    <path d="M 258.8 52 L 258.8 30 Q 258.8 22 266.8 22 L 462 22 Q 470 22 470 30 L 470 384" stroke="#9b5600" stroke-width="6.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 258.8 52 L 258.8 30 Q 258.8 22 266.8 22 L 462 22 Q 470 22 470 30 L 470 384" stroke="#fb8c00" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="258.8" cy="52" r="1.9" fill="#703f00"/>
+    <circle cx="470" cy="384" r="1.9" fill="#703f00"/>
+    <!-- fil bleu : ('carte', 'A0') -> (36, 'e') -->
+    <path d="M 314 280 L 314 302 Q 314 310 322 310 L 396 310 Q 404 310 404 318 L 404 436 Q 404 444 412 444 L 464 444 Q 470 444 470 438 L 470 432" stroke="#12548d" stroke-width="6.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 314 280 L 314 302 Q 314 310 322 310 L 396 310 Q 404 310 404 318 L 404 436 Q 404 444 412 444 L 464 444 Q 470 444 470 438 L 470 432" stroke="#1e88e5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="314" cy="280" r="1.9" fill="#0d3d67"/>
+    <circle cx="470" cy="432" r="1.9" fill="#0d3d67"/>
+    <!-- fil noir : ('carte', 'GND.2') -> (20, 'H-') -->
+    <path d="M 278 280 L 278 348" stroke="#1a1a1a" stroke-width="6.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 278 280 L 278 348" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="278" cy="280" r="1.9" fill="#131313"/>
+    <circle cx="278" cy="348" r="1.9" fill="#131313"/>
+    <!-- fil noir : (41, 'a') -> (41, 'H-') -->
+    <path d="M 530 384 L 530 348" stroke="#1a1a1a" stroke-width="6.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 530 384 L 530 348" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="530" cy="384" r="1.9" fill="#131313"/>
+    <circle cx="530" cy="348" r="1.9" fill="#131313"/>
+  </g>
+
+  <!-- D1 : LED rouge, anode (patte longue) côté R1 -->
+  <g>
+    <polyline points="521,420 521,424 514,428 518,432" fill="none" stroke-linejoin="round" stroke="#9a9a9a" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="527" y1="420" x2="530" y2="432" stroke="#9a9a9a" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="518" cy="432" r="1.7" fill="#6b6b6b"/>
+    <circle cx="530" cy="432" r="1.7" fill="#6b6b6b"/>
+    <rect x="515" y="416.5" width="16" height="3.5" rx="1" fill="#c62828" stroke="#8e0000" stroke-width="0.8"/>
+    <path d="M 517 416.5 L 517 405 A 7 7 0 0 1 531 405 L 531 416.5 Z" fill="#e53935" stroke="#9b1111" stroke-width="0.9"/>
+    <ellipse cx="521" cy="405" rx="1.8" ry="4" fill="#ffffff" opacity="0.55"/>
+    <text x="509" y="430" font-size="11" font-weight="bold" fill="#b71c1c" text-anchor="middle">+</text>
+  </g>
+
+  <!-- XV : multimètre en voltmètre aux bornes de D1 -->
+  <g>
+    <rect x="668" y="30" width="150" height="232" rx="16" fill="#f6b400" stroke="#a87800" stroke-width="1.5"/>
+    <rect x="677" y="39" width="132" height="214" rx="9" fill="#3d4148" stroke="#23262b" stroke-width="1"/>
+    <!-- afficheur (segments éteints) et unité -->
+    <rect x="687" y="49" width="112" height="46" rx="3" fill="#c9d4bd" stroke="#8e9a82" stroke-width="1"/>
+    <text x="730" y="83" font-size="26" font-family="Courier New, monospace" font-weight="bold" fill="#b3bea6" text-anchor="middle">88.88</text>
+    <text x="793" y="86" font-size="13" font-weight="bold" fill="#222222" text-anchor="end">V</text>
+    <text x="743" y="111" font-size="8" fill="#cfd3d8" text-anchor="middle" letter-spacing="1">MULTIMÈTRE</text>
+    <!-- sélecteur rotatif, positionné sur DCV -->
+    <line x1="743" y1="134" x2="743" y2="129" stroke="#d0d4da" stroke-width="1.5"/>
+    <text x="743" y="120" font-size="9" text-anchor="middle" font-weight="bold" fill="#c3c8cf">OFF</text>
+    <line x1="769.29" y1="148.57" x2="773.53" y2="145.92" stroke="#d0d4da" stroke-width="1.5"/>
+    <text x="784.55" y="143.03" font-size="10" text-anchor="middle" font-weight="bold" fill="#ffe14d">DCV</text>
+    <line x1="769.29" y1="181.43" x2="773.53" y2="184.08" stroke="#d0d4da" stroke-width="1.5"/>
+    <text x="784.55" y="194.97" font-size="9" text-anchor="middle" font-weight="bold" fill="#c3c8cf">ACV</text>
+    <line x1="716.71" y1="181.43" x2="712.47" y2="184.08" stroke="#d0d4da" stroke-width="1.5"/>
+    <text x="701.45" y="194.97" font-size="9" text-anchor="middle" font-weight="bold" fill="#c3c8cf">Ω</text>
+    <line x1="716.71" y1="148.57" x2="712.47" y2="145.92" stroke="#d0d4da" stroke-width="1.5"/>
+    <text x="701.45" y="143.03" font-size="9" text-anchor="middle" font-weight="bold" fill="#c3c8cf">DCA</text>
+    <circle cx="743" cy="165" r="29" fill="#5b6068" stroke="#2a2d31" stroke-width="1"/>
+    <circle cx="743" cy="165" r="20" fill="#1f2125" stroke="#000000" stroke-width="1"/>
+    <line x1="743" y1="165" x2="765.05" y2="151.22" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <!-- bornes : 10A, mA, COM, VΩ -->
+    <text x="695" y="223" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">10A</text>
+    <circle cx="695" cy="237" r="8.5" fill="#111111" stroke="#e53935" stroke-width="2.5"/>
+    <text x="727" y="223" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">mA</text>
+    <circle cx="727" cy="237" r="8.5" fill="#111111" stroke="#e53935" stroke-width="2.5"/>
+    <text x="759" y="223" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">COM</text>
+    <circle cx="759" cy="237" r="8.5" fill="#111111" stroke="#9e9e9e" stroke-width="2.5"/>
+    <text x="791" y="223" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">VΩ</text>
+    <circle cx="791" cy="237" r="8.5" fill="#111111" stroke="#e53935" stroke-width="2.5"/>
+    <path d="M 518 338 C 518 283 791 312 791 237" stroke="#8d2320" stroke-width="5.2" fill="none" stroke-linecap="round"/>
+    <path d="M 518 338 C 518 283 791 312 791 237" stroke="#e53935" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <circle cx="791" cy="237" r="6.5" fill="#e53935" stroke="#8d2320" stroke-width="1.2"/>
+    <circle cx="789.2" cy="235.2" r="1.8" fill="#ffffff" opacity="0.5"/>
+    <path d="M 567.68 369.62 C 612.73 338.07 759 312 759 237" stroke="#1a1a1a" stroke-width="5.2" fill="none" stroke-linecap="round"/>
+    <path d="M 567.68 369.62 C 612.73 338.07 759 312 759 237" stroke="#2b2b2b" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+    <circle cx="759" cy="237" r="6.5" fill="#2b2b2b" stroke="#1a1a1a" stroke-width="1.2"/>
+    <circle cx="757.2" cy="235.2" r="1.8" fill="#ffffff" opacity="0.5"/>
+    <line x1="518" y1="384" x2="518" y2="372" stroke="#8f8f8f" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="518" cy="384" r="2" fill="#555555"/>
+    <line x1="518" y1="369" x2="518" y2="340" stroke="#8d2320" stroke-width="9" stroke-linecap="round"/>
+    <line x1="518" y1="369" x2="518" y2="340" stroke="#e53935" stroke-width="7" stroke-linecap="round"/>
+    <line x1="513.5" y1="372" x2="522.5" y2="372" stroke="#8d2320" stroke-width="3" stroke-linecap="round"/>
+    <line x1="530" y1="396" x2="539.83" y2="389.12" stroke="#8f8f8f" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="530" cy="396" r="2" fill="#555555"/>
+    <line x1="542.29" y1="387.4" x2="566.04" y2="370.76" stroke="#1a1a1a" stroke-width="9" stroke-linecap="round"/>
+    <line x1="542.29" y1="387.4" x2="566.04" y2="370.76" stroke="#2b2b2b" stroke-width="7" stroke-linecap="round"/>
+    <line x1="537.25" y1="385.43" x2="542.41" y2="392.8" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Étiquettes jaunes (valeurs) et notes -->
+  <g>
+    <line x1="488" y1="452" x2="488" y2="401" stroke="#4a4a4a" stroke-width="1.1"/>
+    <circle cx="488" cy="401" r="1.8" fill="#4a4a4a"/>
+    <rect x="452" y="452" width="73" height="16" rx="3" fill="#fff59d" stroke="#b5a300" stroke-width="0.8"/>
+    <text x="488.5" y="463.6" font-size="10.5" font-weight="bold" fill="#000000" text-anchor="middle">R1 : 220 Ω</text>
+    <line x1="560" y1="412" x2="532" y2="412" stroke="#4a4a4a" stroke-width="1.1"/>
+    <circle cx="532" cy="412" r="1.8" fill="#4a4a4a"/>
+    <rect x="560" y="404" width="98.2" height="16" rx="3" fill="#fff59d" stroke="#b5a300" stroke-width="0.8"/>
+    <text x="609.1" y="415.6" font-size="10.5" font-weight="bold" fill="#000000" text-anchor="middle">D1 : LED rouge</text>
+    <line x1="654.3" y1="165" x2="716" y2="165" stroke="#4a4a4a" stroke-width="1.1"/>
+    <circle cx="716" cy="165" r="1.8" fill="#4a4a4a"/>
+    <rect x="512" y="150" width="142.3" height="16" rx="3" fill="#fff59d" stroke="#b5a300" stroke-width="0.8"/>
+    <text x="583.15" y="161.6" font-size="10.5" font-weight="bold" fill="#000000" text-anchor="middle">Voltmètre : DCV, 20 V</text>
+    <rect x="40" y="584" width="410.41" height="66" rx="3" fill="#ffffff" stroke="#9e9e9e" stroke-width="1"/>
+    <text x="46" y="599" font-size="10.5" fill="#333333">Voltmètre en DÉRIVATION : pointe rouge (borne VΩ) côté anode de D1,</text>
+    <text x="46" y="614" font-size="10.5" fill="#333333">pointe noire (borne COM) côté cathode. Le circuit n'est pas modifié.</text>
+    <text x="46" y="629" font-size="10.5" fill="#333333">Autre tension : placer les deux pointes aux bornes du dipôle voulu.</text>
+    <text x="46" y="644" font-size="10.5" fill="#333333">Pointe de touche : l'appuyer sur un fil mâle planté dans la colonne.</text>
+  </g>
+</svg>

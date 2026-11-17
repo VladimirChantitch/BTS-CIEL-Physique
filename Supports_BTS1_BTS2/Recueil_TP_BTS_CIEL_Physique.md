@@ -36,9 +36,8 @@
         - [Version simulée du TP 3.3 (Falstad)](#sec-version-simulee-du-tp-3-3-falstad)
     - [TP 3.4 : Mesurer la célérité du son avec un Arduino](#sec-tp-3-4-mesurer-la-celerite-du-son-avec-un-arduino)
         - [Version simulée du TP 3.4 (Wokwi et relevés fournis)](#sec-version-simulee-du-tp-3-4-wokwi-et-releves-fournis)
-    - [TP 3.5 : Ondes stationnaires, réflexions et antennes en simulation](#sec-tp-3-5-ondes-stationnaires-reflexions-et-antennes-en-simulation)
-    - [TP 3.6 : Jusqu'où porte une passerelle LoRa ?](#sec-tp-3-6-jusqu-ou-porte-une-passerelle-lora)
 - [Chapitre 4 : Systèmes bouclés et asservissement](#sec-chapitre-4-systemes-boucles-et-asservissement)
+    - [TP 4.0 : Premiers pas avec Arduino : de la LED qui clignote à la boucle fermée](#sec-tp-4-0-premiers-pas-avec-arduino)
     - [TP 4.1 : Boucle ouverte / boucle fermée](#sec-tp-4-1-boucle-ouverte-boucle-fermee)
         - [Version Falstad du TP 4.1 (version de référence) : boucle ouverte contre boucle fermée](#sec-version-falstad-du-tp-4-1-version-de-reference-boucle-ouverte-contre-b)
     - [TP 4.2 : Réponse indicielle d'un circuit RC](#sec-tp-4-2-reponse-indicielle-d-un-circuit-rc)
@@ -151,8 +150,7 @@ Chaque TP porte un numéro **chapitre.rang** (TP 1.3 = troisième TP du chapitre
 | TP 3.2 | Célérité des ultrasons | 3 | 1 h 30 | Matériel (poste tournant), ou relevés + tableur | Chapitre 3 |
 | TP 3.3 | Réflexions sur une ligne coaxiale (BTS2) | 3 | 1 h 30 | Matériel (poste tournant), ou Falstad | Chapitre 3 |
 | TP 3.4 | Mesurer la célérité du son avec un Arduino | 3 | 2 h | TP informatisé (Arduino + HC-SR04), ou Wokwi + relevés fournis | Chapitre 3 |
-| TP 3.5 | Ondes stationnaires, réflexions et antennes en simulation (BTS2) | 3 | 1 h | Simulateurs en ligne (PhET et Falstad) | Chapitre 3 |
-| TP 3.6 | Jusqu'où porte une passerelle LoRa ? Bilan de liaison en Python (BTS2) | 3 | 1 h 30 | TP informatisé (Python) | Chapitre 3 |
+| TP 4.0 | Premiers pas avec Arduino : de la LED qui clignote à la boucle fermée (BTS2) | 4 | 3 h | Matériel (Arduino, kit Elegoo) | Chapitre 4 |
 | TP 4.1 | Boucle ouverte / boucle fermée | 4 | 55 min | **Falstad** (matériel indisponible) | Rentrée (bonus) |
 | TP 4.2 | Réponse indicielle d'un circuit RC | 4 | 1 h 30 | Matériel (poste tournant), ou Falstad | Chapitre 4 |
 | TP 4.3 | Régulation de luminosité avec Arduino (BTS2) | 4 | 2 h | Matériel (Arduino), ou Python | Chapitre 4 |
@@ -1958,256 +1956,6 @@ Répondre aux questions Q11 à Q14 (pour la Q12, sans l'option du capteur de tem
 
 ---
 
-<a id="sec-tp-3-5-ondes-stationnaires-reflexions-et-antennes-en-simulation"></a>
-
-### TP 3.5 : Ondes stationnaires, réflexions et antennes en simulation `BTS2`
-
-> **Durée :** 1 h · **Mode :** simulateurs en ligne gratuits et sans compte (PhET et Falstad), aucun matériel · **Cours :** Chapitre 3, §3.8 (antennes), §3.12 (ondes stationnaires, TOS) et §3.11 (coefficient de réflexion, bonus) · **Prérequis :** TP 3.1 (période, fréquence, longueur d'onde), fiche outil Falstad
-> **Objectif :** voir de ses yeux ce que décrivent les formules du cours : ce que devient une onde au bout de son support, comment naît une onde stationnaire et ce que mesure un TOS, puis dans quelles directions rayonne une antenne.
-
-**Problématique :** sur le parking d'une entreprise, l'analyseur d'antenne d'un installateur affiche « TOS = 2,5 » sur l'antenne Wi-Fi extérieure, et la couverture s'est effondrée. Que mesure ce nombre ? Pourquoi une antenne doit-elle avoir une longueur bien précise ? Avant de faire les calculs du cours, on va observer ces phénomènes sur une corde, sur un câble simulé, puis autour d'une antenne.
-
-- **Matériel par étudiant :** un poste avec un navigateur récent et l'accès à Internet (ou les versions hors ligne des simulateurs, à télécharger sur les sites de PhET et de Falstad).
-- **Sécurité :** aucun risque.
-
-**Ce qu'il faut savoir avant de commencer**
-
-Une onde transporte de l'énergie le long d'un **support** sans transporter de matière : une corde, un câble, l'air. Elle avance à la célérité $v$, et sa longueur d'onde vaut (§3.2) :
-
-$$\lambda = \frac{v}{f}$$
-
-Quand l'onde arrive **au bout de son support**, elle peut être absorbée, ou renvoyée vers son point de départ : c'est la **réflexion**. Tout dépend de ce qui termine le support. Une corde et un câble électrique se comportent de la même façon ; seule la grandeur observée change :
-
-| | Corde (étapes 1 et 2) | Câble, ligne de transmission (étape 3) |
-|---|---|---|
-| Ce qui se propage | le déplacement de la corde | la tension (et le courant) |
-| Ce qui termine le support | une extrémité fixée, libre, ou absente | une charge : court-circuit, circuit ouvert, résistance |
-| La célérité dépend de | la tension et de la masse de la corde | l'isolant du câble ($v = k \times c_0$) |
-
-**Vocabulaire :** l'**onde incidente** va vers le bout du support ; l'**onde réfléchie** en revient. Le **coefficient de réflexion** $\rho$ est le rapport de leurs amplitudes, compté avec un signe : $\rho > 0$ si l'onde revient du même côté, $\rho < 0$ si elle revient retournée. Il est toujours compris entre −1 et +1.
-
-**Étape 0 (5 min) : ouvrir les simulateurs**
-
-1. Ouvrir dans trois onglets du navigateur :
-   - le simulateur PhET **« Onde sur une corde »**, en français : [phet.colorado.edu, Onde sur une corde](https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_fr.html) ;
-   - le circuit **« Onde stationnaire »** du simulateur Falstad : [falstad.com/circuit, Onde stationnaire](https://www.falstad.com/circuit/circuitjs.html?startCircuit=tlstand.txt) ;
-   - le simulateur d'antennes de Falstad : [falstad.com/antenna](https://www.falstad.com/antenna/).
-2. Dans « Onde sur une corde », repérer : en haut à gauche, le mode (**Manuel**, **Osciller**, **Pulsation**) ; en haut à droite, le bout de la corde (**Extrémité fixée**, **Extrémité libre**, **Pas d'extrémité**) ; en bas, les réglages (amplitude, fréquence, amortissement, tension) et les outils (**Règles**, **Chrono**) ; au centre, le bouton de pause.
-
-**Étape 1 (10 min) : ce que devient une onde au bout de la corde**
-
-3. Choisir le mode **Pulsation**, régler l'**amortissement au minimum** et la **tension au maximum**. Choisir **Extrémité fixée**, puis cliquer sur le bouton vert rond, à gauche, pour envoyer une impulsion. Observer son retour.
-4. Recommencer avec **Extrémité libre**, puis avec **Pas d'extrémité**.
-
-- ❓ *Q1. Pour chacun des trois bouts, décrivez l'impulsion qui revient : du même côté de la corde, retournée, ou pas d'impulsion du tout ? Avec quelle amplitude, comparée à l'impulsion envoyée ?*
-- ❓ *Q2. Pour chaque cas, donnez la valeur de $\rho$ (+1, −1 ou 0).*
-- ❓ *Q3. Pourquoi l'impulsion revient-elle retournée quand le bout est fixé ? (Indice : le point fixé peut-il bouger ? Que doit faire l'onde réfléchie pour respecter cette contrainte ?)*
-
-**Ce qu'il faut retenir.** L'onde réfléchie dépend uniquement de ce qui termine le support. Sur un câble, c'est la charge branchée au bout qui joue ce rôle (§3.11) :
-
-| Bout de la corde | Bout du câble | $\rho$ | Onde réfléchie |
-|---|---|---|---|
-| fixé (il ne peut pas bouger) | court-circuit (la tension y est forcément nulle) | −1 | retournée, même amplitude |
-| libre | circuit ouvert (aucun courant ne peut sortir) | +1 | du même côté, même amplitude |
-| pas d'extrémité (l'onde est absorbée) | charge adaptée, égale à $Z_C$ | 0 | aucune |
-
-Pour une charge quelconque d'impédance $Z_L$ au bout d'un câble d'impédance caractéristique $Z_C$ :
-
-$$\rho = \frac{Z_L - Z_C}{Z_L + Z_C}$$
-
-**Étape 2 (15 min) : l'onde stationnaire**
-
-**Ce qu'il faut savoir.** Avec un bout fixé, l'onde incidente et l'onde réfléchie existent en même temps sur la corde et se superposent. Aux endroits où elles arrivent toujours en opposition, elles s'annulent : ce sont les **nœuds**, immobiles. Là où elles arrivent en phase, elles s'additionnent : ce sont les **ventres**. Le motif ne se déplace plus : c'est une **onde stationnaire** (§3.12). C'est aussi ce qui se passe sur une corde de guitare, ou sur un câble mal adapté.
-
-<p align="center">
-<img src="figures/cours/figure_44_onde_stationnaire_sur_une_ligne_non_adaptee.svg" width="520" alt="Onde stationnaire sur une ligne non adaptée"/>
-</p>
-
-<p align="center"><em>Onde stationnaire sur une ligne non adaptée : l'amplitude varie le long de la ligne entre des maximums (ventres) et des minimums (nœuds).</em></p>
-
-5. Passer en mode **Osciller**, garder l'**extrémité fixée** et l'amortissement au minimum. Laisser l'onde faire plusieurs allers-retours. Si le motif reste confus, modifier un peu la fréquence.
-6. Afficher les **Règles**. Mesurer la distance entre deux points voisins qui ne bougent pas.
-7. Choisir **Pas d'extrémité**, mettre en pause et mesurer la distance entre deux crêtes voisines : c'est la longueur d'onde $\lambda$.
-
-- ❓ *Q4. Décrivez le mouvement de la corde en régime établi. Combien de nœuds et de ventres voyez-vous ? Faites une capture d'écran.*
-- ❓ *Q5. Comparez la distance entre deux nœuds voisins (point 6) et la longueur d'onde (point 7). Quelle relation trouvez-vous ?*
-- ❓ *Q6. On définit le **taux d'ondes stationnaires** par $TOS = U_{MAX}/U_{MIN}$, le rapport entre l'amplitude aux ventres et l'amplitude aux nœuds. Que vaut-il avec l'extrémité fixée ? Sans extrémité ? Augmentez l'amortissement : que deviennent les nœuds, et donc le TOS ?*
-
-**Ce qu'il faut retenir.** Deux nœuds (ou deux ventres) voisins sont séparés de $\lambda/2$. Le TOS mesure l'importance de l'onde réfléchie (§3.12) :
-
-$$TOS = \frac{U_{MAX}}{U_{MIN}} = \frac{1 + \lvert\rho\rvert}{1 - \lvert\rho\rvert}$$
-
-Sans réflexion ($\rho = 0$), l'amplitude est la même partout et $TOS = 1$ : c'est l'objectif d'un installateur. Avec une réflexion totale ($\lvert\rho\rvert = 1$), les nœuds sont immobiles et le TOS est infini. Entre les deux, la réflexion est partielle et le TOS est fini ; en pratique, on accepte jusqu'à 1,5.
-
-**Étape 3 (15 min) : une onde stationnaire sur une ligne de transmission**
-
-**Ce qu'il faut savoir.** Un câble dont la longueur n'est pas négligeable devant $\lambda$ est une **ligne de transmission** (§3.10). Il est caractérisé par son **impédance caractéristique** $Z_C$, le rapport entre la tension et le courant d'une onde qui avance seule, et par le **retard** $\tau$ que met le signal pour le parcourir. Le circuit « Onde stationnaire » de Falstad contient une source sinusoïdale de **1,5 GHz** avec sa résistance interne de 300 Ω, une ligne d'impédance caractéristique **$Z_C$ = 300 Ω** et de retard **$\tau$ = 2 ns**, et, à droite, un fil vertical qui relie les deux conducteurs au bout de la ligne : un **court-circuit**. Les couleurs indiquent la tension en chaque point de la ligne : vert pour une tension positive, rouge pour une tension négative, gris pour une tension nulle.
-
-8. Lancer la simulation (bouton **RUN / Stop**) ; si tout va trop vite, réduire la **Vitesse de simulation**. Attendre que le motif se stabilise.
-9. Cliquer sur le fil vertical qui court-circuite le bout de la ligne et le supprimer (touche **Suppr**). Le remplacer par une résistance reliant les deux conducteurs (**Dessiner → Composants passifs → Ajouter une résistance**, ou touche **r**), puis la régler à **300 Ω** (clic droit → **Éditer…**).
-10. Régler ensuite la résistance à **600 Ω**, puis à **100 Ω**, en observant la ligne à chaque fois.
-
-- ❓ *Q7. Avec le court-circuit, décrivez ce que vous voyez sur la ligne. Comptez les nœuds (zones toujours grises) et les ventres.*
-- ❓ *Q8. Calculez la période $T = 1/f$ du signal, puis le nombre de longueurs d'onde contenues dans la ligne, $\tau / T$. Est-ce cohérent avec le nombre de nœuds de la Q7 (deux nœuds voisins sont séparés de $\lambda/2$) ?*
-- ❓ *Q9. Avec la résistance de 300 Ω, qu'observez-vous ? Calculez $\rho$ et le TOS.*
-- ❓ *Q10. Calculez $\rho$, le TOS et la fraction de la puissance réfléchie, $\rho^2$, pour 600 Ω et pour 100 Ω. Le motif observé est-il plus ou moins marqué qu'avec le court-circuit ?*
-
-**Ce qu'il faut retenir.** Une ligne fermée sur une charge égale à son impédance caractéristique est **adaptée** : pas d'onde réfléchie, $TOS = 1$, toute la puissance arrive à la charge. Plus la charge s'éloigne de $Z_C$, plus le TOS augmente. La fraction de la puissance réfléchie vaut $\rho^2$ : 4 % pour un TOS de 1,5, 11 % pour 2, 25 % pour 3. C'est ce que mesure l'analyseur de l'installateur de la problématique.
-
-**Étape 4 (15 min) : comment rayonne une antenne**
-
-**Ce qu'il faut savoir.** Une **antenne** transforme le signal électrique d'un câble en onde qui se propage dans l'air (§3.8). Le courant fait des allers-retours sur le brin et s'y réfléchit au bout, comme sur la corde : l'antenne fonctionne bien (elle est **résonante**) quand sa longueur est accordée à la longueur d'onde. L'antenne de référence est le **dipôle demi-onde** : deux brins de $\lambda/4$ alimentés en leur milieu, soit une longueur totale de $\lambda/2$. Le **diagramme de rayonnement** indique la puissance rayonnée dans chaque direction.
-
-<p align="center">
-<img src="figures/cours/figure_85_dipole_demi_onde_courant_et_tension.svg" width="460" alt="Dipôle demi-onde : courant et tension sur les brins"/>
-</p>
-
-<p align="center"><em>Dipôle demi-onde : le courant est maximal au centre et nul aux extrémités, comme sur une corde fixée à ses deux bouts.</em></p>
-
-Le simulateur d'antennes est en anglais : *Setup* = montage, *Length* = longueur, *Show Graph* = afficher le diagramme de rayonnement ; le rapport longueur / longueur d'onde (*Length/wavelength*) s'affiche en bas de la zone noire.
-
-11. Dans *Setup*, choisir **Linear Antenna (Center-Fed)** : un brin alimenté en son milieu, c'est-à-dire un dipôle. Régler *Length* pour lire **0,5** (une demi-longueur d'onde) et cocher **Show Graph**.
-12. Augmenter la longueur jusqu'à 1, puis 1,5 longueur d'onde.
-13. Choisir **Broadside Array**, puis **End-Fire Array** : plusieurs antennes alignées et alimentées ensemble.
-
-- ❓ *Q11. Pour le dipôle demi-onde, dans quelles directions l'antenne rayonne-t-elle le plus ? Le moins ? Faites une capture d'écran.*
-- ❓ *Q12. Comment le diagramme évolue-t-il quand la longueur augmente ? Pourquoi taille-t-on une antenne pour sa fréquence de travail ?*
-- ❓ *Q13. Comparez la largeur du faisceau des réseaux d'antennes à celle du dipôle seul. Une antenne directive crée-t-elle de l'énergie ? Où va la puissance qu'elle ne rayonne plus sur les côtés ?*
-
-**Ce qu'il faut retenir.** Le dipôle $\lambda/2$ rayonne au maximum perpendiculairement à son brin et presque rien dans l'axe du brin. Une antenne de mauvaise longueur rayonne mal là où on l'attend, et elle est désadaptée : son TOS est élevé. Pour une antenne fouet (monopole), la longueur à retenir est $\lambda/4$, posée sur un plan de masse (§3.8) :
-
-$$\ell = \frac{\lambda}{4} = \frac{c_0}{4f}$$
-
-Une antenne directive ne crée pas d'énergie : elle concentre la puissance dans une direction et la retire aux autres. Ce gain se mesure en **dBi**, par comparaison avec une antenne idéale qui rayonnerait pareil dans toutes les directions (§3.9).
-
-**Étape 5 (5 min) : bilan**
-
-- ❓ *Q14. Reprenez la problématique. En cinq lignes au plus, expliquez à l'installateur ce que signifie son « TOS = 2,5 » (calculez la fraction de la puissance réfléchie) et citez deux causes possibles sur son installation.*
-
-- **Livrable :** réponses Q1 à Q14, et deux captures d'écran (onde stationnaire de la Q4, diagramme de rayonnement de la Q11).
-- **⚙ Sans connexion Internet :** les simulateurs PhET et Falstad existent en version hors ligne, à télécharger depuis leur site et à ouvrir dans le navigateur.
-
----
-
-<a id="sec-tp-3-6-jusqu-ou-porte-une-passerelle-lora"></a>
-
-### TP 3.6 : Jusqu'où porte une passerelle LoRa ? `BTS2`
-
-> **Durée :** 1 h 30 · **Mode :** TP informatisé (Python ; IDLE suffit), aucun matériel · **Cours :** Chapitre 3, §3.8 (antenne quart d'onde) et §3.9 (bilan de liaison, LoRa), compléments BTS2 : fiches 3.C (formule de Friis) et 3.D (zone de Fresnel) ; §3.12 en bonus · **Prérequis :** décibels et dBm (§1.3), bases de Python (variables, fonctions, boucle `for`)
-> **Objectif :** écrire un petit outil de bilan de liaison radio, s'en servir pour prévoir la portée d'une passerelle LoRaWAN et choisir le facteur d'étalement, puis confronter le modèle à la réalité du terrain.
-
-**Problématique :** la mairie installe une passerelle LoRaWAN sur le toit du lycée, pour relever des capteurs de qualité de l'air placés dans les salles de classe des écoles voisines. Jusqu'à quelle distance une école peut-elle être reliée ? Faut-il prévoir une seconde passerelle ? Un bureau d'études répond à ces questions par un bilan de liaison ; vous allez écrire le vôtre en Python.
-
-- **Fichier fourni :** [`portee_lora.py`](Documents_TP/TP_3_6/portee_lora.py), code de départ à compléter, dans le dossier `Documents_TP/TP_3_6/` du dépôt de la classe.
-- **Matériel par étudiant :** un poste avec Python 3 (IDLE suffit).
-
-**Ce qu'il faut savoir avant de commencer**
-
-Une liaison radio est une chaîne : émetteur → câble → antenne d'émission → trajet dans l'air → antenne de réception → câble → récepteur. Chaque maillon ajoute un gain ou une perte. En décibels, tout s'additionne : on part de la puissance de l'émetteur en dBm, on **ajoute** les gains des antennes (en dBi) et on **retranche** les pertes (en dB) (§1.3 et §3.9) :
-
-$$P_r = P_e + G_e + G_r - L_{\text{câbles}} - A$$
-
-<p align="center">
-<img src="figures/cours/figure_39_bilan_de_liaison_hertzienne.svg" width="600" alt="Bilan de liaison hertzienne"/>
-</p>
-
-<p align="center"><em>Le long de la chaîne, les gains et les pertes s'additionnent en dB.</em></p>
-
-La liaison fonctionne si la puissance reçue $P_r$ dépasse la **sensibilité** $S$ du récepteur, la plus petite puissance qu'il sait encore décoder. L'écart entre les deux s'appelle la **marge** ; on exige une réserve d'au moins 10 dB pour absorber les imprévus (pluie, porte métallique, véhicule garé) :
-
-$$M = P_r - S$$
-
-Le plus gros terme est l'**atténuation du trajet** $A$. En espace libre, sans aucun obstacle, elle se calcule avec la **formule de Friis** (fiche 3.C), où la fréquence est en **MHz** et la distance en **km** :
-
-$$FSL = 32{,}45 + 20\log_{10} f_{(\text{MHz})} + 20\log_{10} d_{(\text{km})}$$
-
-Cette perte ne vient pas d'une absorption par l'air : la puissance se répartit sur une sphère de plus en plus grande, comme l'eau d'un arrosage en pluie fine.
-
-**LoRa** est la modulation radio des réseaux LoRaWAN (§3.9) : très peu de débit, mais une sensibilité exceptionnelle, réglée par le **facteur d'étalement** SF (de 7 à 12). Plus SF est grand, plus chaque message est long à émettre, mais plus le récepteur est sensible :
-
-| SF | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|
-| Sensibilité $S$ (dBm) | −123 | −126 | −129 | −132 | −134,5 | −137 |
-
-**Données de l'installation**
-
-| Élément | Valeur |
-|---|---|
-| Fréquence | 868 MHz |
-| Capteur | puissance d'émission 14 dBm ; antenne quart d'onde de 2 dBi ; placé dans une salle de classe : 20 dB de pertes de bâtiment |
-| Passerelle | antenne de 5 dBi ; 10 m de câble coaxial LMR400, qui atténue de 13 dB/100 m à 868 MHz |
-| Cahier des charges | marge d'au moins 10 dB |
-
-**Étape 0 (10 min) : préparer le poste**
-
-1. Copier le fichier `portee_lora.py` du dossier `Documents_TP/TP_3_6/` dans un dossier personnel, puis l'ouvrir avec **IDLE** (clic droit → **Edit with IDLE**) ou un autre éditeur Python.
-2. Le lancer tel quel (**Run → Run Module**, touche F5). Il affiche « lambda = Ellipsis » : c'est normal. Chaque `...` du fichier est une valeur ou un calcul à compléter au fil des étapes ; les lignes d'essai, en bas, sont à décommenter au fur et à mesure.
-
-**Étape 1 (10 min) : l'antenne du capteur**
-
-**Ce qu'il faut savoir.** Une antenne fouet (monopole) est résonante quand sa longueur vaut le quart de la longueur d'onde **dans l'air** (§3.8). En pratique, on la coupe environ 5 % plus court, car le bout du fil l'allonge électriquement. Elle doit reposer sur un **plan de masse**, une surface métallique d'au moins $\lambda/4$ de rayon qui joue le rôle de miroir.
-
-$$\lambda = \frac{c_0}{f} \qquad \ell = \frac{\lambda}{4} \qquad \ell_{\text{pratique}} \approx 0{,}95 \times \frac{\lambda}{4}$$
-
-3. Compléter le calcul de `lam`, puis afficher $\lambda$, $\lambda/4$ et la longueur à couper, en centimètres.
-
-- ❓ *Q1. Donnez $\lambda$, la longueur théorique de l'antenne quart d'onde et la longueur à couper.*
-- ❓ *Q2. Une antenne prévue pour 433 MHz a le même connecteur. Quelle est sa longueur ? Pourquoi ne faut-il pas la monter sur ce capteur ?*
-
-**Étape 2 (15 min) : l'atténuation en espace libre**
-
-4. Compléter la fonction `fsl(f_mhz, d_km)` avec la formule de Friis, en utilisant `math.log10`.
-5. Vérifier : `print(round(fsl(868, 1), 1))` doit afficher environ 91,2.
-
-- ❓ *Q3. Calculez avec votre fonction la FSL à 1, 2, 4 et 8 km. De combien augmente-t-elle à chaque doublement de distance ? Retrouvez ce nombre par le calcul, à partir de la formule.*
-
-**Étape 3 (15 min) : le bilan de liaison**
-
-6. Compléter `L_CABLE` (pertes de 10 m de câble à 13 dB/100 m), puis la fonction `bilan(d_km, sf)`, qui renvoie la puissance reçue par la passerelle et la marge.
-7. Décommenter la boucle d'essai et afficher, pour 1, 2, 5 et 10 km, la puissance reçue et les marges en SF7 et en SF12.
-
-- ❓ *Q4. Recopiez votre tableau. Jusqu'à quelle distance le SF7 suffit-il, d'après ce modèle ?*
-- ❓ *Q5. Le serveur du réseau choisit pour chaque capteur le SF le plus petit qui garde assez de marge, plutôt que SF12 pour tout le monde. Pourquoi ? (Pensez à la durée des messages, à la pile du capteur et aux autres capteurs qui partagent le canal.)*
-
-**Étape 4 (15 min) : la portée maximale**
-
-**Ce qu'il faut savoir.** Pour trouver la portée, on retourne le problème : quelle atténuation $A_{max}$ la liaison peut-elle supporter en gardant 10 dB de marge ? Puis quelle distance donne cette atténuation ? On part de $A_{max} = 32{,}45 + 20\log_{10} f + 20\log_{10} d_{max}$ et on isole $d_{max}$ :
-
-$$
-\begin{aligned}
-20\log_{10} d_{max} &= A_{max} - 32{,}45 - 20\log_{10} f \qquad \text{(on retranche les deux premiers termes)} \\
-\log_{10} d_{max} &= \frac{A_{max} - 32{,}45 - 20\log_{10} f}{20} \qquad \text{(on divise les deux membres par 20)} \\
-d_{max} &= 10^{\,(A_{max} - 32{,}45 - 20\log_{10} f)/20} \qquad \text{(on applique } 10^{x}\text{, réciproque de } \log_{10}\text{)}
-\end{aligned}
-$$
-
-Comme $32{,}45 + 20\log_{10} f$ est la FSL à 1 km, on peut aussi écrire $d_{max} = 10^{\,(A_{max} - FSL_{1\,\text{km}})/20}$, en km. L'atténuation admissible vaut $A_{max} = P_e + G_e - L_{\text{bât}} + G_r - L_{\text{câble}} - S - M_{min}$.
-
-8. Compléter la fonction `portee(sf)` ; afficher la portée pour SF7 à SF12.
-
-- ❓ *Q6. Recopiez les portées obtenues. Le cours annonce 2 à 5 km en ville pour une passerelle LoRaWAN : comparez.*
-- ❓ *Q7. Citez au moins trois raisons pour lesquelles la formule de Friis est trop optimiste ici. (Pensez à la zone de Fresnel, aux bâtiments, à la courbure de la Terre.)*
-
-**Étape 5 (15 min) : un modèle plus réaliste**
-
-**Ce qu'il faut savoir.** En espace libre, l'atténuation augmente de 20 dB quand la distance est multipliée par 10. En ville, les obstacles, les réflexions et la zone de Fresnel obstruée la font augmenter plus vite : on mesure plutôt 30 à 40 dB par décade. On le traduit par un **exposant de propagation** $n$, qui vaut 2 en espace libre et environ 3,5 en ville :
-
-$$A(d) = FSL_{1\,\text{km}} + 10\,n\,\log_{10} d_{(\text{km})}$$
-
-9. Ajouter un paramètre `n` (valeur par défaut 2) à la fonction `portee`, en remplaçant le 20 de l'étape 4 par `10 * n`. Afficher les portées pour $n = 3{,}5$.
-
-- ❓ *Q8. Recopiez les nouvelles portées. Une école se trouve à 6 km : quel SF le serveur choisira-t-il ? Avec quelle marge ?*
-- ❓ *Q9. Une autre école se trouve à 12 km. Faut-il une seconde passerelle ? Justifiez avec votre modèle, et proposez une autre solution.*
-
-**Pour aller plus loin (bonus, §3.12)**
-
-- ❓ *Q10. Un technicien a monté par erreur l'antenne 433 MHz de la Q2 : l'analyseur d'antenne mesure un TOS de 4. Calculez $\lvert\rho\rvert = \dfrac{TOS - 1}{TOS + 1}$, la perte de désadaptation $L = -10\log_{10}(1 - \rho^2)$, puis la nouvelle portée en SF7 avec $n = 3{,}5$ (la portée est multipliée par $10^{-L/(10n)}$).*
-
-- **Livrable :** le script `portee_lora.py` complété et commenté, les tableaux recopiés, les réponses Q1 à Q9 (Q10 en bonus).
-- **⚙ Sans Python sur le poste :** utiliser un interpréteur Python en ligne (Basthon ou Capytale, si l'établissement y a accès), ou faire les mêmes calculs au tableur.
-
----
-
 <div style="page-break-after: always;"></div>
 
 &nbsp;
@@ -2217,6 +1965,342 @@ $$A(d) = FSL_{1\,\text{km}} + 10\,n\,\log_{10} d_{(\text{km})}$$
 <a id="sec-chapitre-4-systemes-boucles-et-asservissement"></a>
 
 ## Chapitre 4 : Systèmes bouclés et asservissement
+
+<a id="sec-tp-4-0-premiers-pas-avec-arduino"></a>
+
+### TP 4.0 : Premiers pas avec Arduino : de la LED qui clignote à la boucle fermée `BTS2`
+
+> **Durée :** 3 h environ (partie A : 2 h ; partie B : 1 h) · **Mode :** matériel, une carte Arduino par binôme · **Cours :** Chapitre 1 (loi d'Ohm, loi des mailles, LED), Chapitre 4, §4.1 (actionneur, capteur, consigne, boucle ouverte, boucle fermée) · **Prérequis :** aucun (la préparation du poste est celle de l'étape 0 du TP 2.3)
+> **Objectif :** câbler une LED avec sa résistance de protection, mesurer tensions et intensité au multimètre, programmer son clignotement en traçant la tension de commande dans le Traceur série, puis découvrir la modulation de largeur d'impulsion (MLI) qui permet de régler sa luminosité (partie A). Ajouter un capteur de lumière et passer, étape par étape, d'une commande en boucle ouverte à une boucle fermée (partie B).
+
+**Problématique :** une carte Arduino ne sait produire que deux tensions sur une sortie numérique : 0 V ou 5 V. Comment peut-elle quand même régler la luminosité d'une LED, la vitesse d'un ventilateur ou la position d'un moteur ? Et comment garder un éclairage constant quand la lumière de la salle change ?
+
+- **Matériel par binôme :** 1 carte Arduino Uno R3 (ou Mega 2560) et son câble USB, 1 plaque d'essai, fils de câblage mâle-mâle, 1 LED rouge 5 mm, 1 résistance 220 Ω (anneaux rouge, rouge, marron), 1 multimètre et ses deux cordons, 1 ordinateur avec l'IDE Arduino (version 2). Pour la partie B : 1 photorésistance, 1 résistance 1 kΩ (anneaux marron, noir, rouge), une feuille de papier.
+- **Sécurité :** alimentation par USB (5 V), aucun risque électrique. Une LED branchée sans résistance sur une sortie est détruite (et la sortie de la carte peut l'être aussi). Un ampèremètre se branche toujours **en série** : placé aux bornes d'un dipôle, il le court-circuite.
+
+**Partie A : commander une LED (actionneur, boucle ouverte)**
+
+**Étape 0 (15 min) : préparer le poste, tester la carte et découvrir un programme**
+
+1. Ouvrir l'IDE Arduino, brancher la carte, choisir la carte (**Outils → Type de carte** : *Arduino Uno* ou *Arduino Mega 2560*) et le port (**Outils → Port**). En cas de difficulté, suivre l'étape 0 du TP 2.3.
+2. Ouvrir l'exemple **Fichier → Exemples → 01.Basics → Blink** et le téléverser (flèche →). La petite LED « L » de la carte doit clignoter une fois par seconde.
+3. Lire le programme Blink. Un programme Arduino a toujours deux parties : `setup()`, exécutée **une seule fois** au démarrage de la carte, et `loop()`, répétée **sans fin** tant que la carte est alimentée. Le texte placé après `//` est un commentaire, ignoré par la carte. Le mémo ci-dessous rassemble les instructions utilisées dans le TP : y revenir au besoin.
+
+| Instruction | Rôle |
+|---|---|
+| `void setup() { … }` | exécutée une seule fois, au démarrage ou après un appui sur RESET |
+| `void loop() { … }` | répétée sans fin tant que la carte est alimentée |
+| `const int LED = 9;` | donne un nom à une valeur fixe : programme plus lisible, valeur modifiable en un seul endroit |
+| `int commande = 0;` | crée une variable entière, dont la valeur peut changer pendant le programme |
+| `pinMode(9, OUTPUT);` | fait de la broche 9 une sortie |
+| `digitalWrite(9, HIGH);` ou `LOW` | met la sortie à 5 V ou à 0 V |
+| `delay(500);` | attend 500 ms |
+| `analogRead(A0)` | mesure la tension de l'entrée A0 : nombre de 0 (0 V) à 1023 (5 V) |
+| `analogWrite(9, N);` | MLI sur la broche 9, de rapport cyclique $N / 255$ |
+| `Serial.begin(115200);` | ouvre la liaison avec l'ordinateur, à 115 200 bauds |
+| `Serial.print(x);` et `Serial.println(x);` | envoie une valeur à l'ordinateur (`println` passe ensuite à la ligne) |
+| `if (condition) { … } else { … }` | exécute le premier bloc si la condition est vraie, le second sinon |
+| `for (int i = 0; i < 10; i++) { … }` | répète le bloc 10 fois, avec `i` = 0, 1, …, 9 (`i++` augmente `i` de 1) |
+| `constrain(x, 0, 255)` | ramène `x` entre 0 et 255 |
+| `millis()` et `micros()` | temps écoulé depuis le démarrage, en ms ou en µs |
+
+**Étape 1 (10 min) : calculer la résistance de protection**
+
+Une sortie de la carte délivre 5,0 V à l'état haut ; elle ne doit pas fournir plus de 20 mA. La LED rouge a une tension de seuil $U_{LED} \approx 2{,}0$ V ; on vise un courant $I = 15$ mA.
+
+<p align="center"><img src="figures/TP/tp_4_0_schema_led.svg" width="640" alt="Schéma de câblage du TP 4.0 : broche D9, résistance de 220 ohms, LED, masse, entrée A0 reliée à D9"/></p>
+
+<p align="center"><em>Figure 1 : Schéma de câblage : la LED et sa résistance de protection sur la broche D9 ; l'entrée A0, reliée à D9, mesure sa tension.</em></p>
+
+- ❓ *Q1. Écrire la loi des mailles dans la maille D9 → résistance → LED → GND. En déduire, avec la loi d'Ohm, que la résistance de protection doit valoir $R = \dfrac{U_{D9} - U_{LED}}{I}$, puis la calculer. Coup de pouce : la maille donne $U_{D9} = U_R + U_{LED}$, et la loi d'Ohm $U_R = R \times I$ ; penser à écrire $I$ en ampères (15 mA = 0,015 A).*
+- ❓ *Q2. On utilise la valeur normalisée 220 Ω. Calculer le courant réellement obtenu. La sortie de la carte est-elle utilisée sans risque ? Coup de pouce : reprendre la relation de la Q1 en isolant $I$, puis comparer le résultat aux 20 mA autorisés.*
+
+**Étape 2 (15 min) : câbler sur la plaque d'essai**
+
+Dans une plaque d'essai, les cinq trous d'une même colonne (a à e, ou f à j) sont reliés entre eux ; les lignes rouge (+) et bleue (−) des bords sont reliées sur toute leur longueur. La patte la plus **longue** de la LED est l'**anode** (côté +). Le fil bleu relie l'entrée analogique **A0** à la colonne de D9 : la carte pourra mesurer la tension de sa propre sortie et la tracer à l'écran (étapes 4 et 6).
+
+<p align="center"><img src="figures/TP/tp_4_0_plaque_led.svg" width="680" alt="Diagramme de câblage du TP 4.0 sur plaque d'essai"/></p>
+
+<p align="center"><em>Figure 2 : Diagramme de câblage sur la plaque d'essai.</em></p>
+
+- ❓ *Q3. Pourquoi ne faut-il pas planter les deux pattes de la LED dans la même colonne de cinq trous ?*
+
+**Étape 3 (20 min) : mesurer au multimètre**
+
+Téléverser le programme 1, qui allume la LED en permanence :
+
+```cpp
+// TP 4.0, programme 1 : LED allumée en permanence
+const int LED = 9;          // broche de la LED
+
+void setup() {
+  pinMode(LED, OUTPUT);     // la broche 9 devient une sortie
+  digitalWrite(LED, HIGH);  // 5 V sur la broche : LED allumée
+}
+
+void loop() {
+}
+```
+
+Le multimètre mesure une tension ou une intensité selon la position du sélecteur et les bornes utilisées (figure 3) :
+
+- **Tension (voltmètre) :** sélecteur sur **DCV**, calibre 20 V ; cordon rouge sur la borne **VΩ**, cordon noir sur **COM**. Les deux pointes se placent **aux bornes** du dipôle (en dérivation), sans rien débrancher. Pointe rouge du côté de la broche D9 (potentiel le plus haut) : la valeur affichée est positive.
+- **Intensité (ampèremètre) :** sélecteur sur **DCA**, calibre 200 mA ; cordon rouge sur la borne **mA**, cordon noir sur **COM**. On **ouvre** le circuit en retirant un fil et le multimètre prend sa place (en série) : tout le courant le traverse.
+- Les pointes de touche n'entrent pas dans les trous de la plaque : planter un fil mâle dans la colonne voulue et appuyer la pointe sur son extrémité (ou utiliser des pinces crocodiles).
+
+<p align="center"><img src="figures/TP/tp_4_0_schema_mesures.svg" width="600" alt="Schéma des mesures : voltmètre en dérivation aux bornes de la LED, ampèremètre en série à la place du fil cathode vers GND"/></p>
+
+<p align="center"><em>Figure 3 : Placer le multimètre : en dérivation pour une tension, en série pour une intensité.</em></p>
+
+<p align="center"><img src="figures/TP/tp_4_0_plaque_voltmetre.svg" width="640" alt="Multimètre en voltmètre aux bornes de la LED sur la plaque d'essai"/></p>
+
+<p align="center"><em>Figure 4 : Voltmètre aux bornes de la LED : le montage n'est pas modifié.</em></p>
+
+<p align="center"><img src="figures/TP/tp_4_0_plaque_amperemetre.svg" width="640" alt="Multimètre en ampèremètre à la place du fil qui relie la cathode à la ligne moins"/></p>
+
+<p align="center"><em>Figure 5 : Ampèremètre en série : il remplace le fil noir qui relie la cathode à la ligne −.</em></p>
+
+| Grandeur | $U_{D9}$ (colonne de D9 et ligne −) | $U_R$ (aux bornes de R1) | $U_{LED}$ (aux bornes de D1) | $I$ (ampèremètre) |
+|---|---|---|---|---|
+| Valeur mesurée | | | | |
+
+- ❓ *Q4. Mesurer $U_{D9}$, $U_R$ et $U_{LED}$ au voltmètre. Vérifier la loi des mailles : a-t-on $U_{D9} = U_R + U_{LED}$ ?*
+- ❓ *Q5. Mesurer $I$ à l'ampèremètre (figure 5), puis remettre le fil noir. Comparer avec la valeur calculée à la Q2 et avec $\dfrac{U_R}{R}$ (loi d'Ohm). Pourquoi faut-il ouvrir le circuit pour mesurer une intensité, et pas pour mesurer une tension ?*
+
+**Étape 4 (20 min) : faire clignoter la LED et tracer la tension de D9**
+
+Le programme 2 fait clignoter la LED et mesure la tension de D9 sur A0 toutes les `PAS` = 50 ms. `analogRead(A0)` donne un nombre de 0 (pour 0 V) à 1023 (pour 5 V), que le programme convertit en volts (tension = nombre × 5,0 / 1023). Chaque mesure est envoyée à l'ordinateur et tracée par le **Traceur série** (**Outils → Traceur série**, vitesse **115200 bauds** dans le menu de la fenêtre). Le Traceur affiche les **50 dernières mesures** : en abscisse le numéro de la mesure, en ordonnée la tension en volts. Le bouton de pause fige l'affichage pour le lire.
+
+Méthode pour lire le Traceur (étapes 4 et 6) : mettre en pause, repérer un front montant (passage de 0 V à 5 V), puis compter les points jusqu'au front montant suivant : c'est une période. Compter de même les points du plateau à 5 V : c'est l'état haut. Multiplier un nombre de points par la durée entre deux points donne une durée.
+
+```cpp
+// TP 4.0, programme 2 : clignotement et tracé de la tension de D9
+const int LED = 9;          // broche de la LED
+const int T_HAUT = 500;     // durée allumée (ms)
+const int T_BAS = 500;      // durée éteinte (ms)
+const int PAS = 50;         // durée entre deux mesures (ms)
+
+void setup() {
+  pinMode(LED, OUTPUT);     // la broche 9 devient une sortie
+  Serial.begin(115200);     // liaison avec l'ordinateur (Traceur série)
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);  // 5 V sur la broche : LED allumée
+  attendre(T_HAUT);
+  digitalWrite(LED, LOW);   // 0 V sur la broche : LED éteinte
+  attendre(T_BAS);
+}
+
+// attend « duree » ms en mesurant la tension de D9 toutes les PAS ms
+void attendre(int duree) {
+  for (int t = 0; t < duree; t = t + PAS) {
+    float u = analogRead(A0) * 5.0 / 1023.0;  // tension sur A0 (V)
+    Serial.print("u_D9:");
+    Serial.println(u);                        // un point du tracé
+    delay(min(PAS, duree - t));
+  }
+}
+```
+
+- ❓ *Q6. Faire une capture du Traceur série. Lire la tension à l'état haut et à l'état bas. Compter les points à l'état haut et sur une période complète ; deux points consécutifs étant séparés de `PAS` = 50 ms, en déduire $t_{haut}$, la période $T$, la fréquence $f = \dfrac{1}{T}$ et le rapport cyclique $\alpha = \dfrac{t_{haut}}{T}$. Comparer aux valeurs du programme.*
+- ❓ *Q7. Modifier le programme pour obtenir un clignotement à 2 Hz, puis un « flash » : allumée 100 ms, éteinte 900 ms. Pour chaque essai, recopier `T_HAUT` et `T_BAS`, calculer $f$ et $\alpha$, et vérifier sur le Traceur le nombre de points à l'état haut et sur une période. Coup de pouce : seules les deux lignes `T_HAUT` et `T_BAS` changent ; pour 2 Hz, la période vaut $T = \dfrac{1}{f} = 0{,}5$ s = 500 ms, à partager entre l'état haut et l'état bas.*
+
+**Étape 5 (10 min) : jusqu'où l'œil suit-il le clignotement ?**
+
+Garder $\alpha = 50$ % ($T_{HAUT} = T_{BAS}$) et diminuer la période. Le Traceur ne prend plus qu'un point par état : pour cette étape, on regarde la LED, pas le tracé. La fréquence se calcule par $f = \dfrac{1}{T_{HAUT} + T_{BAS}}$, avec les durées en secondes (250 ms = 0,250 s).
+
+| `T_HAUT` = `T_BAS` (ms) | 250 | 50 | 20 | 10 | 5 | 2 |
+|---|---|---|---|---|---|---|
+| Fréquence $f$ (Hz) | | | | | | |
+| Clignotement visible ? (oui / à peine / non) | | | | | | |
+| Luminosité apparente (forte / moyenne / faible) | | | | | | |
+
+- ❓ *Q8. À partir de quelle fréquence ne voit-on plus le clignotement ? Que voit l'œil à la place ? Citer un appareil du quotidien qui exploite ce phénomène. Essayer ensuite `T_HAUT` = 1 et `T_BAS` = 3 (même période de 4 ms) : la LED clignote-t-elle ? Sa luminosité change-t-elle ?*
+
+**Étape 6 (30 min) : régler la luminosité par MLI et la visualiser**
+
+Au-delà de quelques dizaines de hertz, l'œil ne perçoit plus que la **valeur moyenne** de la lumière. On règle donc la luminosité en changeant la durée d'allumage dans chaque période : c'est la **modulation de largeur d'impulsion** (MLI, ou PWM en anglais). La carte sait la produire toute seule, sans occuper le programme : c'est l'instruction `analogWrite(broche, N)`, avec $N$ de 0 à 255 (rapport cyclique $\alpha = \dfrac{N}{255}$, fréquence d'environ 490 Hz sur la broche 9).
+
+Cette fréquence est trop élevée pour le programme 2 (une mesure toutes les 50 ms). Le programme 3 transforme la carte en petit oscilloscope : il prend 50 mesures très rapprochées (une toutes les `TE` = 136 µs), calcule la valeur moyenne de la tension sur 1 000 mesures, puis envoie le tout au Traceur, qui affiche deux courbes, `u_D9` et `moyenne`. Une nouvelle image arrive chaque seconde.
+
+```cpp
+// TP 4.0, programme 3 : MLI matérielle et « oscilloscope » sur A0
+const int LED = 9;          // broche de la LED
+const int N = 64;           // commande : de 0 (éteinte) à 255 (pleine)
+const int NB = 50;          // nombre de points d'une image du Traceur
+const int TE = 136;         // durée entre deux mesures (µs)
+int mesures[NB];
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  analogWrite(LED, N);      // la MLI tourne seule, le programme est libre
+  Serial.begin(115200);
+}
+
+void loop() {
+  // 1. acquisition : NB mesures, une toutes les TE microsecondes
+  unsigned long debut = micros();
+  for (int i = 0; i < NB; i++) {
+    while (micros() - debut < (unsigned long)i * TE) { }  // attente
+    mesures[i] = analogRead(A0);
+  }
+  // 2. valeur moyenne de la tension sur 1 000 mesures
+  float somme = 0;
+  for (int i = 0; i < 1000; i++) {
+    somme = somme + analogRead(A0);
+  }
+  float moyenne = somme / 1000 * 5.0 / 1023.0;
+  // 3. envoi au Traceur : tension mesurée et valeur moyenne
+  for (int i = 0; i < NB; i++) {
+    Serial.print("u_D9:");
+    Serial.print(mesures[i] * 5.0 / 1023.0);
+    Serial.print(",moyenne:");
+    Serial.println(moyenne);
+  }
+  delay(1000);              // une nouvelle image par seconde
+}
+```
+
+- ❓ *Q9. Avec $N = 64$, faire une capture du Traceur. Compter les points sur une période et les points à l'état haut ; deux points consécutifs étant séparés de `TE` = 136 µs, en déduire la période $T$, la fréquence $f$ (comparer aux 490 Hz annoncés) et le rapport cyclique $\alpha$ (comparer à $\dfrac{N}{255}$). À combien près connaît-on $t_{haut}$ par cette lecture ? Coup de pouce : $\alpha = \dfrac{t_{haut}}{T}$, c'est-à-dire le nombre de points à l'état haut divisé par le nombre de points sur une période.*
+- ❓ *Q10. La tension de la broche vaut $U_H = 5{,}0$ V pendant $t_{haut} = \alpha T$, puis 0 V pendant le reste de la période. Montrer que sa valeur moyenne vaut $\langle u \rangle = \alpha \times U_H$. Coup de pouce : la valeur moyenne est l'aire sous la courbe sur une période, divisée par la période.*
+- ❓ *Q11. Compléter le tableau en changeant `N` dans le programme (ligne `const int N = …;`, puis téléverser). Pour les deux lignes calculées : $\alpha = \dfrac{N}{255}$, puis $\langle u \rangle = \alpha \times 5{,}0$ V (Q10). La tension moyenne se mesure au voltmètre (DCV) entre la colonne de D9 et la ligne −, comme $U_{D9}$ à l'étape 3. Chaque valeur de `N` est 4 fois la précédente : à l'œil, distingue-t-on $N = 64$ de $N = 255$ ? Et $N = 1$ de $N = 4$ ? Les marches de luminosité paraissent-elles égales ? Qu'en déduire sur la sensibilité de l'œil ?*
+
+| $N$ | 1 | 4 | 16 | 64 | 255 |
+|---|---|---|---|---|---|
+| $\alpha = N / 255$ | | | | | |
+| $\langle u \rangle$ calculée (V) | | | | | |
+| Courbe `moyenne` du Traceur (V) | | | | | |
+| $\langle u \rangle$ mesurée au multimètre (V) | | | | | |
+| Luminosité observée | | | | | |
+
+- ❓ *Q12. Le multimètre affiche-t-il 0 V, 5 V ou la valeur moyenne ? Pourquoi son affichage ne clignote-t-il pas, alors que la tension passe 490 fois par seconde de 0 V à 5 V ? Quelle valeur de `N` donne $\alpha = 50$ % ?*
+- ❓ *Q13 (pour aller plus loin). Écrire un programme qui fait « respirer » la LED : `N` augmente de 0 à 255 puis redescend, par pas de 5 toutes les 20 ms (boucle `for`). Coup de pouce : dans `loop()`, deux boucles `for` à la suite, l'une qui monte (`n = n + 5`), l'autre qui descend (`n = n - 5`), avec dans chacune `analogWrite(LED, n);` puis `delay(20);`.*
+
+**Étape 7 (5 min) : bilan**
+
+- ❓ *Q14. Le programme mesure la tension de D9 sur A0 et l'affiche. S'en sert-il pour décider de la commande de la LED ? Si l'on débranche la LED, le programme continue-t-il comme si de rien n'était ? Dans le vocabulaire du chapitre 4, cette commande est-elle en boucle ouverte ou en boucle fermée ?*
+
+**Partie B : capteur de lumière et boucle fermée (avec la photorésistance du kit)**
+
+Jusqu'ici, la LED est commandée « à l'aveugle ». On ajoute un capteur de lumière, une **photorésistance** (*photoresistor* ou *photocell* dans les kits), pour construire pas à pas les notions du chapitre 4 : capteur, consigne, écart, correcteur, perturbation, boucle ouverte et boucle fermée. Si le kit n'en contient pas, s'arrêter à l'étape 7.
+
+**Étape 8 (15 min) : un capteur de lumière**
+
+La résistance $R_L$ d'une photorésistance diminue quand elle reçoit plus de lumière : quelques centaines d'ohms en pleine lumière, quelques dizaines de kilohms dans la pénombre. Montée en diviseur de tension avec $R_2$ = 1 kΩ (anneaux marron, noir, rouge) entre 5V et GND, elle donne sur A1 la tension $U_{A1} = 5{,}0 \times \dfrac{R_2}{R_L + R_2}$, que `analogRead(A1)` convertit en un nombre de 0 à 1023. Câbler la photorésistance à côté de la LED (figures 6 et 7) ; le fil bleu de A0 reste en place.
+
+<p align="center"><img src="figures/TP/tp_4_0_schema_photoresistance.svg" width="640" alt="Schéma de câblage de la partie B : photorésistance RL éclairée par la LED et par la salle, en diviseur avec R2 de 1 kilohm sur A1"/></p>
+
+<p align="center"><em>Figure 6 : Schéma de câblage de la partie B : la photorésistance RL reçoit la lumière de la salle et celle de la LED.</em></p>
+
+<p align="center"><img src="figures/TP/tp_4_0_plaque_photoresistance.svg" width="680" alt="Diagramme de câblage de la partie B sur la plaque d'essai"/></p>
+
+<p align="center"><em>Figure 7 : Diagramme de câblage de la partie B.</em></p>
+
+Le programme 4 sert pour toute la partie B : seule la constante `MODE` change d'une étape à l'autre. Le Traceur affiche la lumière mesurée (`lumiere`, de 0 à 1023), la commande de la LED (`commande`, de 0 à 255) et, selon le mode, le seuil ou la consigne.
+
+```cpp
+// TP 4.0, programme 4 : capteur de lumière, veilleuse et régulation
+const int MODE = 0;         // 0 : mesure ; 1 : veilleuse ; 2 : régulation
+const int N_FIXE = 0;       // mode 0 : commande fixe de la LED (0 à 255)
+const int SEUIL = 400;      // mode 1 : LED allumée si lumière < SEUIL
+const int CONSIGNE = 600;   // mode 2 : lumière visée (0 à 1023)
+const int PAS_CMD = 2;      // mode 2 : correction à chaque tour de boucle
+const int LED = 9;          // broche de la LED
+int commande = 0;           // commande de la LED, de 0 à 255
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(115200);
+}
+
+void loop() {
+  int lumiere = analogRead(A1);       // 0 (noir) à 1023 (très éclairé)
+  if (MODE == 0) {
+    commande = N_FIXE;                // commande fixe, quoi qu'il arrive
+  } else if (MODE == 1) {
+    // veilleuse : LED allumée dans le noir, éteinte sinon
+    if (lumiere < SEUIL) commande = 255;
+    else commande = 0;
+  } else {
+    int ecart = CONSIGNE - lumiere;   // écart = consigne - mesure
+    // correcteur « à petits pas »
+    if (ecart > 0) commande = commande + PAS_CMD;  // trop sombre
+    if (ecart < 0) commande = commande - PAS_CMD;  // trop clair
+    commande = constrain(commande, 0, 255);        // limites de la MLI
+  }
+  analogWrite(LED, commande);
+  // envoi au Traceur série
+  Serial.print("lumiere:");
+  Serial.print(lumiere);
+  Serial.print(",commande:");
+  Serial.print(commande);
+  if (MODE == 1) {
+    Serial.print(",seuil:");
+    Serial.print(SEUIL);
+  }
+  if (MODE == 2) {
+    Serial.print(",consigne:");
+    Serial.print(CONSIGNE);
+  }
+  Serial.println();
+  delay(50);                          // un tour de boucle toutes les 50 ms
+}
+```
+
+Téléverser avec `MODE = 0` et `N_FIXE = 0` (LED éteinte). Relever la lumière mesurée dans chaque situation :
+
+| Situation | Salle éclairée | Main à 5 cm au-dessus (ombre) | Lampe d'un téléphone au-dessus | Lumières de la salle éteintes (si possible) |
+|---|---|---|---|---|
+| Lumière mesurée (0 à 1023) | | | | |
+
+- ❓ *Q15. La mesure augmente-t-elle avec la lumière reçue ? Le justifier avec l'expression de $U_{A1}$ : que devient $U_{A1}$ quand $R_L$ diminue ? Coup de pouce : $R_L$ est au dénominateur ; quand le dénominateur d'une fraction diminue, la fraction augmente.*
+
+**Étape 9 (15 min) : une veilleuse automatique**
+
+Glisser un écran de papier (une feuille pliée) entre la LED et la photorésistance : la photorésistance ne voit plus que la lumière de la salle. Choisir un `SEUIL` entre la mesure « salle éclairée » et la mesure « main au-dessus » (tableau de l'étape 8), passer `MODE = 1` et téléverser. Passer la main au-dessus de la photorésistance, puis l'enlever.
+
+- ❓ *Q16. Décrire le fonctionnement de la veilleuse. Le montage est automatique et possède un capteur : la photorésistance mesure-t-elle la lumière produite par la LED ? Si la LED grillait, le programme le saurait-il ? La commande de la LED est-elle en boucle ouverte ou en boucle fermée ? Citer un appareil du quotidien qui fonctionne ainsi.*
+
+**Étape 10 (10 min) : la veilleuse qui se voit**
+
+Retirer l'écran de papier et plier les pattes de la LED pour qu'elle éclaire la photorésistance, à 1 cm environ. Garder `MODE = 1` et repasser la main au-dessus du montage.
+
+- ❓ *Q17. Que fait la LED ? Faire une capture du Traceur. Expliquer ce comportement en décrivant un cycle complet, en commençant par : « la salle est sombre, donc la LED s'allume ; … ». La lumière de la LED revient maintenant au capteur : la boucle est-elle ouverte ou fermée ? Ce fonctionnement est-il satisfaisant ?*
+
+**Étape 11 (20 min) : réguler la lumière**
+
+Le but est maintenant de garder constante la lumière reçue par la photorésistance (salle et LED réunies), comme un éclairage de bureau qui complète la lumière du jour. La LED reste tournée vers la photorésistance.
+
+1. Avec `MODE = 0`, salle éclairée et sans la main, relever la lumière mesurée pour `N_FIXE` = 0 puis `N_FIXE` = 255.
+2. Choisir une `CONSIGNE` à mi-chemin entre ces deux mesures, passer `MODE = 2` et téléverser.
+3. Faire les perturbations suivantes, quelques secondes chacune : la main au-dessus du montage (ombre), la lampe du téléphone, les lumières de la salle éteintes puis rallumées.
+
+| `N_FIXE` | 0 | 255 |
+|---|---|---|
+| Lumière mesurée (0 à 1023) | | |
+
+- ❓ *Q18. Expliquer en une phrase ce que fait le correcteur « à petits pas ». Au démarrage, que font la commande et la lumière mesurée ? Pour chaque perturbation, comment réagit la LED, et la lumière mesurée revient-elle à la consigne ? Que se passe-t-il si la lampe du téléphone apporte à elle seule plus de lumière que la consigne ?*
+- ❓ *Q19. Dessiner le schéma-bloc de la boucle (consigne, comparateur, correcteur, actionneur, système, capteur, perturbations) en nommant les éléments réels du montage. Quelles lignes du programme jouent le rôle du comparateur et du correcteur ? Coup de pouce : reprendre le schéma-bloc du cours (chapitre 4, §4.1) et y placer : `CONSIGNE`, la ligne `ecart = CONSIGNE - lumiere`, le correcteur « à petits pas », la LED, la lumière reçue, la photorésistance avec `analogRead(A1)`, et la lumière de la salle (perturbation).*
+- ❓ *Q20. Essayer `PAS_CMD` = 20, puis `PAS_CMD` = 1. Qu'est-ce qui change dans la rapidité de la correction et autour de la consigne ? Quel compromis retrouve-t-on ?*
+
+**Étape 12 (10 min) : bilan du TP**
+
+- ❓ *Q21. Compléter le tableau pour les quatre montages du TP, puis écrire en deux phrases à quelle condition une commande est en boucle fermée.*
+
+| | LED clignotante (programme 2) | Veilleuse avec écran (étape 9) | Veilleuse qui se voit (étape 10) | Régulation (étape 11) |
+|---|---|---|---|---|
+| Un capteur est-il utilisé ? | | | | |
+| La commande dépend-elle d'une mesure ? | | | | |
+| La lumière de la LED revient-elle au capteur ? | | | | |
+| Boucle ouverte ou boucle fermée ? | | | | |
+| Comportement obtenu | | | | |
+
+Le TP 4.3 reprend cette démarche et étudie l'erreur statique d'une boucle fermée.
+
+- **Livrable :** partie A : schéma du montage, calculs des Q1 et Q2, tableau des mesures au multimètre, captures du Traceur série (Q6 et Q9), tableaux complétés, réponses Q1 à Q14, une photo du montage. Partie B : tableaux des étapes 8 et 11, captures du Traceur (étapes 10 et 11), schéma-bloc, tableau de synthèse, réponses Q15 à Q21.
+
+---
 
 <a id="sec-tp-4-1-boucle-ouverte-boucle-fermee"></a>
 

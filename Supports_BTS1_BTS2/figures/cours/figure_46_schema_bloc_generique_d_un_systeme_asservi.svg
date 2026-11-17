@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Schéma-bloc générique d'un système asservi : consigne, comparateur, correcteur, actionneur, système, capteur et boucle de retour">
+<rect id="fond-blanc" x="0" y="0" width="800" height="250" fill="#ffffff"/>
+<!-- Consigne -->
+<text x="10.0" y="87.0" font-size="15" fill="#111" font-weight="bold">Consigne</text>
+<line x1="10.0" y1="95.0" x2="85.0" y2="95.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="92.0,95.0 85.0,98.8 85.0,91.2" fill="#111" stroke="#111" stroke-width="1"/>
+<!-- Comparateur (soustracteur) -->
+<circle cx="110.0" cy="95.0" r="18.0" fill="#ffffff" stroke="#111" stroke-width="1.6"/>
+<line x1="97.3" y1="82.3" x2="122.7" y2="107.7" stroke="#111" stroke-width="1.2"/>
+<line x1="122.7" y1="82.3" x2="97.3" y2="107.7" stroke="#111" stroke-width="1.2"/>
+<text x="86.0" y="81.0" font-size="16" fill="#111" font-weight="bold">+</text>
+<text x="118.0" y="131.0" font-size="18" fill="#111" font-weight="bold">−</text>
+<text x="110.0" y="65.0" font-size="13" text-anchor="middle" fill="#777">comparateur</text>
+<!-- Ecart -->
+<line x1="128.0" y1="95.0" x2="179.0" y2="95.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="186.0,95.0 179.0,98.8 179.0,91.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="157.0" y="87.0" font-size="13" text-anchor="middle" fill="#d9480f">écart ε</text>
+<!-- Correcteur -->
+<rect x="188.0" y="71.0" width="118.0" height="48.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="247.0" y="100.0" font-size="15" text-anchor="middle" fill="#111">Correcteur</text>
+<line x1="306.0" y1="95.0" x2="369.0" y2="95.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="376.0,95.0 369.0,98.8 369.0,91.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="341.0" y="87.0" font-size="13" text-anchor="middle" fill="#777">commande</text>
+<!-- Actionneur -->
+<rect x="378.0" y="71.0" width="118.0" height="48.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="437.0" y="100.0" font-size="15" text-anchor="middle" fill="#111">Actionneur</text>
+<line x1="496.0" y1="95.0" x2="533.0" y2="95.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="540.0,95.0 533.0,98.8 533.0,91.2" fill="#111" stroke="#111" stroke-width="1"/>
+<!-- Systeme (procede) -->
+<rect x="542.0" y="71.0" width="118.0" height="48.0" rx="6" fill="#fdf0e9" stroke="#d9480f" stroke-width="1.6"/>
+<text x="601.0" y="94.0" font-size="15" text-anchor="middle" fill="#111">Système</text>
+<text x="601.0" y="110.0" font-size="13" text-anchor="middle" fill="#777">(procédé)</text>
+<!-- Perturbation -->
+<line x1="601.0" y1="22.0" x2="601.0" y2="62.0" stroke="#45700f" stroke-width="1.8"/>
+<polygon points="601.0,69.0 597.2,62.0 604.8,62.0" fill="#45700f" stroke="#45700f" stroke-width="1"/>
+<text x="611.0" y="30.0" font-size="14" fill="#45700f">perturbation</text>
+<!-- Sortie -->
+<line x1="660.0" y1="95.0" x2="763.0" y2="95.0" stroke="#111" stroke-width="1.4"/>
+<polygon points="770.0,95.0 763.0,98.8 763.0,91.2" fill="#111" stroke="#111" stroke-width="1"/>
+<text x="790.0" y="87.0" font-size="15" text-anchor="end" fill="#111" font-weight="bold">Sortie</text>
+<!-- Point de prelevement et boucle de retour -->
+<circle cx="720.0" cy="95.0" r="3.5" fill="#111" stroke="none" stroke-width="1.4"/>
+<polyline points="720.0,95.0 720.0,190.0 498.0,190.0" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="496.0,190.0 503.0,186.2 503.0,193.8" fill="#1f6f8b" stroke="#1f6f8b" stroke-width="1"/>
+<!-- Capteur -->
+<rect x="378.0" y="166.0" width="118.0" height="48.0" rx="6" fill="#e8f0f3" stroke="#1f6f8b" stroke-width="1.6"/>
+<text x="437.0" y="195.0" font-size="15" text-anchor="middle" fill="#111">Capteur</text>
+<polyline points="378.0,190.0 110.0,190.0 110.0,115.0" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="110.0,113.0 113.8,120.0 106.2,120.0" fill="#1f6f8b" stroke="#1f6f8b" stroke-width="1"/>
+<text x="238.0" y="182.0" font-size="14" text-anchor="middle" fill="#1f6f8b">mesure (retour)</text>
+<text x="400.0" y="240.0" font-size="13" text-anchor="middle" fill="#777">chaîne directe : de la consigne vers la sortie · chaîne de retour : du capteur vers le comparateur</text>
+</svg>

@@ -43,7 +43,7 @@
     - [3.9 Liaison hertzienne](#39-liaison-hertzienne)
       - [LoRa et LoRaWAN : un réseau radio longue portée pour l'IoT](#lora-et-lorawan--un-réseau-radio-longue-portée-pour-liot)
     - [3.10 Modélisation d'une ligne de transmission](#310-modélisation-dune-ligne-de-transmission)
-    - [3.11 Propagation impulsionnelle et réflexions](#311-propagation-impulsionnelle-et-réflexions)
+    - [3.11 Propagation impulsionnelle et réflexions](#311-propagation-impulsionnelle-et-réflexions-bonus)
       - [Coefficient de vélocité, célérité et retard dans un câble](#coefficient-de-vélocité-célérité-et-retard-dans-un-câble)
       - [Le réflectomètre (TDR) : localiser un défaut par son écho](#le-réflectomètre-tdr--localiser-un-défaut-par-son-écho)
       - [Lire un écho : signe et amplitude selon la charge](#lire-un-écho--signe-et-amplitude-selon-la-charge)
@@ -55,13 +55,27 @@
     - [Erreurs fréquentes des étudiants](#erreurs-fréquentes-des-étudiants-1)
   - [Chapitre 4 : Systèmes bouclés et asservissement](#chapitre-4--systèmes-bouclés-et-asservissement)
     - [4.1 Boucle ouverte, boucle fermée : vocabulaire et principes](#41-boucle-ouverte-boucle-fermée--vocabulaire-et-principes)
+      - [Identifier les éléments d'une boucle : une méthode en cinq questions](#identifier-les-éléments-dune-boucle--une-méthode-en-cinq-questions)
+      - [Pourquoi la boucle corrige : le signe de l'écart](#pourquoi-la-boucle-corrige--le-signe-de-lécart)
+      - [Le correcteur : tout ou rien, proportionnel ou intégral](#le-correcteur--tout-ou-rien-proportionnel-ou-intégral)
+      - [Les trois qualités d'un asservissement : précision, rapidité, stabilité](#les-trois-qualités-dun-asservissement--précision-rapidité-stabilité)
     - [4.2 Modélisation d'un système linéaire](#42-modélisation-dun-système-linéaire)
+      - [Une équation différentielle, c'est quoi ?](#une-équation-différentielle-cest-quoi-)
+      - [Linéaire ou non : le test de proportionnalité](#linéaire-ou-non--le-test-de-proportionnalité)
+      - [Prévoir l'ordre : compter les réservoirs d'énergie](#prévoir-lordre--compter-les-réservoirs-dénergie)
     - [4.3 Les systèmes du premier ordre](#43-les-systèmes-du-premier-ordre)
+      - [Établir et lire une équation du premier ordre](#établir-et-lire-une-équation-du-premier-ordre)
     - [4.4 Les systèmes du second ordre](#44-les-systèmes-du-second-ordre)
-    - [4.5 De l'équation différentielle à la transmittance (fonction de transfert)](#45-de-léquation-différentielle-à-la-transmittance-fonction-de-transfert)
+      - [Comprendre et identifier un second ordre](#comprendre-et-identifier-un-second-ordre)
+    - [4.5 De l'équation différentielle à la transmittance (fonction de transfert)](#45-de-léquation-différentielle-à-la-transmittance-fonction-de-transfert-bonus)
+      - [Écrire une transmittance pas à pas](#écrire-une-transmittance-pas-à-pas)
     - [4.6 Réponse temporelle : la réponse à un échelon](#46-réponse-temporelle--la-réponse-à-un-échelon)
+      - [Premier ordre : comprendre la courbe et l'exploiter](#premier-ordre--comprendre-la-courbe-et-lexploiter)
+      - [Second ordre : exploiter un relevé](#second-ordre--exploiter-un-relevé)
     - [4.7 Identifier la nature d'un système à partir de sa réponse à un échelon](#47-identifier-la-nature-dun-système-à-partir-de-sa-réponse-à-un-échelon)
+      - [Premier ou second ordre ? Grille de lecture d'une réponse indicielle](#premier-ou-second-ordre--grille-de-lecture-dune-réponse-indicielle)
     - [Erreurs fréquentes des étudiants](#erreurs-fréquentes-des-étudiants-2)
+    - [Pour aller plus loin](#pour-aller-plus-loin-bonus)
   - [Chapitre 5 : Traitement du signal](#chapitre-5--traitement-du-signal)
     - [5.1 Analyse temporelle des signaux](#51-analyse-temporelle-des-signaux)
     - [5.2 Analyse fréquentielle des signaux](#52-analyse-fréquentielle-des-signaux)
@@ -1481,7 +1495,7 @@ Le serveur réseau choisira un SF intermédiaire, par exemple SF9 (S ≈ −129 
 
 <a id="sec-3-11-propagation-impulsionnelle-et-reflexions"></a>
 
-### 3.11 Propagation impulsionnelle et réflexions
+### 3.11 Propagation impulsionnelle et réflexions `Bonus`
 
 - Le long d'une ligne de longueur l, un signal met un temps $\Delta t = \dfrac{l}{c}$ pour atteindre l'autre extrémité (retard de propagation).
 
@@ -1791,6 +1805,10 @@ $$A_{(dB)} = A_l \times l \tag{27f}$$
 
 ### 4.1 Boucle ouverte, boucle fermée : vocabulaire et principes
 
+Régler la température de sa douche est un asservissement que chacun réalise sans y penser. On veut une eau à environ 38 °C : c'est la **consigne**. La main placée sous le jet **mesure** la température réelle ; le cerveau la **compare** à ce qu'il veut et décide dans quel sens tourner le mitigeur ; la main tourne le mitigeur, qui **agit** sur le mélange d'eau chaude et d'eau froide. Si quelqu'un ouvre un robinet d'eau chaude ailleurs dans le logement (une **perturbation**), l'eau refroidit, la main le sent et on corrige. L'information fait le tour complet, de la main au mitigeur, du mitigeur à l'eau, puis de l'eau à la main : c'est une **boucle**. Régler le mitigeur une fois pour toutes, puis ne plus mettre la main sous le jet, c'est au contraire agir « à l'aveugle » : la boucle est **ouverte**.
+
+Ce chapitre met des mots précis sur cette situation (§4.1), puis donne les outils pour prévoir et mesurer la façon dont la sortie d'un système rejoint sa consigne : modèles (§4.2 à §4.5) et lecture des réponses (§4.6 et §4.7).
+
 **Boucle ouverte / boucle fermée**
 
 - **Boucle ouverte :** la commande envoyée à l'actionneur ne dépend pas du résultat réellement obtenu en sortie. Simple à mettre en œuvre, mais sensible aux perturbations (aucune correction automatique).
@@ -1834,6 +1852,127 @@ L'intérêt d'un système bouclé est justement de pouvoir imposer, par le choix
 
 > → **Application concrète :** **La régulation thermique d'un serveur.** Un serveur compare en permanence la température mesurée par ses sondes (mesure) à une température cible (consigne), et ajuste la vitesse de ses ventilateurs (actionneur) en fonction de l'écart : c'est un système en boucle fermée. Un ordinateur portable qui accélère ses ventilateurs sous charge, ou un datacenter qui régule sa climatisation, fonctionnent sur ce même principe.
 
+#### Identifier les éléments d'une boucle : une méthode en cinq questions
+
+Face à un système réel, on retrouve les blocs du schéma-bloc (Figure 46) en se posant cinq questions, dans cet ordre :
+
+1. **Que veut-on obtenir ?** C'est la **grandeur réglée** (la sortie) ; la valeur visée est la **consigne**.
+2. **Qu'est-ce qui agit physiquement sur cette grandeur ?** C'est l'**actionneur** (moteur, résistance chauffante, LED, vanne...), piloté par un signal de commande (tension, rapport cyclique d'une MLI).
+3. **Avec quoi mesure-t-on la grandeur réglée ?** C'est le **capteur**. S'il n'y en a pas, ou s'il mesure autre chose que la grandeur réglée, la boucle est ouverte.
+4. **Qui compare et calcule la commande ?** Ce sont le **comparateur** et le **correcteur** : un thermostat, une carte électronique ou quelques lignes de programme dans un microcontrôleur.
+5. **Qu'est-ce qui modifie la sortie sans qu'on le veuille ?** Ce sont les **perturbations**.
+
+| Élément de la boucle | Douche | Processeur refroidi par un ventilateur | Régulateur de vitesse d'une voiture |
+|---|---|---|---|
+| Grandeur réglée | Température de l'eau | Température du processeur | Vitesse du véhicule |
+| Consigne | Environ 38 °C | Température cible (par exemple 70 °C) | Vitesse choisie (par exemple 110 km/h) |
+| Actionneur | Main et mitigeur | Ventilateur (commande MLI) | Moteur (par l'accélérateur électronique) |
+| Capteur | Main sous le jet | Sonde de température du processeur | Capteurs de vitesse des roues |
+| Comparateur et correcteur | Cerveau | Contrôleur de la carte mère | Calculateur du véhicule |
+| Perturbations | Robinet ouvert ailleurs | Charge de calcul, température de la salle | Côte, vent, chargement |
+
+**Avoir un capteur ne suffit pas.** Un lampadaire qui s'allume à la tombée de la nuit possède un capteur de lumière, mais ce capteur est tourné vers le ciel : il mesure la lumière du jour, pas l'éclairement produit par la lampe. Si l'ampoule grille, rien ne le détecte et rien ne corrige. La commande est **automatique**, mais en **boucle ouverte**. La boucle n'est fermée que si le capteur mesure **la grandeur sur laquelle agit l'actionneur** : l'information doit pouvoir faire le tour complet, de la commande à la sortie, puis de la sortie au comparateur.
+
+> → **Application concrète :** **La luminosité automatique d'un smartphone.** Le capteur de lumière ambiante, placé près de la caméra frontale, fait éclaircir l'écran en plein soleil et l'assombrit dans le noir. Mais il mesure la lumière de la pièce, pas celle de l'écran : la luminosité de l'écran est commandée en boucle ouverte, d'après une table de correspondance « lumière ambiante → luminosité ». À l'inverse, le ventilateur d'un processeur est en boucle fermée : la sonde mesure justement la température que le ventilateur fait baisser.
+
+#### Pourquoi la boucle corrige : le signe de l'écart
+
+Suivons le signal autour de la boucle avec la buse chauffante d'une imprimante 3D, dont la consigne vaut 210 °C :
+
+1. la sonde mesure 200 °C ;
+2. le comparateur calcule l'écart ε = consigne − mesure = 210 − 200 = +10 °C : un écart **positif** signifie que la sortie est **trop basse** ;
+3. le correcteur augmente la commande de la résistance chauffante ;
+4. la buse chauffe, la mesure monte et l'écart diminue, donc la correction aussi ;
+5. si la buse dépasse 210 °C, l'écart devient **négatif** et le correcteur réduit la chauffe.
+
+La boucle tourne ainsi en permanence, et la correction s'oppose toujours à l'écart : on parle de **rétroaction négative** ou de **contre-réaction**. C'est le signe « moins » du comparateur qui fait corriger dans le bon sens. Une boucle n'est donc pas forcément corrective : si la mesure était **ajoutée** à la consigne au lieu d'en être retranchée, chaque écart serait amplifié au lieu d'être réduit. C'est une **rétroaction positive** : la sortie s'emballe jusqu'à la limite de l'actionneur.
+
+> → **Application concrète :** **L'effet Larsen.** Un micro placé trop près du haut-parleur qui diffuse sa propre voix capte le son, l'amplificateur le renforce, le haut-parleur le renvoie plus fort vers le micro, qui le capte à nouveau... La boucle renforce le signal au lieu de le corriger : un sifflement monte jusqu'à la puissance maximale de l'amplificateur. On l'arrête en éloignant le micro ou en baissant le volume, ce qui affaiblit la boucle.
+
+**La boucle dans un programme.** Dans un microcontrôleur, la boucle est la fonction `loop()`, exécutée sans fin, souvent des dizaines ou des centaines de fois par seconde. Chaque bloc du schéma-bloc y devient une ligne de code :
+
+```cpp
+const int CONSIGNE = 600;   // valeur visée pour la mesure (0 à 1023)
+const float K = 0.5;        // gain du correcteur proportionnel
+
+void loop() {
+  int mesure = analogRead(A0);              // capteur : lecture de la sortie
+  int ecart = CONSIGNE - mesure;            // comparateur : écart = consigne - mesure
+  int commande = K * ecart;                 // correcteur : calcul de la commande
+  commande = constrain(commande, 0, 255);   // limites de l'actionneur (MLI)
+  analogWrite(9, commande);                 // actionneur : envoi de la commande
+  delay(10);                                // un tour de boucle toutes les 10 ms
+}
+```
+
+#### Le correcteur : tout ou rien, proportionnel ou intégral
+
+Le comparateur indique **dans quel sens** corriger ; le correcteur décide **de combien**. Trois stratégies simples couvrent la plupart des régulations rencontrées en BTS.
+
+**Correcteur tout ou rien (TOR).** La commande ne prend que deux valeurs : marche (100 %) quand la sortie est trop basse, arrêt (0 %) quand elle est trop haute. C'est le thermostat d'un radiateur, d'un réfrigérateur ou d'un fer à repasser : un simple relais suffit comme actionneur. Mais la sortie ne se stabilise jamais : l'actionneur est toujours soit à fond, soit arrêté, et la sortie **oscille en permanence** autour de la consigne. Avec un seul seuil réglé sur la consigne, le relais commuterait sans cesse au voisinage de celle-ci (au moindre bruit de mesure) et s'userait très vite. On utilise donc deux seuils, de part et d'autre de la consigne : c'est l'**hystérésis** (Figure 93). L'écart entre les seuils fixe l'amplitude des oscillations : plus il est petit, plus la température est précise, mais plus l'actionneur commute souvent.
+
+<p align="center">
+<img src="figures/cours/figure_93_correcteur_tout_ou_rien_avec_hysteresis.svg" alt="Figure 93 : Correcteur tout ou rien avec hystérésis"/>
+</p>
+
+<p align="center"><em>Figure 93 : Correcteur tout ou rien avec hystérésis : chauffage d'une pièce, consigne 20 °C, mise en marche sous 19 °C et arrêt au-dessus de 21 °C. La température oscille en permanence entre les deux seuils.</em></p>
+
+**Correcteur proportionnel (P).** La commande est proportionnelle à l'écart : u = K × ε, où K est le **gain** du correcteur. Un grand écart provoque une forte correction, un petit écart une correction douce : la sortie peut se stabiliser au lieu d'osciller. Ce correcteur garde cependant un défaut : si l'écart devenait nul, la commande serait nulle et l'actionneur s'arrêterait. En régime établi, il **reste donc toujours un écart**, juste assez grand pour produire la commande nécessaire : c'est l'**erreur statique** $\varepsilon_s$.
+
+On la calcule pour un système d'amplification statique G (en régime établi, sa sortie vaut S = G × u) piloté avec une consigne C :
+
+- système : S = G × u ;
+- correcteur : u = K × ε ;
+- comparateur : ε = C − S.
+
+En remplaçant S puis u : ε = C − G × K × ε, soit ε × (1 + G·K) = C, d'où :
+
+<a id="eq-27g"></a>
+
+$$\varepsilon_s = \dfrac{C}{1 + G \cdot K} \tag{27g}$$
+
+Le produit G·K est sans unité. Exemple pour G = 2 et une consigne C = 100 :
+
+| Gain K du correcteur | 1 | 4 | 9 | 49 |
+|---|---|---|---|---|
+| G·K | 2 | 8 | 18 | 98 |
+| Erreur statique $\varepsilon_s$ | 33 | 11 | 5,3 | 1,0 |
+| Sortie S = C − $\varepsilon_s$ | 67 | 89 | 95 | 99 |
+
+Plus le gain est grand, plus l'erreur statique est faible. La boucle réduit de la même façon l'effet des perturbations : une perturbation qui décalerait la sortie de ΔS en boucle ouverte ne la décale plus que de ΔS / (1 + G·K) en boucle fermée. On ne peut pourtant pas augmenter K sans limite : un gain trop fort fait osciller la sortie (Figure 94), et la commande atteint vite les limites de l'actionneur. En pratique, on ajoute souvent à K × ε une commande de base, celle qui donne la consigne en l'absence de perturbation : l'écart est alors nul au point de réglage, mais il réapparaît dès qu'une perturbation survient.
+
+**Correcteur intégral (I).** Au lieu de calculer la commande d'un coup, le correcteur la **modifie un peu à chaque tour de boucle**, d'autant plus que l'écart est grand : `commande = commande + Ki * ecart`. Tant que l'écart n'est pas nul, la commande continue d'évoluer : la sortie ne peut donc se stabiliser que lorsque l'écart est **exactement nul**, et l'erreur statique disparaît. En contrepartie, la correction met plus de temps à se construire, et un pas trop grand fait dépasser la consigne puis osciller autour. Le correcteur « à petits pas » du TP 4.0 en est une version simplifiée.
+
+**Limite commune : la saturation.** La commande d'un actionneur réel est bornée : une MLI ne dépasse pas 100 % (255 pour `analogWrite`), un radiateur a une puissance maximale. Si une perturbation demande plus que ce que l'actionneur peut fournir, la commande reste bloquée à sa limite et la sortie s'écarte de la consigne, quel que soit le correcteur : la régulation **décroche**.
+
+| Correcteur | Commande calculée | Erreur statique | Point faible |
+|---|---|---|---|
+| Tout ou rien | 100 % ou 0 % selon le signe de l'écart | Pas de régime établi : oscillation permanente entre les seuils | Usure de l'actionneur, sortie jamais stable |
+| Proportionnel (P) | u = K × ε | Non nulle ; diminue quand K augmente (27g) | Oscille si K est trop grand |
+| Intégral (I) | Augmente tant que ε > 0, diminue tant que ε < 0 | Nulle | Plus lent, peut dépasser la consigne |
+
+> → **Application concrète :** **Le régulateur PID des imprimantes 3D et des drones.** Les régulateurs industriels combinent une action proportionnelle (P) pour réagir fort aux grands écarts, une action intégrale (I) pour annuler l'erreur statique et une action dérivée (D) qui réagit à la vitesse de variation de l'écart, pour freiner la sortie avant qu'elle ne dépasse la consigne. Le micrologiciel d'une imprimante 3D règle ainsi la température de sa buse à un ou deux degrés près, et le contrôleur de vol d'un drone corrige son inclinaison plusieurs centaines de fois par seconde.
+
+#### Les trois qualités d'un asservissement : précision, rapidité, stabilité
+
+Pour juger une boucle fermée, on applique un changement brusque de consigne (un **échelon**, §4.6) et on observe comment la sortie la rejoint. Trois critères résument son comportement :
+
+| Qualité | Question posée | Grandeur mesurée |
+|---|---|---|
+| **Précision** | La sortie atteint-elle la consigne ? | Erreur statique $\varepsilon_s$ (27g), en valeur ou en % de la consigne |
+| **Rapidité** | En combien de temps ? | Temps de réponse à 5 %, $t_{R5\%}$ (31) |
+| **Stabilité** | La sortie se stabilise-t-elle, et avec quelles oscillations ? | Dépassement D% (32), nombre d'oscillations |
+
+Ces qualités s'opposent souvent. La Figure 94 montre une même boucle fermée, réglée avec un correcteur proportionnel de gain croissant. Avec un gain faible, la sortie se stabilise sans osciller, mais reste loin de la consigne. Avec un gain fort, elle monte plus vite et s'approche de la consigne, mais oscille longtemps. Régler un correcteur, c'est chercher le meilleur compromis : en général un léger dépassement, qui correspond à un amortissement m ≈ 0,7 (§4.6). Un système **instable** est le cas extrême : ses oscillations grandissent au lieu de s'amortir, jusqu'à la saturation de l'actionneur.
+
+<p align="center">
+<img src="figures/cours/figure_94_effet_du_gain_du_correcteur_proportionnel.svg" alt="Figure 94 : Effet du gain d'un correcteur proportionnel"/>
+</p>
+
+<p align="center"><em>Figure 94 : Réponse d'une même boucle fermée à un échelon de consigne, pour trois valeurs du gain K d'un correcteur proportionnel : plus K est grand, plus l'erreur statique est faible, mais plus la sortie oscille.</em></p>
+
+Prévoir et chiffrer ces trois qualités demande un **modèle** du système : c'est l'objet de la suite du chapitre.
+
 ---
 
 <a id="sec-4-2-modelisation-d-un-systeme-lineaire"></a>
@@ -1844,6 +1983,39 @@ L'intérêt d'un système bouclé est justement de pouvoir imposer, par le choix
 - L'**ordre** du système est le degré de cette équation différentielle. En pratique, la plupart des systèmes physiques sont modélisables, en première approche, par une équation du premier ou du second ordre.
 
 > → **Application concrète :** **La modélisation d'un ventilateur ou d'un disque dur.** Avant de programmer la régulation de vitesse d'un ventilateur, on modélise son comportement : un moteur avec son inertie et ses frottements obéit à une équation différentielle du premier ordre. Connaître cette équation permet au logiciel de commande de prévoir la réponse du moteur et de régler la correction sans essais-erreurs.
+
+#### Une équation différentielle, c'est quoi ?
+
+- La **dérivée** ds/dt est la **vitesse de variation** de s : de combien s change en une seconde. Sur la courbe s(t), c'est la **pente** de la tangente. Elle s'exprime dans l'unité de s divisée par des secondes : °C/s pour une température, V/s pour une tension.
+- Une **équation différentielle** relie une grandeur à sa vitesse de variation. Elle ne donne pas directement la valeur de s : elle donne **la règle** qui fixe, à chaque instant, comment s évolue.
+
+*Exemple :* un café posé dans une pièce à 20 °C refroidit d'autant plus vite qu'il est chaud : il perd plusieurs degrés par minute à 80 °C, presque plus rien à 25 °C. Cette règle s'écrit $\tau \dfrac{d\theta}{dt} = -(\theta - 20)$, soit $\tau \dfrac{d\theta}{dt} + \theta = 20$ : c'est exactement la forme du premier ordre (28), avec la température de la pièce comme entrée et une constante de temps τ de l'ordre d'une demi-heure pour une tasse.
+
+**Vérifier les unités.** Tous les termes d'une équation ont la même unité. Dans τ (ds/dt) + s, le terme τ (ds/dt) a l'unité de s, donc τ s'exprime en secondes. Ce réflexe permet de repérer une constante de temps dans n'importe quelle équation, et de détecter une erreur de calcul.
+
+#### Linéaire ou non : le test de proportionnalité
+
+- Un système est **linéaire** quand ses effets sont proportionnels à leurs causes : une variation d'entrée deux fois plus grande donne une variation de sortie deux fois plus grande, et deux entrées appliquées ensemble produisent la somme de leurs effets (**superposition**).
+- Les équations (28) et (29) sont linéaires : s et ses dérivées n'y apparaissent qu'à la puissance 1, multipliées par des constantes. Un terme en s², en √s ou un seuil rend le système **non linéaire**.
+- Beaucoup de systèmes réels ne sont pas linéaires sur toute leur plage : une diode (seuil de conduction, §1.4), un AOP qui sature, une commande MLI bornée entre 0 et 100 %, un correcteur tout ou rien, une photorésistance. On les traite comme linéaires **autour d'un point de fonctionnement**, pour de petites variations : on remplace leur caractéristique par sa tangente en ce point.
+
+> → **Application concrète :** **La pente autour du point de fonctionnement.** Dans une boucle LED-photorésistance (TP 4.3), la mesure n'est pas proportionnelle à la commande de la LED sur toute la plage 0-255. On relève donc la mesure pour quelques commandes, puis on ne retient que la **pente** de la courbe autour de la commande habituelle : c'est l'amplification statique G utilisée dans l'équation (27g) pour prévoir l'erreur statique.
+
+#### Prévoir l'ordre : compter les réservoirs d'énergie
+
+L'ordre d'un système se devine souvent avant tout calcul : chaque élément capable de **stocker de l'énergie** introduit une dérivée, donc un ordre. C'est cette réserve qui empêche la sortie de changer instantanément : il faut du temps pour la remplir ou la vider.
+
+| Réservoir | Énergie stockée | Grandeur qui ne peut pas varier brusquement |
+|---|---|---|
+| Condensateur (capacité C) | Électrique : ½ C u² | Tension $u_C$ |
+| Bobine (inductance L) | Magnétique : ½ L i² | Intensité $i_L$ |
+| Masse en mouvement, rotor (inertie J) | Cinétique : ½ J Ω² | Vitesse Ω |
+| Ressort (raideur k) | Élastique : ½ k x² | Allongement x |
+| Corps qui chauffe (capacité thermique $C_{TH}$) | Thermique : $C_{TH}$ × Δθ | Température θ |
+
+- **Un réservoir : premier ordre.** Circuit RC, moteur de ventilateur (inertie et frottements), composant qui chauffe (§4.3).
+- **Deux réservoirs : second ordre.** Circuit RLC, suspension d'une voiture (masse et ressort), bras d'un disque dur (§4.4). Quand les deux réservoirs **s'échangent** l'énergie (le condensateur se décharge dans la bobine, qui recharge le condensateur...), la sortie peut osciller. Quand ce sont deux réservoirs de même nature placés à la suite (deux circuits RC en cascade, une sonde de température suivie d'un filtre), le système est du second ordre mais n'oscille jamais (m ≥ 1).
+- Les éléments qui **dissipent** l'énergie (résistance, frottement, amortisseur) ne stockent rien : ils n'ajoutent pas d'ordre, mais ils amortissent la réponse.
 
 <a id="sec-4-3-les-systemes-du-premier-ordre"></a>
 
@@ -1863,7 +2035,7 @@ On retrouve cette même forme d'équation dans des domaines très différents : 
 |---|---|---|---|
 | Électrique (circuit RC) | RC (duC/dt) + uC = uE | RC | 1 |
 | Mécanique (moteur + charge, moment d'inertie J, frottement f) | (J/f)(dΩ/dt) + Ω = CM/f | J/f | 1/f |
-| Thermique (résistance chauffante, capacité thermique C_TH, résistance thermique R_TH) | R_TH·C_TH (dθ/dt) + θ = R_TH·P | R_TH·C_TH | R_TH |
+| Thermique (résistance chauffante, capacité thermique $C_{TH}$, résistance thermique $R_{TH}$) | $R_{TH}$·$C_{TH}$ (dθ/dt) + θ = $R_{TH}$·P | $R_{TH}$·$C_{TH}$ | $R_{TH}$ |
 
 **Analogie thermique-électrique**
 
@@ -1882,9 +2054,58 @@ Cette analogie permet d'associer à tout processus thermique un circuit électri
 
 <p align="center"><em>Figure 52 : Analogie électrique/mécanique/thermique.</em></p>
 
-*Exemple résolu :* un système thermique a une résistance thermique R_TH = 2,0 °C/W et une capacité thermique C_TH = 10 J/K. Sa constante de temps vaut τ = R_TH × C_TH = 20 s. Le régime permanent est atteint après Δt ≈ 3τ = 60 s.
+*Exemple résolu :* un système thermique a une résistance thermique $R_{TH}$ = 2,0 °C/W et une capacité thermique $C_{TH}$ = 10 J/K. Sa constante de temps vaut τ = $R_{TH}$ × $C_{TH}$ = 20 s. Le régime permanent est atteint après Δt ≈ 3τ = 60 s.
 
 > → **Application concrète :** **Le temps de chauffe d'un composant et la charge d'une batterie.** Un processeur qui monte en charge voit sa température évoluer selon une loi du premier ordre (constante de temps thermique liée à sa capacité et sa résistance thermiques) : c'est cette dynamique que le système de refroidissement doit anticiper. De même, la charge d'un condensateur de filtrage ou d'une petite batterie de sauvegarde suit une exponentielle de constante de temps τ = RC.
+
+#### Établir et lire une équation du premier ordre
+
+**Établir l'équation d'un circuit RC.** Un générateur de tension $u_E$ charge un condensateur C à travers une résistance R (Figure 95). On cherche l'équation qui relie la tension $u_C$ (sortie) à $u_E$ (entrée).
+
+<p align="center">
+<img src="figures/cours/figure_95_circuit_rc_charge_d_un_condensateur.svg" alt="Figure 95 : Circuit RC : charge d'un condensateur"/>
+</p>
+
+<p align="center"><em>Figure 95 : Circuit RC : le générateur charge le condensateur à travers la résistance.</em></p>
+
+1. Loi des mailles : $u_E$ = $u_R$ + $u_C$.
+2. Loi d'Ohm : $u_R$ = R × i.
+3. Relation du condensateur : l'intensité qui le traverse est proportionnelle à la vitesse de variation de sa tension (un condensateur dont la tension ne varie pas n'est traversé par aucun courant) :
+
+<a id="eq-28a"></a>
+
+$$i = C \dfrac{du_C}{dt} \tag{28a}$$
+
+4. En remplaçant : $u_E = RC \dfrac{du_C}{dt} + u_C$, soit $RC \dfrac{du_C}{dt} + u_C = u_E$.
+5. Par identification avec (28) : τ = RC et T₀ = 1. Vérification de l'unité : Ω × F = (V/A) × (A·s/V) = s.
+
+**Mettre une équation sous forme canonique.** Une équation du premier ordre ne se présente pas toujours sous la forme (28). On divise toute l'équation par le coefficient de s, pour obtenir « + s » seul, puis on lit τ devant ds/dt et T₀ devant e.
+
+*Exemple résolu :* un petit moteur vérifie $0{,}02 \dfrac{d\Omega}{dt} + 0{,}5\, \Omega = 6 \cdot u$, où u est la tension appliquée (en V) et Ω la vitesse (en rad/s). En divisant par 0,5 : $0{,}04 \dfrac{d\Omega}{dt} + \Omega = 12 \cdot u$. Donc τ = 0,04 s = 40 ms et T₀ = 12 (rad/s)/V. Sous 5 V, la vitesse finale vaut 12 × 5 = 60 rad/s, atteinte à 5 % près après 3τ = 120 ms.
+
+**Le sens de T₀ : la valeur finale.** Une fois le régime établi, s ne varie plus : ds/dt = 0 et l'équation (28) se réduit à s = T₀ · e. Pour une entrée constante E :
+
+<a id="eq-28b"></a>
+
+$$S_\infty = T_0 \cdot E \tag{28b}$$
+
+T₀ est donc le rapport sortie/entrée **en régime établi**, d'où son nom d'amplification **statique**. Son unité est celle de la sortie divisée par celle de l'entrée : °C/W pour un système thermique, (rad/s)/V pour un moteur ; il est sans unité si l'entrée et la sortie sont deux tensions.
+
+**Le sens de τ : la lenteur.** Plus τ est grand, plus la sortie met de temps à rejoindre sa valeur finale (3τ à 5 % près, §4.6). τ grandit avec la taille du réservoir d'énergie (C, J, $C_{TH}$) : un gros condensateur, une hélice lourde ou un dissipateur massif mettent plus longtemps à « se remplir ».
+
+**τ fixe aussi la fréquence de coupure.** Un système du premier ordre est un **passe-bas** : il suit les variations lentes de son entrée, mais pas les variations trop rapides. La frontière entre les deux est sa fréquence de coupure (§5.3) :
+
+<a id="eq-28c"></a>
+
+$$f_c = \dfrac{1}{2\pi\tau} \tag{28c}$$
+
+Le même τ règle donc à la fois la rapidité de la réponse à un échelon et la fréquence de coupure : un filtre plus efficace contre le bruit (τ plus grand) est forcément plus lent à suivre les variations utiles.
+
+*Exemple résolu : un filtre anti-bruit vu dans le temps et en fréquence.* Le signal d'un capteur de température traverse un filtre RC (R = 10 kΩ, C = 1,0 µF) avant d'arriver au convertisseur d'un microcontrôleur.
+
+- Constante de temps : τ = RC = 10×10³ × 1,0×10⁻⁶ = 1,0×10⁻² s = 10 ms.
+- **Dans le temps** : quand la température change brusquement, la tension filtrée suit avec un temps de réponse $t_{R5\%}$ = 3τ = 30 ms. Ce retard est négligeable pour une température, qui varie en quelques secondes au plus vite.
+- **En fréquence** : $f_c$ = 1/(2π × 0,010) ≈ 16 Hz. Un parasite à 50 Hz rayonné par le secteur est au-dessus de la fréquence de coupure : il est atténué (divisé par environ 3, calcul au §5.3).
 
 <a id="sec-4-4-les-systemes-du-second-ordre"></a>
 
@@ -1905,13 +2126,80 @@ Le comportement du système dépend directement de la valeur de m (voir §4.6).
 
 > → **Application concrète :** **Le bras d'un disque dur et les têtes de lecture.** Le positionnement de la tête de lecture d'un disque dur mécanique est un système du second ordre : elle doit se déplacer très vite vers la bonne piste sans osciller autour (sinon la lecture échoue). Le compromis entre rapidité et absence d'oscillation (choix de l'amortissement m) est exactement le problème traité ici, et il conditionne les temps d'accès du disque.
 
+#### Comprendre et identifier un second ordre
+
+**L'image de la suspension.** La suspension d'une voiture est un second ordre : la caisse (masse, énergie cinétique) repose sur un ressort (énergie élastique), et l'amortisseur dissipe l'énergie par frottement. Après une bosse :
+
+- avec des amortisseurs en bon état, la caisse revient à sa position après au plus un léger rebond : m est assez grand pour limiter le dépassement ;
+- avec des amortisseurs usés, elle rebondit plusieurs fois : m est faible, la réponse est pseudo-périodique ;
+- avec des amortisseurs beaucoup trop durs, elle revient lentement, sans rebond : m > 1, la réponse est apériodique.
+
+ω₀ est la pulsation à laquelle le système oscillerait si rien ne dissipait l'énergie (m = 0) : f₀ = ω₀/2π est sa fréquence « naturelle ». m compare la dissipation (amortisseur, résistance, frottement) à l'échange d'énergie entre les deux réservoirs.
+
+**Méthode d'identification.**
+
+1. Mettre l'équation sous forme canonique : diviser par le coefficient de s pour obtenir « + s » seul.
+2. Identifier terme à terme avec (29) : le coefficient de d²s/dt² vaut 1/ω₀², celui de ds/dt vaut 2m/ω₀, celui de e vaut T₀.
+3. Calculer **d'abord ω₀**, **puis m**, puisque m se déduit de 2m/ω₀.
+
+*Exemple résolu :* un système vérifie $4{,}0 \times 10^{-6}\, \dfrac{d^2 s}{dt^2} + 1{,}0 \times 10^{-3}\, \dfrac{ds}{dt} + s = 0{,}5\, e$.
+
+- T₀ = 0,5.
+- 1/ω₀² = 4,0×10⁻⁶, donc ω₀ = 1/√(4,0×10⁻⁶) = 500 rad/s, soit f₀ = 500/2π ≈ 80 Hz.
+- 2m/ω₀ = 1,0×10⁻³, donc m = 1,0×10⁻³ × 500 / 2 = 0,25.
+- m < 1 : la réponse à un échelon est pseudo-périodique et dépasse nettement sa valeur finale (d'environ 44 %, §4.6).
+
+**Le circuit RLC série.** Pour la tension aux bornes du condensateur, la même démarche qu'au §4.3 (loi des mailles, avec en plus la tension de la bobine $u_L$ = L di/dt) donne $LC \dfrac{d^2 u_C}{dt^2} + RC \dfrac{du_C}{dt} + u_C = u_E$. L'identification donne 1/ω₀² = LC et 2m/ω₀ = RC, d'où :
+
+<a id="eq-29a"></a>
+
+$$\omega_0 = \dfrac{1}{\sqrt{LC}} \qquad m = \dfrac{R}{2}\sqrt{\dfrac{C}{L}} \tag{29a}$$
+
+On retrouve la pulsation de résonance du circuit RLC (§1.2). La résistance est le seul élément qui dissipe : plus R est grande, plus m est grand et plus la réponse est amortie.
+
+*Exemple :* avec L = 1,0 mH, C = 10 µF et R = 5,0 Ω, ω₀ = 1/√(1,0×10⁻³ × 10×10⁻⁶) = 10 000 rad/s et m = (5,0/2) × √(10×10⁻⁶ / 1,0×10⁻³) = 2,5 × 0,10 = 0,25 : la tension du condensateur oscille nettement. Pour obtenir m = 0,7, il faut R = 2m √(L/C) = 1,4 × 10 = 14 Ω.
+
 <a id="sec-4-5-de-l-equation-differentielle-a-la-transmittance-fonction"></a>
 
-### 4.5 De l'équation différentielle à la transmittance (fonction de transfert)
+### 4.5 De l'équation différentielle à la transmittance (fonction de transfert) `Bonus`
 
 En notation complexe, la dérivation par rapport au temps correspond à une simple multiplication par jω (et une dérivée seconde à une multiplication par (jω)²). Cette propriété permet de passer directement de l'équation différentielle à la **transmittance isochrone** T(jω) = S/E du système, sans avoir à résoudre l'équation différentielle elle-même : c'est l'outil central pour étudier un système linéaire en régime sinusoïdal (développé en détail au Chapitre 5, §5.3).
 
 > → **Application concrète :** **La simulation avant fabrication.** Les logiciels de simulation de circuits (LTspice, Falstad) et de systèmes automatisés calculent la transmittance d'un système pour prédire sa réponse en fréquence avant tout câblage réel. Un ingénieur qui conçoit un filtre pour une carte réseau ou un régulateur de tension d'alimentation valide ainsi son montage par le calcul avant de commander les composants.
+
+#### Écrire une transmittance pas à pas
+
+En régime sinusoïdal de pulsation ω, chaque grandeur est représentée par un nombre complexe (§1.2), et chaque dérivation devient une multiplication par jω :
+
+| Dans l'équation différentielle | Dans l'équation complexe |
+|---|---|
+| $s$ | $\underline{S}$ |
+| $\dfrac{ds}{dt}$ | $j\omega\, \underline{S}$ |
+| $\dfrac{d^2 s}{dt^2}$ | $(j\omega)^2\, \underline{S} = -\omega^2\, \underline{S}$ |
+
+**Premier ordre.** On part de τ (ds/dt) + s = T₀ · e :
+
+1. on remplace la dérivée : $\tau\, j\omega\, \underline{S} + \underline{S} = T_0\, \underline{E}$ ;
+2. on factorise $\underline{S}$ : $\underline{S}\,(1 + j\omega\tau) = T_0\, \underline{E}$ ;
+3. on forme le rapport sortie/entrée :
+
+<a id="eq-29b"></a>
+
+$$\underline{T}(j\omega) = \dfrac{\underline{S}}{\underline{E}} = \dfrac{T_0}{1 + j\omega\tau} \tag{29b}$$
+
+**Second ordre.** La même démarche appliquée à l'équation (29) donne :
+
+<a id="eq-29c"></a>
+
+$$\underline{T}(j\omega) = \dfrac{T_0}{1 + 2mj\dfrac{\omega}{\omega_0} + \left(j\dfrac{\omega}{\omega_0}\right)^2} \tag{29c}$$
+
+**Ce que la transmittance dit tout de suite.**
+
+- **ω → 0** (signal continu, variations très lentes) : $\underline{T} \to T_0$. On retrouve l'amplification statique, c'est-à-dire le régime établi de la réponse à un échelon (28b).
+- **ω très grand** (variations très rapides) : le dénominateur devient très grand et le module de $\underline{T}$ tend vers 0. Les variations rapides ne passent pas : ces deux modèles sont des **passe-bas**, et c'est pour la même raison que le front d'un échelon est arrondi en sortie (§4.7).
+- **Premier ordre, ω = 1/τ** : $\underline{T} = T_0/(1 + j)$, de module T₀/√2, soit 3 dB de moins qu'en continu : c'est la **pulsation de coupure** $\omega_c$ = 1/τ, et la fréquence de coupure vaut $f_c$ = 1/(2πτ) (§5.3).
+
+*Exemple résolu : l'atténuation du filtre anti-bruit du §4.3.* Le filtre RC (τ = 10 ms, $f_c$ ≈ 16 Hz) reçoit un parasite à 50 Hz rayonné par le secteur : ωτ = 2π × 50 × 0,010 ≈ 3,1 et |T| = 1/√(1 + 3,1²) ≈ 0,30. Le parasite est divisé par plus de 3, soit environ −10 dB.
 
 <a id="sec-4-6-reponse-temporelle-la-reponse-a-un-echelon"></a>
 
@@ -1957,7 +2245,7 @@ Le comportement dépend du coefficient d'amortissement m :
 
 <p align="center"><em>Figure 48 : Système du second ordre : les trois régimes.</em></p>
 
-- Le temps de réponse à 5 % est **minimal pour m ≈ 0,7**, et vaut alors t_R5% ≈ 3/ω₀.
+- Le temps de réponse à 5 % est **minimal pour m ≈ 0,7**, et vaut alors $t_{R5\%}$ ≈ 3/ω₀.
 
 <p align="center">
 <img src="figures/cours/figure_50_abaque_temps_de_reponse_a_5_depassement_en_fonction_de_m.svg" alt="Figure 50 : Abaque temps de réponse à 5 % / dépassement en fonction de m"/>
@@ -1977,13 +2265,98 @@ $$D\% = \dfrac{S_{max} - S_\infty}{S_\infty} \times 100 \tag{32}$$
 
 <p align="center"><em>Figure 49 : Dépassement et pseudo-période.</em></p>
 
-- La **pseudo-période** (durée entre deux dépassements consécutifs) vaut :
+- La **pseudo-période** (durée entre deux maxima successifs de la sortie) vaut :
 
 <a id="eq-33"></a>
 
 $$T_P = \dfrac{2\pi}{\omega_0 \sqrt{1 - m^2}} \tag{33}$$
 
+2π/ω₀ est la période des oscillations sans amortissement (m = 0). Le facteur √(1 − m²), inférieur à 1, traduit le freinage dû à l'amortissement : chaque oscillation dure un peu plus longtemps. Pour m < 0,3, $T_P$ ≈ 2π/ω₀ à 5 % près ; pour m = 0,7, $T_P$ est environ 40 % plus longue que 2π/ω₀.
+
 > → **Application concrète :** **Le réglage d'un correcteur de régulation (PID).** Les automates industriels, les drones et les imprimantes 3D utilisent des correcteurs PID dont le réglage vise précisément à obtenir une réponse à un échelon rapide, sans dépassement excessif : on cherche un amortissement proche de 0,7 pour un temps de réponse minimal. Les valeurs de dépassement et de temps de réponse à 5 % sont les critères que le technicien lit sur l'oscilloscope ou le logiciel de supervision pour valider son réglage.
+
+#### Premier ordre : comprendre la courbe et l'exploiter
+
+**Pourquoi cette forme de courbe ?** Pour une entrée constante, T₀ · E = S∞ (28b) et l'équation (28) peut s'écrire :
+
+<a id="eq-33a"></a>
+
+$$\dfrac{ds}{dt} = \dfrac{S_\infty - s}{\tau} \tag{33a}$$
+
+La vitesse de variation est proportionnelle à **la distance qui reste à parcourir** jusqu'à la valeur finale. Au départ, la sortie est loin de S∞ : elle varie vite. Plus elle s'en approche, plus elle ralentit, si bien qu'elle n'atteint S∞ qu'au bout d'un temps infini : c'est pourquoi on définit un temps de réponse « à 5 % ». À t = 0, la pente vaut (S∞ − S₀)/τ : en gardant cette vitesse, la sortie atteindrait S∞ au bout d'une durée τ exactement. C'est la propriété de la tangente à l'origine (Figure 47).
+
+**Les valeurs à connaître.** La fraction de la variation totale déjà effectuée à l'instant t vaut :
+
+<a id="eq-33b"></a>
+
+$$\dfrac{s(t) - S_0}{S_\infty - S_0} = 1 - e^{-t/\tau} \tag{33b}$$
+
+| Instant t | τ | 2τ | 3τ | 4τ | 5τ |
+|---|---|---|---|---|---|
+| Variation effectuée | 63 % | 86 % | 95 % | 98 % | 99,3 % |
+
+Les pourcentages portent sur la **variation** S∞ − S₀, pas sur la valeur finale : une sortie qui passe de 20 °C à 80 °C vaut 20 + 0,63 × 60 ≈ 58 °C à t = τ, et non 0,63 × 80 = 50 °C.
+
+**Méthode : exploiter une réponse du premier ordre enregistrée.**
+
+1. Vérifier qu'il s'agit d'un premier ordre : pente non nulle au départ, aucun dépassement.
+2. Lire S₀ (avant l'échelon) et S∞ (valeur finale), et noter la hauteur ΔE de l'échelon d'entrée.
+3. Calculer l'amplification statique : T₀ = (S∞ − S₀)/ΔE (28b).
+4. Calculer le niveau à 63 %, S₀ + 0,63 × (S∞ − S₀), et lire l'instant où la courbe l'atteint : c'est τ. Cette lecture est plus précise que le tracé de la tangente, difficile à placer sur une courbe bruitée.
+5. En déduire le temps de réponse $t_{R5\%}$ = 3τ (31), et vérifier sur la courbe qu'à cet instant la sortie a effectué 95 % de sa variation.
+
+**Calculer l'instant où un seuil est franchi.** En isolant t dans l'équation (30), on obtient l'instant où la sortie atteint une valeur s donnée (ln : logarithme népérien, touche « ln » de la calculatrice) :
+
+<a id="eq-33c"></a>
+
+$$t = \tau \ln\!\left(\dfrac{S_\infty - S_0}{S_\infty - s}\right) \tag{33c}$$
+
+*Exemple résolu : la sonde plongée dans l'eau chaude (Figure 96).* Une sonde de température, à 20 °C dans l'air, est plongée à t = 0 dans de l'eau à 80 °C. Elle se comporte comme un premier ordre de constante de temps τ = 4,0 s.
+
+- À t = τ = 4,0 s, elle indique 20 + 0,63 × (80 − 20) ≈ 58 °C.
+- Temps de réponse : $t_{R5\%}$ = 3τ = 12 s ; elle indique alors 20 + 0,95 × 60 = 77 °C.
+- Elle indique 75 °C à l'instant t = 4,0 × ln(60/5) = 4,0 × ln 12 ≈ 9,9 s (33c).
+- Lue au bout de 5 s seulement, elle indiquerait $20 + (1 - e^{-5/4}) \times 60 \approx 63$ °C, soit 17 °C de moins que la température de l'eau. Une mesure lue trop tôt est fausse, même avec un capteur parfaitement étalonné : il faut attendre au moins 3τ (5τ pour une erreur inférieure à 1 %).
+
+<p align="center">
+<img src="figures/cours/figure_96_reponse_d_une_sonde_de_temperature.svg" alt="Figure 96 : Réponse d'une sonde de température plongée dans l'eau chaude"/>
+</p>
+
+<p align="center"><em>Figure 96 : Réponse d'une sonde de température plongée à t = 0 dans de l'eau à 80 °C (τ = 4,0 s) : lecture de τ à 63 % de la variation, seuil de 75 °C et temps de réponse à 5 %.</em></p>
+
+> → **Application concrète :** **Le temps de réponse d'une sonde sur sa fiche technique.** Les fiches techniques des sondes de température indiquent un temps de réponse, souvent t₅₀ ou t₉₀ : la durée pour effectuer 50 % ou 90 % de la variation, mesurée dans l'eau ou dans l'air en mouvement. Pour un premier ordre, l'équation (33c) donne t₉₀ = τ ln 10 ≈ 2,3 τ. Échantillonner plus vite ne rend pas la mesure plus rapide : c'est la sonde qui impose son temps de réponse.
+
+#### Second ordre : exploiter un relevé
+
+**Le dépassement ne dépend que de m.** Pour un second ordre pseudo-périodique (m < 1), le dépassement relatif est fixé par le seul coefficient d'amortissement. Les valeurs à connaître sont dans ce tableau (la formule qui relie D% à m est donnée dans « Pour aller plus loin », en fin de chapitre) :
+
+| m | 0,1 | 0,2 | 0,3 | 0,4 | 0,5 | 0,6 | 0,7 | 0,8 | 1 |
+|---|---|---|---|---|---|---|---|---|---|
+| D% | 73 % | 53 % | 37 % | 25 % | 16 % | 9,5 % | 4,6 % | 1,5 % | 0 % |
+
+C'est ce que traduit l'abaque de la Figure 50 : on mesure D% sur la courbe et on en déduit m, sans calcul. Si la sortie ne part pas de 0, le dépassement se rapporte à la **variation** : D% = ($S_{max}$ − S∞)/(S∞ − S₀) × 100.
+
+**Méthode : exploiter une réponse du second ordre enregistrée.**
+
+1. Identifier le régime : un dépassement suivi d'oscillations amorties indique un second ordre pseudo-périodique (m < 1) ; une tangente horizontale au départ sans dépassement, un second ordre apériodique (m ≥ 1).
+2. Lire S₀, S∞ et $S_{max}$, puis calculer D% (32).
+3. En déduire m avec le tableau ci-dessus ou l'abaque (Figure 50).
+4. Mesurer la pseudo-période $T_P$ entre deux maxima successifs ; mesurer plusieurs pseudo-périodes et diviser améliore la précision.
+5. Calculer ω₀ en isolant ω₀ dans (33) : ω₀ = 2π / ($T_P$ √(1 − m²)).
+6. Calculer T₀ = (S∞ − S₀)/ΔE, comme pour le premier ordre.
+
+*Exemple résolu : le pointage d'une antenne motorisée (Figure 97).* Une antenne directive de liaison point à point est orientée par un moteur asservi en position. On lui demande de pivoter de 0° à 90° et on enregistre son angle.
+
+- Lecture : S₀ = 0°, S∞ = 90°, $S_{max}$ ≈ 105°, atteint à t ≈ 0,10 s ; le maximum suivant arrive à t ≈ 0,30 s.
+- D% = (105 − 90)/90 × 100 ≈ 17 % : d'après le tableau, m ≈ 0,5.
+- $T_P$ = 0,30 − 0,10 = 0,20 s, donc ω₀ = 2π / (0,20 × √(1 − 0,5²)) = 2π / (0,20 × 0,87) ≈ 36 rad/s.
+- Verdict : l'antenne dépasse sa position de 15° avant de se stabiliser. Pour viser m ≈ 0,7 (dépassement d'environ 5 %, soit 4° seulement), on réduit le gain du correcteur : l'antenne pivote un peu moins vivement, mais s'arrête presque sans dépasser.
+
+<p align="center">
+<img src="figures/cours/figure_97_reponse_d_une_antenne_motorisee.svg" alt="Figure 97 : Réponse d'une antenne motorisée à une consigne de 90°"/>
+</p>
+
+<p align="center"><em>Figure 97 : Réponse d'une antenne motorisée à une consigne de 90° : lecture du dépassement et de la pseudo-période.</em></p>
 
 <a id="sec-4-7-identifier-la-nature-d-un-systeme-a-partir-de-sa-reponse"></a>
 
@@ -2004,11 +2377,47 @@ Un échelon contient à la fois un **front** (variation rapide = hautes fréquen
 
 > → **Application concrète :** **Le diagnostic rapide d'un montage ou d'une liaison.** Envoyer un échelon (ou un créneau) à l'entrée d'un système inconnu et observer sa sortie est la méthode la plus rapide pour l'identifier : un câble réseau qui arrondit les fronts se comporte comme un passe-bas, un couplage par condensateur qui supprime la composante continue comme un passe-haut. Un technicien utilise ce test pour vérifier qu'une liaison peut transmettre le débit voulu sans déformer les bits.
 
+#### Premier ou second ordre ? Grille de lecture d'une réponse indicielle
+
+| Ce qu'on observe | Premier ordre | Second ordre, m < 1 | Second ordre, m ≥ 1 |
+|---|---|---|---|
+| Départ de la courbe | Pente non nulle | Tangente horizontale | Tangente horizontale |
+| Dépassement | Jamais | Oui, fixé par m (tableau du §4.6, Figure 50) | Non |
+| Oscillations | Non | Oui, amorties | Non |
+| Ce qu'on lit sur la courbe | S₀, S∞, τ (à 63 %) | S₀, S∞, $S_{max}$, $T_P$ | S₀, S∞, $t_{R5\%}$ |
+| Ce qu'on en déduit | T₀, τ, $t_{R5\%}$ = 3τ | T₀, m, ω₀ | T₀ (m et ω₀ avec un logiciel ou un abaque) |
+
 ### Erreurs fréquentes des étudiants
 
 - Croire que la tangente à l'origine d'une réponse indicielle du 1ᵉʳ ordre est horizontale : c'est au contraire une pente non nulle, propriété qui permet justement de reconnaître un système du 1ᵉʳ ordre.
 - Confondre "temps de réponse minimal" et "pas de dépassement" : le temps de réponse à 5 % est minimal pour m ≈ 0,7, ce qui correspond justement à un léger dépassement, pas à son absence.
 - Oublier que l'analogie électrique-mécanique-thermique ne change que le nom des grandeurs (τ, T₀) : les méthodes de résolution restent identiques.
+- Inverser le calcul de l'écart : ε = consigne − mesure, dans cet ordre ; c'est le signe de ε qui indique dans quel sens corriger.
+- Croire qu'un système qui possède un capteur est forcément en boucle fermée : le capteur doit mesurer la grandeur sur laquelle agit l'actionneur.
+- Croire qu'un correcteur proportionnel amène exactement la sortie à la consigne : il reste une erreur statique $\varepsilon_s$ = C/(1 + G·K) (27g), que seule une action intégrale annule.
+- Prendre 63 % de la valeur finale au lieu de 63 % de la variation : quand la sortie part de S₀ ≠ 0, le niveau à lire est S₀ + 0,63 × (S∞ − S₀).
+- Calculer m avant ω₀ lors d'une identification : m se déduit de 2m/ω₀, il faut donc connaître ω₀ d'abord.
+- Lire une mesure avant que le capteur ait fini de réagir : il faut attendre au moins 3τ.
+
+### Pour aller plus loin `Bonus`
+
+Cette partie s'adresse aux étudiants qui visent une école d'ingénieurs. Elle n'est pas évaluée.
+
+**D'où vient la pseudo-période.** Pour m < 1, l'écart entre la sortie d'un second ordre et sa valeur finale est une sinusoïde dont l'amplitude décroît comme $e^{-m\omega_0 t}$. La pulsation de cette sinusoïde, la **pseudo-pulsation** $\omega_P$, et le taux de décroissance $m\omega_0$ vérifient :
+
+$$\omega_0^2 = (m\omega_0)^2 + \omega_P^2 \qquad \text{d'où} \qquad \omega_P = \omega_0\sqrt{1 - m^2}$$
+
+C'est un triangle rectangle d'hypoténuse ω₀ : plus le côté « amortissement » $m\omega_0$ est grand, plus le côté « oscillation » $\omega_P$ est petit. $T_P = 2\pi/\omega_P$ redonne l'équation (33). Pour m = 1, le côté « oscillation » est nul : la sortie n'oscille plus, c'est le régime critique.
+
+**La formule du dépassement.** Le premier maximum est atteint au bout d'une demi-pseudo-période, à t = $T_P$/2 = π/$\omega_P$. L'enveloppe $e^{-m\omega_0 t}$ y vaut $e^{-m\omega_0 \pi / \omega_P}$, ce qui donne le dépassement relatif :
+
+<a id="eq-33d"></a>
+
+$$D\% = 100 \times \exp\!\left(\dfrac{-\pi m}{\sqrt{1 - m^2}}\right) \tag{33d}$$
+
+*Exemple :* pour m = 0,5, πm/√(1 − m²) = 1,571/0,866 ≈ 1,81 et D% = 100 × $e^{-1{,}81}$ ≈ 16 %. On retrouve la valeur du tableau du §4.6 : ce tableau et l'abaque de la Figure 50 sont calculés avec cette formule.
+
+**La transmittance.** La notation complexe permet de passer directement de l'équation différentielle à la transmittance du système, sans la résoudre : c'est l'objet du §4.5, repris au chapitre 5.
 
 ---
 
@@ -2799,12 +3208,23 @@ Toutes les formules numérotées du recueil, dans l'ordre d'apparition. Le numé
 | [(27d)](#eq-27d) | $RL_{(dB)} = -10 \log_{10}\!\left(\dfrac{P_{\text{réfl}}}{P_{\text{inc}}}\right) = -20 \log_{10}\vert\rho\vert$ | Pertes de retour | 3.12 Taux d'ondes stationnaires (TOS) et atténuation linéique |
 | [(27e)](#eq-27e) | $A_{(dB)} = 20 \log_{10}\!\left(\dfrac{U_E}{U_S}\right) = 10 \log_{10}\!\left(\dfrac{P_E}{P_S}\right)$ | Atténuation totale d'un câble | 3.12 Taux d'ondes stationnaires (TOS) et atténuation linéique |
 | [(27f)](#eq-27f) | $A_{(dB)} = A_l \times l$ | Perte d'un tronçon de câble | 3.12 Taux d'ondes stationnaires (TOS) et atténuation linéique |
+| [(27g)](#eq-27g) | $\varepsilon_s = \dfrac{C}{1 + G \cdot K}$ | Erreur statique avec un correcteur proportionnel | 4.1 Boucle ouverte, boucle fermée : vocabulaire et principes |
 | [(28)](#eq-28) | $\tau \dfrac{ds}{dt} + s = T_0 \cdot e$ | 4.3 Les systèmes du premier ordre | 4.3 Les systèmes du premier ordre |
+| [(28a)](#eq-28a) | $i = C \dfrac{du_C}{dt}$ | Relation du condensateur | 4.3 Les systèmes du premier ordre |
+| [(28b)](#eq-28b) | $S_\infty = T_0 \cdot E$ | Valeur finale d'un premier ordre | 4.3 Les systèmes du premier ordre |
+| [(28c)](#eq-28c) | $f_c = \dfrac{1}{2\pi\tau}$ | Fréquence de coupure d'un premier ordre | 4.3 Les systèmes du premier ordre |
 | [(29)](#eq-29) | $\dfrac{1}{\omega_0^2} \dfrac{d^2 s}{dt^2} + \dfrac{2m}{\omega_0} \dfrac{ds}{dt} + s = T_0 \cdot e$ | 4.4 Les systèmes du second ordre | 4.4 Les systèmes du second ordre |
+| [(29a)](#eq-29a) | $\omega_0 = \dfrac{1}{\sqrt{LC}} \qquad m = \dfrac{R}{2}\sqrt{\dfrac{C}{L}}$ | Pulsation propre et amortissement d'un circuit RLC série | 4.4 Les systèmes du second ordre |
+| [(29b)](#eq-29b) | $\underline{T}(j\omega) = \dfrac{T_0}{1 + j\omega\tau}$ | Transmittance d'un premier ordre | 4.5 De l'équation différentielle à la transmittance (fonction de transfert) |
+| [(29c)](#eq-29c) | $\underline{T}(j\omega) = \dfrac{T_0}{1 + 2mj\dfrac{\omega}{\omega_0} + \left(j\dfrac{\omega}{\omega_0}\right)^2}$ | Transmittance d'un second ordre | 4.5 De l'équation différentielle à la transmittance (fonction de transfert) |
 | [(30)](#eq-30) | $s(t) = S_\infty + (S_0 - S_\infty) \, e^{-t/\tau}$ | Système du premier ordre | 4.6 Réponse temporelle : la réponse à un échelon |
 | [(31)](#eq-31) | $t_{R5\%} = 3\tau$ | Système du premier ordre | 4.6 Réponse temporelle : la réponse à un échelon |
 | [(32)](#eq-32) | $D\% = \dfrac{S_{max} - S_\infty}{S_\infty} \times 100$ | Système du second ordre | 4.6 Réponse temporelle : la réponse à un échelon |
 | [(33)](#eq-33) | $T_P = \dfrac{2\pi}{\omega_0 \sqrt{1 - m^2}}$ | Système du second ordre | 4.6 Réponse temporelle : la réponse à un échelon |
+| [(33a)](#eq-33a) | $\dfrac{ds}{dt} = \dfrac{S_\infty - s}{\tau}$ | Premier ordre : vitesse proportionnelle à l'écart restant | 4.6 Réponse temporelle : la réponse à un échelon |
+| [(33b)](#eq-33b) | $\dfrac{s(t) - S_0}{S_\infty - S_0} = 1 - e^{-t/\tau}$ | Fraction de la variation effectuée (premier ordre) | 4.6 Réponse temporelle : la réponse à un échelon |
+| [(33c)](#eq-33c) | $t = \tau \ln\!\left(\dfrac{S_\infty - S_0}{S_\infty - s}\right)$ | Instant de franchissement d'un seuil (premier ordre) | 4.6 Réponse temporelle : la réponse à un échelon |
+| [(33d)](#eq-33d) | $D\% = 100 \times \exp\!\left(\dfrac{-\pi m}{\sqrt{1 - m^2}}\right)$ | Dépassement en fonction de m (second ordre) | Chapitre 4 : Pour aller plus loin |
 | [(34)](#eq-34) | $p(t) = u(t) \cdot i(t)$ | Puissance d'un signal | 5.1 Analyse temporelle des signaux |
 | [(35)](#eq-35) | $P = \langle p(t) \rangle$ | Puissance d'un signal | 5.1 Analyse temporelle des signaux |
 | [(36)](#eq-36) | $u(t) = U_{moy} + A_1 \sin(\omega t + \varphi_1) + A_2 \sin(2\omega t + \varphi_2) + A_3 \sin(3\omega t + \varphi_3) + \dots$ | Théorème de Fourier | 5.2 Analyse fréquentielle des signaux |
@@ -2868,7 +3288,11 @@ Définitions courtes des termes techniques utilisés dans ce recueil, par ordre 
 
 **Constante de temps (τ)** : durée caractéristique d'un système du premier ordre ; le régime permanent est atteint à 5 % près après 3τ. (Ch. 4)
 
+**Contre-réaction (rétroaction négative)** : retour de la mesure de la sortie vers le comparateur, où elle est retranchée de la consigne, de sorte que la correction s'oppose toujours à l'écart. Une rétroaction positive, au contraire, amplifie l'écart (effet Larsen). (Ch. 4)
+
 **Correcteur** : élément d'un système asservi qui calcule la commande à partir de l'écart consigne − mesure. (Ch. 4)
+
+**Correcteur tout ou rien, proportionnel, intégral** : trois façons de calculer la commande à partir de l'écart : deux valeurs seulement (marche ou arrêt) ; commande proportionnelle à l'écart (u = K × ε) ; commande qui évolue tant que l'écart n'est pas nul, ce qui annule l'erreur statique. (Ch. 4)
 
 **Décibel (dB)** : unité logarithmique exprimant un rapport de puissances (10 log) ou de tensions (20 log). Le dBm est une puissance absolue référencée à 1 mW. (Ch. 1)
 
@@ -2898,6 +3322,8 @@ Définitions courtes des termes techniques utilisés dans ce recueil, par ordre 
 
 **Erreur aléatoire / erreur systématique** : fluctuation imprévisible d'une mesure à l'autre / biais reproductible dû à l'appareil ou à la méthode. (Ch. 2)
 
+**Erreur statique** : écart qui subsiste entre la consigne et la sortie d'une boucle fermée une fois le régime établi ; non nulle avec un correcteur proportionnel, annulée par une action intégrale. (Ch. 4)
+
 **Fidélité** : capacité d'un instrument à donner des valeurs proches les unes des autres lors de mesures répétées. (Ch. 2)
 
 **Fibre optique** : guide de lumière constitué d'un cœur et d'une gaine d'indices différents, utilisé pour les transmissions à haut débit. (Ch. 6)
@@ -2916,6 +3342,8 @@ Définitions courtes des termes techniques utilisés dans ce recueil, par ordre 
 
 **Harmonique** : composante sinusoïdale d'un signal périodique dont la fréquence est un multiple entier du fondamental. (Ch. 5)
 
+**Hystérésis** : fonctionnement à deux seuils (l'un pour la mise en marche, l'autre pour l'arrêt) d'un correcteur tout ou rien, qui évite des commutations incessantes autour de la consigne. (Ch. 4)
+
 **Impédance (Z)** : généralisation de la résistance en régime sinusoïdal, nombre complexe tenant compte de l'amplitude et du déphasage, en ohms. (Ch. 1)
 
 **Impédance caractéristique (Z_C)** : impédance propre d'une ligne de transmission, fixée par ses paramètres L et C linéiques (50 Ω, 75 Ω, 100 Ω selon les câbles). (Ch. 3)
@@ -2933,6 +3361,8 @@ Définitions courtes des termes techniques utilisés dans ce recueil, par ordre 
 **LED (DEL)** : diode électroluminescente, émettant de la lumière par recombinaison électron-trou lorsqu'elle est polarisée en direct. (Ch. 1)
 
 **Ligne de transmission** : ensemble de conducteurs transportant un signal (câble coaxial, paire torsadée) dont les effets de propagation ne sont plus négligeables. (Ch. 3)
+
+**Linéaire (système)** : système dont les effets sont proportionnels aux causes ; sa sortie est reliée à son entrée par une équation différentielle linéaire à coefficients constants. (Ch. 4)
 
 **Longueur d'onde (λ)** : distance parcourue par une onde pendant une période, λ = c/f. (Ch. 3)
 
@@ -2978,6 +3408,8 @@ Définitions courtes des termes techniques utilisés dans ce recueil, par ordre 
 
 **Résolution** : plus petite variation détectable par un instrument (analogique) ou représentable par un convertisseur (numérique, en bits). (Ch. 2, 5)
 
+**Saturation** : limite qu'une grandeur ne peut pas dépasser (commande MLI à 100 %, tension de sortie d'un AOP) ; une boucle dont l'actionneur sature ne corrige plus. (Ch. 4)
+
 **Sensibilité (d'un récepteur)** : plus petite puissance reçue, en dBm, qui permet encore de décoder les données (≈ −82 dBm en Wi-Fi, jusqu'à −137 dBm en LoRa). (Ch. 3)
 
 **Shannon (condition de)** : la fréquence d'échantillonnage doit être supérieure au double de la fréquence maximale du signal. (Ch. 5)
@@ -2987,6 +3419,8 @@ Définitions courtes des termes techniques utilisés dans ce recueil, par ordre 
 **SNR (rapport signal sur bruit)** : rapport, en dB, entre la puissance du signal utile et celle du bruit. (Ch. 2)
 
 **Spectre** : représentation d'un signal en fonction de la fréquence (spectre de raies pour un signal périodique, continu sinon). (Ch. 5)
+
+**Stabilité (d'un asservissement)** : aptitude d'une boucle fermée à se stabiliser après un changement de consigne ou une perturbation ; un système instable oscille de plus en plus ou s'emballe. (Ch. 4)
 
 **Surtension** : à la résonance d'un dipôle RLC, la tension aux bornes de L ou C peut valoir Q fois la tension d'alimentation. (Ch. 1)
 

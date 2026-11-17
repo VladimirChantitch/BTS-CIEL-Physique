@@ -2746,7 +2746,17 @@ La caméra motorisée de l'exercice 4.16 est entraînée par un moteur à couran
 **Exercice 4.3.**
 1) Consigne : 500 lux ; grandeur réglée : l'éclairement du plan de travail ; capteur : le capteur de luminosité ; comparateur et correcteur : le programme de l'ESP32 ; actionneur : le driver et le luminaire à LED ; perturbation : la lumière du jour.
 2) $E = E_{ext} + 400$ : 400 lux le soir (insuffisant), 500 lux le matin, 750 lux l'après-midi (gaspillage). La boucle ouverte ne corrige pas la perturbation.
-3) En régime établi, $\alpha = K(E_c - E)$, donc $E = E_{ext} + 8{,}0\,K\,(E_c - E)$, soit $E\,(1 + 8{,}0\,K) = E_{ext} + 8{,}0\,K\,E_c$, d'où la formule.
+3) En régime établi, le correcteur impose $\alpha = K \times (E_c - E)$, et le luminaire donne $E = E_{ext} + 8{,}0 \times \alpha$. On remplace $\alpha$ dans le modèle, puis on isole $E$ :
+
+   $$
+   \begin{aligned}
+   E &= E_{ext} + 8{,}0 \times K \times (E_c - E) \qquad \text{(on remplace } \alpha\text{)} \\
+   E &= E_{ext} + 8{,}0\,K\,E_c - 8{,}0\,K\,E \qquad \text{(on développe)} \\
+   E + 8{,}0\,K\,E &= E_{ext} + 8{,}0\,K\,E_c \qquad \text{(on ajoute } 8{,}0\,K\,E\text{)} \\
+   E \times (1 + 8{,}0\,K) &= E_{ext} + 8{,}0\,K\,E_c \qquad \text{(on met } E \text{ en facteur)} \\
+   E &= \dfrac{E_{ext} + 8{,}0\,K\,E_c}{1 + 8{,}0\,K} \qquad \text{(on divise par } 1 + 8{,}0\,K\text{)}
+   \end{aligned}
+   $$
 4) $K = 0{,}50$ : $E = \dfrac{E_{ext} + 2000}{5}$. Soir : 400 lux, $\varepsilon = 100$ lux, $\alpha = 50\ \%$ ; matin : 420 lux, $\varepsilon = 80$ lux, $\alpha = 40\ \%$ ; après-midi : 470 lux, $\varepsilon = 30$ lux, $\alpha = 15\ \%$.
 5) $K = 2{,}0$ : $E = \dfrac{E_{ext} + 8000}{17}$. Soir : 471 lux, $\varepsilon \approx 29$ lux, $\alpha \approx 59\ \%$ ; matin : 476 lux, $\varepsilon \approx 24$ lux, $\alpha \approx 47\ \%$ ; après-midi : 491 lux, $\varepsilon \approx 9$ lux, $\alpha \approx 18\ \%$. Variation entre le soir et l'après-midi : 350 lux en boucle ouverte, 70 lux avec $K = 0{,}50$, 21 lux avec $K = 2{,}0$. Plus $K$ est grand, plus l'erreur statique est faible et mieux la perturbation est compensée, mais l'erreur ne s'annule jamais avec un correcteur proportionnel (il faut un écart pour qu'il y ait une commande).
 6) La formule donne $E \approx 506$ lux, donc $\alpha = 2{,}0 \times (500 - 506) < 0$ : impossible, la commande sature à $\alpha = 0$. L'éclairement vaut alors $E = E_{ext} = 600$ lux : le luminaire est éteint et ne peut pas « retirer » de la lumière. Il faudrait un second actionneur, par exemple des stores motorisés.
