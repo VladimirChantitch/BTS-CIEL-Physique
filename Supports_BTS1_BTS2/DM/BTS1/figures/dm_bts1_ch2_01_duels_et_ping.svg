@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 560" width="700" height="560" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Figure 1 : durée t mesurée par le serveur et ping, pour chacun des 11 duels d'entraînement">
+<rect id="fond-blanc" x="0" y="0" width="700" height="560" fill="#ffffff"/>
+<!-- Panneau du haut : durée t mesurée par le serveur ; quadrillage 10 ms (fin) et 50 ms (gradué) -->
+<line x1="80.0" y1="300.0" x2="640.0" y2="300.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="292.9" x2="640.0" y2="292.9" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="285.7" x2="640.0" y2="285.7" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="278.6" x2="640.0" y2="278.6" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="271.4" x2="640.0" y2="271.4" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="264.3" x2="640.0" y2="264.3" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="257.1" x2="640.0" y2="257.1" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="250.0" x2="640.0" y2="250.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="242.9" x2="640.0" y2="242.9" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="235.7" x2="640.0" y2="235.7" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="228.6" x2="640.0" y2="228.6" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="221.4" x2="640.0" y2="221.4" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="214.3" x2="640.0" y2="214.3" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="207.1" x2="640.0" y2="207.1" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="200.0" x2="640.0" y2="200.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="192.9" x2="640.0" y2="192.9" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="185.7" x2="640.0" y2="185.7" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="178.6" x2="640.0" y2="178.6" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="171.4" x2="640.0" y2="171.4" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="164.3" x2="640.0" y2="164.3" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="157.1" x2="640.0" y2="157.1" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="150.0" x2="640.0" y2="150.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="142.9" x2="640.0" y2="142.9" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="135.7" x2="640.0" y2="135.7" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="128.6" x2="640.0" y2="128.6" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="121.4" x2="640.0" y2="121.4" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="114.3" x2="640.0" y2="114.3" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="107.1" x2="640.0" y2="107.1" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="100.0" x2="640.0" y2="100.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="92.9" x2="640.0" y2="92.9" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="85.7" x2="640.0" y2="85.7" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="78.6" x2="640.0" y2="78.6" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="71.4" x2="640.0" y2="71.4" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="64.3" x2="640.0" y2="64.3" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="57.1" x2="640.0" y2="57.1" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="50.0" x2="640.0" y2="50.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="126.7" y1="300.0" x2="126.7" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="173.3" y1="300.0" x2="173.3" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="220.0" y1="300.0" x2="220.0" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="266.7" y1="300.0" x2="266.7" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="313.3" y1="300.0" x2="313.3" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="360.0" y1="300.0" x2="360.0" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="406.7" y1="300.0" x2="406.7" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="453.3" y1="300.0" x2="453.3" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="500.0" y1="300.0" x2="500.0" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="546.7" y1="300.0" x2="546.7" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="593.3" y1="300.0" x2="593.3" y2="50.0" stroke="#eeeeee" stroke-width="0.8"/>
+<rect x="80.0" y="50.0" width="560.0" height="250.0" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="73.0" y="304.0" font-size="12" text-anchor="end" fill="#111">200</text>
+<text x="73.0" y="268.3" font-size="12" text-anchor="end" fill="#111">250</text>
+<text x="73.0" y="232.6" font-size="12" text-anchor="end" fill="#111">300</text>
+<text x="73.0" y="196.9" font-size="12" text-anchor="end" fill="#111">350</text>
+<text x="73.0" y="161.1" font-size="12" text-anchor="end" fill="#111">400</text>
+<text x="73.0" y="125.4" font-size="12" text-anchor="end" fill="#111">450</text>
+<text x="73.0" y="89.7" font-size="12" text-anchor="end" fill="#111">500</text>
+<text x="73.0" y="54.0" font-size="12" text-anchor="end" fill="#111">550</text>
+<text x="26.0" y="175.0" font-size="13" text-anchor="middle" fill="#111" transform="rotate(-90 26.0 175.0)">durée t mesurée (ms)</text>
+<!-- Points : durée t de chaque duel -->
+<circle cx="126.7" cy="230.7" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="173.3" cy="252.9" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="220.0" cy="219.3" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="266.7" cy="242.1" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="313.3" cy="208.6" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="360.0" cy="230.7" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="406.7" cy="264.3" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="453.3" cy="219.3" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="500.0" cy="242.1" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="546.7" cy="197.1" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<circle cx="593.3" cy="74.3" r="5" fill="#1f6f8b" stroke="none" stroke-width="1"/>
+<!-- Panneau du bas : ping ; quadrillage 20 ms, gradué tous les 40 ms -->
+<line x1="80.0" y1="500.0" x2="640.0" y2="500.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="490.0" x2="640.0" y2="490.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="480.0" x2="640.0" y2="480.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="470.0" x2="640.0" y2="470.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="460.0" x2="640.0" y2="460.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="450.0" x2="640.0" y2="450.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="440.0" x2="640.0" y2="440.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="430.0" x2="640.0" y2="430.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="420.0" x2="640.0" y2="420.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="410.0" x2="640.0" y2="410.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="400.0" x2="640.0" y2="400.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="390.0" x2="640.0" y2="390.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="380.0" x2="640.0" y2="380.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="80.0" y1="370.0" x2="640.0" y2="370.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="80.0" y1="360.0" x2="640.0" y2="360.0" stroke="#cccccc" stroke-width="1"/>
+<line x1="126.7" y1="500.0" x2="126.7" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="173.3" y1="500.0" x2="173.3" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="220.0" y1="500.0" x2="220.0" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="266.7" y1="500.0" x2="266.7" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="313.3" y1="500.0" x2="313.3" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="360.0" y1="500.0" x2="360.0" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="406.7" y1="500.0" x2="406.7" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="453.3" y1="500.0" x2="453.3" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="500.0" y1="500.0" x2="500.0" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="546.7" y1="500.0" x2="546.7" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<line x1="593.3" y1="500.0" x2="593.3" y2="360.0" stroke="#eeeeee" stroke-width="0.8"/>
+<rect x="80.0" y="360.0" width="560.0" height="140.0" fill="none" stroke="#111" stroke-width="1.2"/>
+<text x="73.0" y="504.0" font-size="12" text-anchor="end" fill="#111">0</text>
+<text x="73.0" y="484.0" font-size="12" text-anchor="end" fill="#111">40</text>
+<text x="73.0" y="464.0" font-size="12" text-anchor="end" fill="#111">80</text>
+<text x="73.0" y="444.0" font-size="12" text-anchor="end" fill="#111">120</text>
+<text x="73.0" y="424.0" font-size="12" text-anchor="end" fill="#111">160</text>
+<text x="73.0" y="404.0" font-size="12" text-anchor="end" fill="#111">200</text>
+<text x="73.0" y="384.0" font-size="12" text-anchor="end" fill="#111">240</text>
+<text x="73.0" y="364.0" font-size="12" text-anchor="end" fill="#111">280</text>
+<text x="26.0" y="430.0" font-size="13" text-anchor="middle" fill="#111" transform="rotate(-90 26.0 430.0)">ping (ms)</text>
+<polyline points="126.7,481.5 173.3,480.5 220.0,481.0 266.7,482.0 313.3,480.0 360.0,481.0 406.7,481.5 453.3,480.5 500.0,481.0 546.7,481.0 593.3,370.0" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/>
+<circle cx="126.7" cy="481.5" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="173.3" cy="480.5" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="220.0" cy="481.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="266.7" cy="482.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="313.3" cy="480.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="360.0" cy="481.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="406.7" cy="481.5" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="453.3" cy="480.5" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="500.0" cy="481.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="546.7" cy="481.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<circle cx="593.3" cy="370.0" r="4" fill="#2b8a3e" stroke="none" stroke-width="1"/>
+<!-- Axe commun : numéro du duel -->
+<text x="126.7" y="317.0" font-size="12" text-anchor="middle" fill="#111">1</text>
+<text x="126.7" y="517.0" font-size="12" text-anchor="middle" fill="#111">1</text>
+<text x="173.3" y="317.0" font-size="12" text-anchor="middle" fill="#111">2</text>
+<text x="173.3" y="517.0" font-size="12" text-anchor="middle" fill="#111">2</text>
+<text x="220.0" y="317.0" font-size="12" text-anchor="middle" fill="#111">3</text>
+<text x="220.0" y="517.0" font-size="12" text-anchor="middle" fill="#111">3</text>
+<text x="266.7" y="317.0" font-size="12" text-anchor="middle" fill="#111">4</text>
+<text x="266.7" y="517.0" font-size="12" text-anchor="middle" fill="#111">4</text>
+<text x="313.3" y="317.0" font-size="12" text-anchor="middle" fill="#111">5</text>
+<text x="313.3" y="517.0" font-size="12" text-anchor="middle" fill="#111">5</text>
+<text x="360.0" y="317.0" font-size="12" text-anchor="middle" fill="#111">6</text>
+<text x="360.0" y="517.0" font-size="12" text-anchor="middle" fill="#111">6</text>
+<text x="406.7" y="317.0" font-size="12" text-anchor="middle" fill="#111">7</text>
+<text x="406.7" y="517.0" font-size="12" text-anchor="middle" fill="#111">7</text>
+<text x="453.3" y="317.0" font-size="12" text-anchor="middle" fill="#111">8</text>
+<text x="453.3" y="517.0" font-size="12" text-anchor="middle" fill="#111">8</text>
+<text x="500.0" y="317.0" font-size="12" text-anchor="middle" fill="#111">9</text>
+<text x="500.0" y="517.0" font-size="12" text-anchor="middle" fill="#111">9</text>
+<text x="546.7" y="317.0" font-size="12" text-anchor="middle" fill="#111">10</text>
+<text x="546.7" y="517.0" font-size="12" text-anchor="middle" fill="#111">10</text>
+<text x="593.3" y="317.0" font-size="12" text-anchor="middle" fill="#111">11</text>
+<text x="593.3" y="517.0" font-size="12" text-anchor="middle" fill="#111">11</text>
+<text x="360.0" y="540.0" font-size="13" text-anchor="middle" fill="#111">numéro du duel</text>
+<text x="360.0" y="36.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">Durée t entre l'apparition de l'adversaire et l'arrivée du tir au serveur</text>
+<text x="360.0" y="346.0" font-size="13" text-anchor="middle" fill="#111" font-weight="bold">Ping mesuré par le jeu pendant chaque duel</text>
+</svg>
