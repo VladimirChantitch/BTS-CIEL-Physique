@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 470" width="620" height="470" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Schéma de câblage de la partie B du TP 1.0 : la broche 5V de la carte Arduino Uno alimente le pont diviseur formé de R1 et R2, deux résistances de 10 kilohms en série jusqu'à GND ; le point milieu, entre R1 et R2, est relié à l'entrée A0. La tension d'entrée Ue est prise entre 5V et GND, la tension de sortie Us aux bornes de R2.">
+  <!-- Fichier produit par Outils/figures-arduino/generer_figures_arduino.py -->
+  <rect id="fond-blanc" x="0" y="0" width="620" height="470" fill="#ffffff"/>
+
+  <!-- Fils (couleur par équipotentielle) -->
+  <g>
+    <polyline points="170,40 170,26 470,26 470,110" stroke="#d32f2f" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="200" y="20" font-size="11" fill="#d32f2f" font-weight="bold" text-anchor="middle">5V</text>
+    <polyline points="470,170 470,250" stroke="#1565c0" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="470,310 470,350" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="170,400 170,414" stroke="#222222" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <polyline points="50,190 30,190 30,444 560,444 560,230 470,230" stroke="#1565c0" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="515" y="223" font-size="11" fill="#1565c0" font-weight="bold" text-anchor="middle">A0</text>
+    <text x="250" y="437" font-size="11" fill="#1565c0" font-weight="bold" text-anchor="middle">A0 mesure la tension du point milieu</text>
+    <circle cx="470" cy="230" r="4" fill="#1565c0"/>
+  </g>
+
+  <!-- Carte Arduino Uno (Rev3) : broches grises, extrémité verte = broche utilisée -->
+  <g>
+    <rect x="70" y="60" width="200" height="320" fill="#ffffff" stroke="#000000" stroke-width="3"/>
+    <line x1="270" y1="90" x2="290" y2="90" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="94" font-size="11" fill="#444444" text-anchor="end">D0 RX</text>
+    <line x1="270" y1="110" x2="290" y2="110" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="114" font-size="11" fill="#444444" text-anchor="end">D1 TX</text>
+    <line x1="270" y1="130" x2="290" y2="130" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="134" font-size="11" fill="#444444" text-anchor="end">D2</text>
+    <line x1="270" y1="150" x2="290" y2="150" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="154" font-size="11" fill="#444444" text-anchor="end">D3 PWM</text>
+    <line x1="270" y1="170" x2="290" y2="170" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="174" font-size="11" fill="#444444" text-anchor="end">D4</text>
+    <line x1="270" y1="190" x2="290" y2="190" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="194" font-size="11" fill="#444444" text-anchor="end">D5 PWM</text>
+    <line x1="270" y1="210" x2="290" y2="210" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="214" font-size="11" fill="#444444" text-anchor="end">D6 PWM</text>
+    <line x1="270" y1="230" x2="290" y2="230" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="234" font-size="11" fill="#444444" text-anchor="end">D7</text>
+    <line x1="270" y1="250" x2="290" y2="250" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="254" font-size="11" fill="#444444" text-anchor="end">D8</text>
+    <line x1="270" y1="270" x2="290" y2="270" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="274" font-size="11" fill="#444444" text-anchor="end">D9 PWM</text>
+    <line x1="270" y1="290" x2="290" y2="290" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="294" font-size="11" fill="#444444" text-anchor="end">D10 PWM</text>
+    <line x1="270" y1="310" x2="290" y2="310" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="314" font-size="11" fill="#444444" text-anchor="end">D11 PWM</text>
+    <line x1="270" y1="330" x2="290" y2="330" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="334" font-size="11" fill="#444444" text-anchor="end">D12</text>
+    <line x1="270" y1="350" x2="290" y2="350" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="264" y="354" font-size="11" fill="#444444" text-anchor="end">D13</text>
+    <line x1="70" y1="90" x2="50" y2="90" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="94" font-size="11" fill="#444444">RESET</text>
+    <line x1="70" y1="130" x2="50" y2="130" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="134" font-size="11" fill="#444444">AREF</text>
+    <line x1="70" y1="150" x2="50" y2="150" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="154" font-size="11" fill="#444444">IOREF</text>
+    <line x1="70" y1="190" x2="50" y2="190" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="57" y1="190" x2="50" y2="190" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="76" y="194" font-size="11" fill="#444444">A0</text>
+    <line x1="70" y1="210" x2="50" y2="210" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="214" font-size="11" fill="#444444">A1</text>
+    <line x1="70" y1="230" x2="50" y2="230" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="234" font-size="11" fill="#444444">A2</text>
+    <line x1="70" y1="250" x2="50" y2="250" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="254" font-size="11" fill="#444444">A3</text>
+    <line x1="70" y1="270" x2="50" y2="270" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="274" font-size="11" fill="#444444">A4</text>
+    <line x1="70" y1="290" x2="50" y2="290" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="76" y="294" font-size="11" fill="#444444">A5</text>
+    <line x1="140" y1="60" x2="140" y2="40" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="144" y="66" font-size="11" transform="rotate(-90 144 66)" fill="#444444" text-anchor="end">3V3</text>
+    <line x1="170" y1="60" x2="170" y2="40" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="170" y1="47" x2="170" y2="40" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="174" y="66" font-size="11" transform="rotate(-90 174 66)" fill="#444444" text-anchor="end">5V</text>
+    <line x1="200" y1="60" x2="200" y2="40" stroke="#8c8c8c" stroke-width="2"/>
+    <text x="204" y="66" font-size="11" transform="rotate(-90 204 66)" fill="#444444" text-anchor="end">VIN</text>
+    <line x1="170" y1="380" x2="170" y2="400" stroke="#8c8c8c" stroke-width="2"/>
+    <line x1="170" y1="393" x2="170" y2="400" stroke="#2e9e3a" stroke-width="3.5"/>
+    <text x="170" y="372" font-size="11" fill="#444444" text-anchor="middle">GND</text>
+    <text x="170" y="214" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle">Arduino Uno</text>
+    <text x="170" y="231" font-size="13" font-weight="bold" fill="#222222" text-anchor="middle">(Rev3)</text>
+  </g>
+  <text x="490" y="84" font-size="12" fill="#7a7a7a" font-weight="bold" text-anchor="middle">Pont diviseur</text>
+  <line x1="380" y1="89" x2="600" y2="89" stroke="#bdbdbd" stroke-width="1"/>
+
+  <!-- R1 et R2 : deux résistances de 10 kΩ en série -->
+  <g>
+    <line x1="470" y1="110" x2="470" y2="122" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="470" y1="158" x2="470" y2="170" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="476,122 464,122 464,158 476,158" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="486" y="136" font-size="12" fill="#000000" font-weight="bold" text-anchor="start">R1</text>
+    <text x="486" y="150" font-size="11" fill="#333333" text-anchor="start">10 kΩ</text>
+    <line x1="470" y1="250" x2="470" y2="262" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="470" y1="298" x2="470" y2="310" stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <polygon points="476,262 464,262 464,298 476,298" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <text x="486" y="276" font-size="12" fill="#000000" font-weight="bold" text-anchor="start">R2</text>
+    <text x="486" y="290" font-size="11" fill="#333333" text-anchor="start">10 kΩ</text>
+  </g>
+
+  <!-- Tensions : Ue entre 5V et GND, Us aux bornes de R2 (flèches vers le potentiel le plus haut) -->
+  <g>
+    <line x1="400" y1="350" x2="400" y2="120" stroke="#000000" stroke-width="1.6"/>
+    <polygon points="400,112 403.6,120 396.4,120" fill="#000000"/>
+    <text x="392" y="236" font-size="13" font-weight="bold" font-style="italic" fill="#000000" text-anchor="end">U<tspan font-size="9.75" dy="3">e</tspan></text>
+    <line x1="438" y1="310" x2="438" y2="260" stroke="#000000" stroke-width="1.6"/>
+    <polygon points="438,252 441.6,260 434.4,260" fill="#000000"/>
+    <text x="432" y="286" font-size="13" font-weight="bold" font-style="italic" fill="#000000" text-anchor="end">U<tspan font-size="9.75" dy="3">s</tspan></text>
+  </g>
+
+  <!-- Masses -->
+  <g>
+    <line x1="459" y1="350" x2="481" y2="350" stroke="#000000" stroke-width="2"/>
+    <line x1="463" y1="355" x2="477" y2="355" stroke="#000000" stroke-width="2"/>
+    <line x1="467" y1="360" x2="473" y2="360" stroke="#000000" stroke-width="2"/>
+    <line x1="159" y1="414" x2="181" y2="414" stroke="#000000" stroke-width="2"/>
+    <line x1="163" y1="419" x2="177" y2="419" stroke="#000000" stroke-width="2"/>
+    <line x1="167" y1="424" x2="173" y2="424" stroke="#000000" stroke-width="2"/>
+  </g>
+</svg>

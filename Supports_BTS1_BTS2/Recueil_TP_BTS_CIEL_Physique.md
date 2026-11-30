@@ -8,6 +8,7 @@
 - [Fiche outil : prise en main de Falstad](#sec-fiche-outil-prise-en-main-de-falstad)
 - [Séance de rentrée : organisation du TP tournant](#sec-seance-de-rentree-organisation-du-tp-tournant)
 - [Chapitre 1 : Électricité et optoélectronique](#sec-chapitre-1-electricite-et-optoelectronique)
+    - [TP 1.0 : Premiers pas avec Arduino : une LED, puis un pont diviseur](#sec-tp-1-0-premiers-pas-avec-arduino-led-et-pont-diviseur)
     - [TP 1.1 : Bases de l'électricité](#sec-tp-1-1-bases-de-l-electricite)
         - [Version simulée du TP 1.1 (Falstad ou Tinkercad Circuits)](#sec-version-simulee-du-tp-1-1-falstad-ou-tinkercad-circuits)
     - [TP 1.2 : Caractéristique d'une diode](#sec-tp-1-2-caracteristique-d-une-diode)
@@ -133,6 +134,7 @@ Chaque TP porte un numéro **chapitre.rang** (TP 1.3 = troisième TP du chapitre
 
 | N° | Titre | Chapitre | Durée | Mode | Séance |
 |---|---|---|---|---|---|
+| TP 1.0 | Premiers pas avec Arduino : une LED, puis un pont diviseur (voltmètre, entrée analogique) | 1 | 2 h | Matériel (Arduino, kit Elegoo, multimètre) | Chapitre 1 |
 | TP 1.1 | Bases de l'électricité (série, parallèle, lois de Kirchhoff) | 1 | 55 min | Matériel, ou Falstad/Tinkercad | Rentrée (rotation) |
 | TP 1.2 | Caractéristique d'une diode | 1 | 55 min | **Falstad** (matériel indisponible) | Rentrée (bonus) |
 | TP 1.3 | Condensateur et bobine en régime sinusoïdal : impédance et déphasage | 1 | 55 min | Falstad | Chapitre 1 |
@@ -215,6 +217,217 @@ Cette fiche est commune à tous les TP réalisés sur le simulateur (TP 1.2 à 1
 <a id="sec-chapitre-1-electricite-et-optoelectronique"></a>
 
 ## Chapitre 1 : Électricité et optoélectronique
+
+<a id="sec-tp-1-0-premiers-pas-avec-arduino-led-et-pont-diviseur"></a>
+
+### TP 1.0 : Premiers pas avec Arduino : une LED, puis un pont diviseur `BTS1` `BTS2`
+
+> **Durée :** 2 h (partie A : 1 h ; partie B : 1 h) · **Mode :** matériel, une carte Arduino par binôme · **Cours :** Chapitre 1, §1.1 (loi d'Ohm, loi des mailles, diviseur de tension, équation 2) et §1.6 (LED) · **Prérequis :** aucun
+> **Objectif :** apprendre les bases de la carte Arduino (téléverser un programme, commander une sortie, lire une entrée analogique, afficher une valeur à l'écran) et du voltmètre (mesurer une tension aux bornes d'un dipôle). Partie A : câbler et commander une LED avec sa résistance de protection. Partie B : câbler un pont diviseur, prévoir sa tension de sortie, la mesurer au voltmètre puis avec la carte elle-même, et comparer.
+
+**Problématique :** une carte Arduino est un petit ordinateur qui pilote des composants électroniques : elle commande des sorties (une LED, un moteur) et mesure des tensions sur ses entrées. Comment la programmer, et peut-on faire confiance à ce qu'elle mesure ?
+
+- **Matériel par binôme :** 1 carte Arduino Uno R3 et son câble USB, 1 plaque d'essai, fils de câblage mâle-mâle, 1 LED rouge 5 mm, 1 résistance 220 Ω (anneaux rouge, rouge, marron), 2 résistances 10 kΩ (marron, noir, orange), 1 résistance 1 kΩ (marron, noir, rouge), 1 résistance 2 kΩ (rouge, noir, rouge), 1 multimètre et ses deux cordons, 1 ordinateur avec l'IDE Arduino (version 2).
+- **Sécurité :** alimentation par USB (5 V), aucun risque électrique pour les personnes. En revanche, le matériel peut être détruit : une LED branchée sans résistance sur une sortie grille (et la sortie de la carte peut griller aussi) ; un fil qui relie directement la ligne + à la ligne − de la plaque met le port USB en court-circuit. Modifier le câblage carte débranchée, et faire vérifier le premier montage avant de rebrancher. Dans ce TP, le multimètre sert **uniquement en voltmètre**.
+
+**Partie A : commander une LED**
+
+**Étape 0 (15 min) : préparer le poste et téléverser un premier programme**
+
+1. Ouvrir l'IDE Arduino, puis brancher la carte au port USB : la LED verte **ON** de la carte s'allume.
+2. Choisir la carte dans **Outils → Type de carte** (*Arduino Uno*) et son port dans **Outils → Port** (un port **COM** apparaît quand on branche la carte). Si aucun port n'apparaît, changer de câble : certains câbles USB ne transportent que l'alimentation, pas les données.
+3. Ouvrir l'exemple **Fichier → Exemples → 01.Basics → Blink** et le téléverser (bouton flèche →, en haut à gauche). Le message « Téléversement terminé » s'affiche en bas et la petite LED **L** de la carte clignote une fois par seconde.
+4. Lire le programme Blink. Un programme Arduino a toujours deux parties : `setup()`, exécutée **une seule fois** au démarrage de la carte, et `loop()`, répétée **sans fin** tant que la carte est alimentée. Le texte placé après `//` est un commentaire, ignoré par la carte. Chaque instruction se termine par un point-virgule. Le mémo ci-dessous rassemble les instructions utilisées dans le TP : y revenir au besoin.
+
+| Instruction | Rôle |
+|---|---|
+| `void setup() { … }` | exécutée une seule fois, au démarrage ou après un appui sur RESET |
+| `void loop() { … }` | répétée sans fin tant que la carte est alimentée |
+| `const int LED = 9;` | donne un nom à une valeur fixe : programme plus lisible, valeur modifiable en un seul endroit |
+| `int n = 0;` et `float u = 0.0;` | crée une variable entière (`int`) ou à virgule (`float`) ; en programmation, la virgule s'écrit avec un **point** |
+| `pinMode(9, OUTPUT);` | fait de la broche 9 une sortie |
+| `digitalWrite(9, HIGH);` ou `LOW` | met la sortie à 5 V ou à 0 V |
+| `delay(500);` | attend 500 ms |
+| `analogRead(A0)` | mesure la tension de l'entrée A0 : nombre de 0 (pour 0 V) à 1023 (pour 5 V) |
+| `Serial.begin(115200);` | ouvre la liaison avec l'ordinateur, à 115 200 bauds |
+| `Serial.print(x);` et `Serial.println(x);` | envoie une valeur à l'ordinateur (`println` passe ensuite à la ligne) |
+
+- ❓ *Q1. Dans Blink, repérer la ligne qui allume la LED, celle qui l'éteint et celles qui fixent la durée de chaque état. Modifier le programme pour que la LED reste allumée 2 s et éteinte 0,2 s, puis le téléverser. Pourquoi ces lignes sont-elles dans `loop()` et pas dans `setup()` ?*
+
+**Étape 1 (10 min) : calculer la résistance de protection**
+
+On branche maintenant une vraie LED sur la broche D9. Une sortie de la carte délivre 5,0 V à l'état haut ; elle ne doit pas fournir plus de 20 mA. La LED rouge a une tension de seuil $U_{LED} \approx 2{,}0$ V ; on vise un courant $I = 15$ mA.
+
+<p align="center"><img src="figures/TP/tp_1_0_schema_led.svg" width="640" alt="Schéma de câblage de la partie A du TP 1.0 : broche D9, résistance R1 de 220 ohms, LED rouge D1, masse"/></p>
+
+<p align="center"><em>Figure 1 : Schéma de câblage de la partie A : la LED D1 et sa résistance de protection R1 sur la broche D9.</em></p>
+
+- ❓ *Q2. Écrire la loi des mailles dans la maille D9 → R1 → D1 → GND. En déduire, avec la loi d'Ohm, que la résistance de protection doit valoir $R = \dfrac{U_{D9} - U_{LED}}{I}$, puis la calculer. Coup de pouce : la maille donne $U_{D9} = U_R + U_{LED}$, et la loi d'Ohm $U_R = R \times I$ ; penser à écrire $I$ en ampères (15 mA = 0,015 A).*
+- ❓ *Q3. On utilise la valeur normalisée 220 Ω. Calculer le courant réellement obtenu. La sortie de la carte est-elle utilisée sans risque ? Coup de pouce : reprendre la relation de la Q2 en isolant $I$, puis comparer le résultat aux 20 mA autorisés.*
+
+**Étape 2 (10 min) : câbler sur la plaque d'essai**
+
+Débrancher la carte. Dans une plaque d'essai, les cinq trous d'une même colonne (a à e, ou f à j) sont reliés entre eux ; les lignes rouge (+) et bleue (−) des bords sont reliées sur toute leur longueur. La patte la plus **longue** de la LED est l'**anode** (côté +) ; la cathode est du côté du méplat de la collerette.
+
+<p align="center"><img src="figures/TP/tp_1_0_plaque_led.svg" width="680" alt="Diagramme de câblage de la partie A du TP 1.0 sur plaque d'essai"/></p>
+
+<p align="center"><em>Figure 2 : Diagramme de câblage de la partie A sur la plaque d'essai.</em></p>
+
+- ❓ *Q4. Pourquoi ne faut-il pas planter les deux pattes de la LED dans la même colonne de cinq trous ? Que se passerait-il si on la branchait à l'envers ?*
+
+**Étape 3 (15 min) : allumer la LED et mesurer au voltmètre**
+
+Faire vérifier le câblage, rebrancher la carte et téléverser le programme 1, qui allume la LED en permanence :
+
+```cpp
+// TP 1.0, programme 1 : LED allumée en permanence
+const int LED = 9;          // broche de la LED
+
+void setup() {
+  pinMode(LED, OUTPUT);     // la broche 9 devient une sortie
+  digitalWrite(LED, HIGH);  // 5 V sur la broche : LED allumée
+}
+
+void loop() {
+}
+```
+
+Régler le multimètre en **voltmètre** : sélecteur sur **DCV**, calibre 20 V ; cordon rouge sur la borne **VΩ**, cordon noir sur **COM**. Les deux pointes se placent **aux bornes** du dipôle (en dérivation), sans rien débrancher (figure 3). La pointe rouge va du côté du potentiel le plus haut (côté D9) : la valeur affichée est alors positive. Les pointes de touche n'entrent pas dans les trous de la plaque : planter un fil mâle dans la colonne voulue et appuyer la pointe sur son extrémité (ou utiliser des pinces crocodiles).
+
+<p align="center"><img src="figures/TP/tp_1_0_plaque_voltmetre.svg" width="640" alt="Multimètre en voltmètre aux bornes de la LED sur la plaque d'essai"/></p>
+
+<p align="center"><em>Figure 3 : Voltmètre aux bornes de la LED : le montage n'est pas modifié.</em></p>
+
+| Grandeur | $U_{D9}$ (colonne de D9 et ligne −) | $U_R$ (aux bornes de R1) | $U_{LED}$ (aux bornes de D1) |
+|---|---|---|---|
+| Valeur mesurée | | | |
+
+- ❓ *Q5. Mesurer $U_{D9}$, $U_R$ et $U_{LED}$. Vérifier la loi des mailles : a-t-on $U_{D9} = U_R + U_{LED}$ ? Que se passe-t-il si l'on inverse les deux pointes ?*
+- ❓ *Q6. Sans ampèremètre, calculer le courant dans la LED à partir de $U_R$ et de la loi d'Ohm. Comparer avec la valeur prévue à la Q3. Coup de pouce : R1 et D1 sont en série, c'est donc le même courant qui les traverse.*
+
+**Étape 4 (10 min) : faire clignoter la LED**
+
+Le programme 2 fait clignoter la LED de la broche D9 ; les durées des deux états sont réglées par `T_HAUT` et `T_BAS`.
+
+```cpp
+// TP 1.0, programme 2 : clignotement de la LED
+const int LED = 9;          // broche de la LED
+const int T_HAUT = 1000;    // durée allumée (ms)
+const int T_BAS = 1000;     // durée éteinte (ms)
+
+void setup() {
+  pinMode(LED, OUTPUT);     // la broche 9 devient une sortie
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);  // 5 V : LED allumée
+  delay(T_HAUT);
+  digitalWrite(LED, LOW);   // 0 V : LED éteinte
+  delay(T_BAS);
+}
+```
+
+Garder le voltmètre entre la colonne de D9 et la ligne − ($U_{D9}$).
+
+- ❓ *Q7. Calculer la période $T = T_{HAUT} + T_{BAS}$ et la fréquence $f = \dfrac{1}{T}$ du clignotement (durées en secondes). Que lit-on au voltmètre pendant que la LED est allumée, puis éteinte ?*
+- ❓ *Q8. Passer `T_HAUT` et `T_BAS` à 10 ms, puis téléverser. La LED clignote-t-elle encore à l'œil ? Que lit-on maintenant au voltmètre ? Proposer une explication. Coup de pouce : un multimètre ne fait que quelques mesures par seconde et affiche une valeur moyenne ; la tension passe ici 50 fois par seconde de 0 V à 5 V.*
+
+**Partie B : un pont diviseur de tension**
+
+Une entrée analogique de la carte mesure une tension entre 0 et 5 V. Pour mesurer une tension plus grande, ou pour fournir une tension plus petite que 5 V à un composant, on utilise un **pont diviseur** : deux résistances en série qui partagent une tension. Débrancher la carte et **démonter le montage de la partie A** (LED, R1 et fils).
+
+**Étape 5 (10 min) : prévoir la tension de sortie**
+
+Le pont est alimenté par la broche 5V de la carte : la tension d'entrée $U_e$ est prise entre 5V et GND. La tension de sortie $U_s$ est prise aux bornes de R2, entre le point milieu et GND. Le point milieu est relié à l'entrée A0 : la carte pourra mesurer $U_s$ elle-même. D'après le cours (équation 2), à vide :
+
+$$U_s = U_e \times \dfrac{R_2}{R_1 + R_2}$$
+
+<p align="center"><img src="figures/TP/tp_1_0_schema_diviseur.svg" width="560" alt="Schéma de câblage de la partie B du TP 1.0 : pont diviseur R1 et R2 de 10 kilohms entre 5V et GND, point milieu relié à A0"/></p>
+
+<p align="center"><em>Figure 4 : Schéma de câblage de la partie B : R1 et R2 partagent la tension Ue ; A0 mesure la tension Us du point milieu.</em></p>
+
+- ❓ *Q9. Avec $R_1 = R_2 = 10$ kΩ et $U_e = 5{,}0$ V, calculer $U_s$. Calculer aussi le courant $I = \dfrac{U_e}{R_1 + R_2}$ qui traverse le pont. Coup de pouce : 10 kΩ = 10 000 Ω ; le courant se donne en mA.*
+- ❓ *Q10. Sans calcul : si l'on remplaçait R2 par une résistance plus grande, $U_s$ augmenterait-elle ou diminuerait-elle ? Justifier avec la formule.*
+
+**Étape 6 (15 min) : câbler le pont et mesurer au voltmètre**
+
+Câbler le pont (figure 5) : fil rouge de 5V vers la ligne +, fil noir de GND vers la ligne −, R1 et R2 en série entre les deux lignes, fil bleu de A0 vers la colonne du point milieu. Faire vérifier, puis rebrancher la carte. Aucun programme n'est nécessaire pour cette étape : la broche 5V est alimentée dès que la carte est branchée.
+
+<p align="center"><img src="figures/TP/tp_1_0_plaque_diviseur.svg" width="680" alt="Diagramme de câblage du pont diviseur du TP 1.0 sur plaque d'essai"/></p>
+
+<p align="center"><em>Figure 5 : Diagramme de câblage de la partie B : le point milieu est dans la colonne 34.</em></p>
+
+<p align="center"><img src="figures/TP/tp_1_0_plaque_diviseur_voltmetre.svg" width="640" alt="Multimètre en voltmètre aux bornes de R2 sur la plaque d'essai"/></p>
+
+<p align="center"><em>Figure 6 : Voltmètre aux bornes de R2 : il mesure Us.</em></p>
+
+| Grandeur | $U_e$ (ligne + et ligne −) | $U_{R1}$ (aux bornes de R1) | $U_s$ (aux bornes de R2) |
+|---|---|---|---|
+| Valeur calculée (Q9, avec $U_e$ mesurée) | (mesurée seulement) | | |
+| Valeur mesurée | | | |
+
+- ❓ *Q11. Mesurer $U_e$ : vaut-elle exactement 5,00 V ? Refaire le calcul de la Q9 avec la valeur mesurée de $U_e$, puis mesurer $U_{R1}$ et $U_s$. Vérifier la loi des mailles $U_e = U_{R1} + U_s$. Calculer l'écart relatif entre $U_s$ mesurée et $U_s$ calculée : $\dfrac{|U_{s,mes} - U_{s,calc}|}{U_{s,calc}}$, en %. Coup de pouce : la tension 5V vient du port USB de l'ordinateur, qui n'est pas un appareil de précision.*
+
+**Étape 7 (20 min) : la carte mesure la tension elle-même**
+
+Le programme 3 lit l'entrée A0 deux fois par seconde. `analogRead(A0)` donne un nombre $N$ de 0 (pour 0 V) à 1023 (pour la tension de référence, 5 V) ; le programme le convertit en volts : $U = N \times \dfrac{U_{REF}}{1023}$. Les résultats s'affichent dans le **Moniteur série** (**Outils → Moniteur série**, vitesse **115200 bauds** dans le menu de la fenêtre).
+
+```cpp
+// TP 1.0, programme 3 : la carte mesure la tension du point milieu
+const float U_REF = 5.0;    // tension de référence du convertisseur (V)
+
+void setup() {
+  Serial.begin(115200);     // liaison avec l'ordinateur (Moniteur série)
+}
+
+void loop() {
+  int n = analogRead(A0);          // nombre de 0 à 1023
+  float u = n * U_REF / 1023.0;    // conversion en volts
+  Serial.print("N = ");
+  Serial.print(n);
+  Serial.print("    U = ");
+  Serial.print(u, 3);              // 3 chiffres après la virgule
+  Serial.println(" V");
+  delay(500);                      // une mesure toutes les 500 ms
+}
+```
+
+| | $N$ affiché | $U$ affichée par la carte (V) | $U_s$ au voltmètre (V) | Écart (V) |
+|---|---|---|---|---|
+| `U_REF = 5.0` | | | | |
+| `U_REF` = $U_e$ mesurée (Q13) | | | | |
+
+- ❓ *Q12. Relever $N$ et $U$ et les comparer à la mesure du voltmètre. Les valeurs affichées changent-elles un peu d'une ligne à l'autre ? De combien de volts change $U$ quand $N$ augmente de 1 ? Coup de pouce : calculer $\dfrac{5{,}0}{1023}$, en mV. C'est la plus petite variation de tension que la carte peut voir.*
+- ❓ *Q13. La carte ne mesure pas une tension « dans l'absolu » : elle la compare à sa propre tension 5V, qui sert de référence. Remplacer `5.0` par la valeur de $U_e$ mesurée à la Q11 (par exemple `4.92`, avec un point), téléverser et compléter la deuxième ligne du tableau. L'écart avec le voltmètre diminue-t-il ? Expliquer pourquoi. Coup de pouce : si la référence vaut en réalité 4,92 V, la carte qui croit qu'elle vaut 5,00 V se trompe sur toutes ses conversions.*
+
+**Étape 8 (10 min) : application : fournir 3,3 V à partir de 5 V**
+
+Beaucoup de composants (capteurs, cartes ESP32, modules radio) fonctionnent en 3,3 V et ne supportent pas 5 V sur leurs entrées. Un pont diviseur permet d'abaisser un signal de 5 V à environ 3,3 V.
+
+- ❓ *Q14. On prend $R_1 = 1$ kΩ. Montrer que $R_2 = 2$ kΩ donne $U_s \approx 3{,}3$ V avec $U_e = 5{,}0$ V. Débrancher la carte, remplacer R1 et R2 par ces deux résistances (aux mêmes emplacements), rebrancher, puis relever $U_s$ au voltmètre et sur le Moniteur série. Conclure. Coup de pouce : $\dfrac{R_2}{R_1 + R_2} = \dfrac{2}{1 + 2}$.*
+
+| $R_1$ | $R_2$ | $U_s$ calculée (avec $U_e$ mesurée) | $U_s$ au voltmètre | $U_s$ affichée par la carte |
+|---|---|---|---|---|
+| 1 kΩ | 2 kΩ | | | |
+
+- ❓ *Q15 `BTS2` (pour aller plus loin). Les résistances ont une tolérance de ±5 %. On cherche l'incertitude sur le rapport $r = \dfrac{R_2}{R_1 + R_2}$ dans le cas $R_1 = R_2 = 10$ kΩ, sans dérivée, avec les règles du chapitre 2. Écrire $r = \dfrac{1}{1 + x}$ avec $x = \dfrac{R_1}{R_2}$, puis : (a) $u(R)/R = 5\ \% / \sqrt{3}$ pour chaque résistance ; (b) $x$ est un quotient : calculer $u(x)/x$ ; (c) $1 + x$ est une somme dont le 1 est exact : $u(1 + x) = u(x)$ ; (d) $r$ est l'inverse de $1 + x$ : inverser ne change pas l'incertitude relative. En déduire $u(U_s)$ en négligeant l'incertitude sur $U_e$, puis l'incertitude élargie (facteur d'élargissement $k = 2$). La mesure de la Q11 est-elle compatible avec le calcul ? Valeurs de contrôle : $u(x)/x \approx 4{,}1\ \%$ et $u(r)/r \approx 2{,}0\ \%$.*
+
+**Étape 9 (5 min) : bilan**
+
+- ❓ *Q16. Compléter le tableau, puis rédiger en deux phrases la réponse à la problématique : comment programme-t-on une carte Arduino, et à quelle condition peut-on faire confiance à la tension qu'elle mesure ?*
+
+| | LED (partie A) | Pont diviseur (partie B) |
+|---|---|---|
+| La broche utilisée est-elle une entrée ou une sortie ? | | |
+| Instruction Arduino principale | | |
+| Grandeur mesurée au voltmètre | | |
+| Loi utilisée pour prévoir la mesure | | |
+
+Le TP 1.9 étudie ce que devient le pont diviseur quand on lui branche une charge, et le TP 4.0 (BTS2) reprend le montage de la LED pour régler sa luminosité puis la réguler.
+
+- **Livrable :** schémas des deux montages, calculs des Q2, Q3 et Q9, les tableaux de mesures complétés, réponses Q1 à Q16 (Q15 pour les BTS2), une photo de chaque montage.
+
+---
 
 <a id="sec-tp-1-1-bases-de-l-electricite"></a>
 

@@ -849,6 +849,28 @@ u(R)/R = 0,7/220 ≈ 0,32 %. u(I)/I = 0,2/12,0 ≈ 1,67 %.
 u(U)/U = √(0,32² + 1,67²) % ≈ 1,70 %.
 U = R×I = 2,64 V ⇒ u(U) ≈ 0,045 V.
 
+**Cas des résistances en parallèle : passer par les conductances**
+
+La formule $R_{éq} = \dfrac{R_1 R_2}{R_1 + R_2}$ ne se traite **pas** directement avec (16) et (17) : R₁ et R₂ apparaissent à la fois au numérateur et au dénominateur, qui ne sont donc pas indépendants (le calcul direct donne un résultat faux). On passe par la **conductance** $G = \dfrac{1}{R}$ (en siemens, S). En parallèle, les conductances s'additionnent : $G_{éq} = G_1 + G_2$, ce qui est exactement la relation $\dfrac{1}{R_{éq}} = \dfrac{1}{R_1} + \dfrac{1}{R_2}$ du chapitre 1.
+
+*Démonstration en trois étapes (sans dérivée) :*
+
+1. **Inverser.** $G = \dfrac{1}{R}$ est un quotient dont le numérateur 1 est exact (incertitude nulle) : la formule (17) ne garde qu'un terme, $\dfrac{u(G)}{G} = \dfrac{u(R)}{R}$. Inverser une grandeur ne change pas son incertitude relative.
+2. **Additionner.** $G_{éq} = G_1 + G_2$ est une somme : d'après (16), $u(G_{éq}) = \sqrt{u(G_1)^2 + u(G_2)^2}$.
+3. **Revenir.** $R_{éq} = \dfrac{1}{G_{éq}}$ : on inverse à nouveau, donc $\dfrac{u(R_{éq})}{R_{éq}} = \dfrac{u(G_{éq})}{G_{éq}}$.
+
+*Exemple résolu :* R₁ = 10 kΩ et R₂ = 4,7 kΩ, tolérance ±5 %. Type B : u(R)/R = 5 %/√3 ≈ 2,89 % pour chacune.
+
+| | R | G = 1/R | u(G) = 2,89 % × G |
+|---|---|---|---|
+| R₁ | 10,0 kΩ | 100,0 µS | 2,89 µS |
+| R₂ | 4,7 kΩ | 212,8 µS | 6,14 µS |
+| **Somme** | | **312,8 µS** | √(2,89² + 6,14²) ≈ **6,79 µS** |
+
+u(G_éq)/G_éq = 6,79/312,8 ≈ 2,17 %. R_éq = 1/312,8 µS ≈ 3 197 Ω, donc u(R_éq) ≈ 2,17 % × 3 197 ≈ 69 Ω et U(R_éq) = 2 × 69 ≈ 0,14 kΩ : $R_{éq} = (3{,}20 \pm 0{,}14)\ \text{k}\Omega$ (k = 2).
+
+L'incertitude relative sur R_éq (2,17 %) est plus petite que celle de chaque résistance (2,89 %) : les deux erreurs sont indépendantes et se compensent en partie. Pour des résistances **en série**, pas de détour : $R_{éq} = R_1 + R_2$ est une somme, on applique directement (16).
+
 > **Le facteur d'élargissement k**
 >
 > L'incertitude-type $u$ est un écart-type : elle décrit la dispersion « typique » des valeurs possibles autour de la mesure. Mais l'intervalle $\bar{x} \pm u$ n'a qu'environ 68 % de chances de contenir la valeur vraie. Pour annoncer un résultat avec un niveau de confiance plus élevé, on **élargit** l'intervalle en multipliant $u$ par un facteur $k$ :
