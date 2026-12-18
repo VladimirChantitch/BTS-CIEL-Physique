@@ -12,10 +12,10 @@ BTS CIEL 1 · Physique · Chapitre 2 : mesures et incertitudes
 
 | Partie | Contenu | Points | Temps conseillé |
 |---|---|---|---|
-| A | Mesurer un réflexe humain : valeur aberrante, moyenne, écart-type, incertitude de type A | 6 | 25 min |
-| B | Ce que le serveur mesure vraiment : résolution, erreur systématique, incertitudes de type B (document en anglais) | 7 | 30 min |
-| C | Le cas Kr4ken : trop rapide ou trop régulier ? | 7 | 30 min |
-| | **Total** | **20** | **1 h 25 + relecture** |
+| A | Mesurer un réflexe humain : valeur aberrante, moyenne, écart-type, incertitude de type A | 6 | 15 min |
+| B | Ce que le serveur mesure vraiment : résolution, erreur systématique, incertitudes de type B (document en anglais) | 7 | 20 min |
+| C | Le cas Kr4ken : trop rapide ou trop régulier ? | 7 | 20 min |
+| | **Total** | **20** | **55 min + relecture** |
 | Défi | Le tricheur contre-attaque (facultatif) | +2 (bonus) | environ 20 min |
 
 ## Rappel de formules
@@ -77,17 +77,13 @@ b) la valeur du ping pendant ce duel, et sa valeur approximative pendant les aut
 
 **A2.** Calculer la durée moyenne $\bar{t}$ des duels 1 à 10.
 
-**A3.** Une **valeur aberrante** est une mesure très éloignée des autres, souvent causée par un incident pendant la mesure.
-
-a) Calculer de combien la durée du duel 11 dépasse la moyenne $\bar{t}$, puis de combien le ping du duel 11 dépasse le ping habituel (prendre 38 ms).
-
-b) Votre réflexe a-t-il été plus lent au duel 11 ? Décider s'il faut garder ce duel dans la série, et justifier en une phrase.
+**A3.** Une **valeur aberrante** est une mesure très éloignée des autres, souvent causée par un incident pendant la mesure. Calculer de combien la durée du duel 11 dépasse la moyenne $\bar{t}$, puis de combien son ping dépasse le ping habituel (prendre 38 ms). Votre réflexe a-t-il été plus lent ? Faut-il garder ce duel dans la série ? Justifier en une phrase.
 
 > **Méthode.** Pour calculer une moyenne et un écart-type à la calculatrice : passer en mode statistique (menu STAT ou Statistiques), saisir les valeurs dans une liste, puis lancer le calcul des statistiques à une variable. La calculatrice affiche la moyenne et deux écarts-types : prendre celui qui divise par $n - 1$, noté $s_x$, $S_x$ ou $s$ selon le modèle (et non $\sigma_x$ ou $\sigma$, qui divise par $n$).
 
 **A4.** À l'aide de la calculatrice, déterminer l'écart-type $s$ des durées des duels 1 à 10. Vérifier qu'on trouve $s \approx 28{,}6$ ms. Que traduit cet écart-type, en une phrase ?
 
-**A5.** Calculer l'incertitude-type de type A, $u_A$, sur la durée moyenne.
+**A5.** a) Calculer l'incertitude-type de type A, $u_A$, sur la durée moyenne.
 
 > **Méthode.** Pour écrire un résultat de mesure :
 > 1. calculer l'incertitude élargie $U = 2 \times u$ ;
@@ -97,7 +93,7 @@ b) Votre réflexe a-t-il été plus lent au duel 11 ? Décider s'il faut garder 
 >
 > *Exemple : $\bar{t} = 1\,234{,}56$ ms et $U = 37{,}2$ ms donnent $t = (1\,230 \pm 40)$ ms.*
 
-**A6.** En ne tenant compte que de la dispersion des mesures, calculer l'incertitude élargie $U$, puis écrire correctement le résultat de la mesure de $t$.
+b) En ne tenant compte que de la dispersion des mesures, calculer l'incertitude élargie $U$, puis écrire correctement le résultat de la mesure de $t$.
 
 <div style="page-break-after: always;"></div>
 
@@ -126,41 +122,31 @@ b) Votre réflexe a-t-il été plus lent au duel 11 ? Décider s'il faut garder 
 >
 > *Vocabulaire : training : entraînement ; ranked : classé ; tick rate : fréquence des ticks ; game state : état de la partie ; input : commande du joueur ; to process : traiter ; time-stamped : horodaté (repéré dans le temps) ; round-trip time : durée d'un aller-retour ; to round : arrondir ; display : affichage ; high-end : haut de gamme.*
 
-**B1.** À l'aide de la figure 2, citer dans l'ordre les quatre étapes qui composent la durée $t$. Expliquer pourquoi le ping y figure en entier, et non sa moitié. On admet alors que :
+La figure 2 montre que la durée $t$ contient un trajet aller sur le réseau, l'affichage, votre réaction et un trajet retour : l'aller et le retour font un ping complet. On admet donc que :
 
 $$t = \text{ping} + t_{aff} + t_{réac}$$
 
-**B2.** a) À l'aide du document 3, calculer la durée $\delta$ d'un tick, en ms. Vérifier sur la figure 2.
+**B1.** À l'aide du document 3, calculer la durée $\delta$ d'un tick, en ms. Vérifier sur la figure 2.
 
-b) Ranger les dix valeurs de $t$ dans l'ordre croissant. De combien diffèrent deux valeurs différentes qui se suivent ? Expliquer ce résultat à l'aide du document 3.
-
-**B3.** a) Calculer l'incertitude-type de type B due à la résolution du serveur, $u_{tick}$. Vérifier qu'on trouve environ 4,5 ms.
+**B2.** a) Calculer l'incertitude-type de type B due à la résolution du serveur, $u_{tick}$. Vérifier qu'on trouve environ 4,5 ms.
 
 b) Composer $u_A$ et $u_{tick}$ pour obtenir l'incertitude-type $u(\bar{t})$ sur la durée moyenne mesurée.
 
 > **Méthode.** Quand une grandeur est seulement connue comme « comprise entre $x_{min}$ et $x_{max}$ », on prend pour valeur sa valeur centrale $x_0 = \dfrac{x_{min} + x_{max}}{2}$ et pour demi-étendue $a = \dfrac{x_{max} - x_{min}}{2}$. Son incertitude-type vaut alors $u = \dfrac{a}{\sqrt{3}}$.
 
-**B4.** À l'aide de la méthode ci-dessus, déterminer la valeur centrale et l'incertitude-type :
+**B3.** À l'aide de la méthode ci-dessus, déterminer la valeur centrale et l'incertitude-type :
 
 a) de votre ping ;
 
 b) de votre latence d'affichage (document 3).
 
-**B5.** a) Calculer votre temps de réaction $t_{réac}$ à partir de la durée moyenne $\bar{t}$ et des valeurs centrales trouvées en B4.
+**B4.** a) Calculer votre temps de réaction $t_{réac}$ à partir de la durée moyenne $\bar{t}$ et des valeurs centrales trouvées en B3.
 
 b) Le ping et la latence d'affichage allongent **toutes** les mesures, toujours dans le même sens : c'est une **erreur systématique**. Si on oubliait de les retirer, de combien se tromperait-on sur le temps de réaction, et dans quel sens ? La mesure serait-elle juste ? fidèle ?
 
-**B6.** a) Calculer l'incertitude-type $u(t_{réac})$ en composant $u(\bar{t})$, $u(\text{ping})$ et $u(t_{aff})$ avec la formule « somme ou différence ».
+**B5.** a) Calculer l'incertitude-type $u(t_{réac})$ en composant $u(\bar{t})$, $u(\text{ping})$ et $u(t_{aff})$ avec la formule « somme ou différence ».
 
 b) Calculer l'incertitude élargie et écrire correctement le résultat. Vérifier que $U \approx 22$ ms.
-
-**B7.** Comme sur certains jeux concurrents, les joueurs réclament des serveurs à 128 ticks par seconde « pour que les mesures soient plus précises ». Cela doublerait le coût des serveurs.
-
-a) Quelle est la source d'incertitude qui pèse le plus dans $u(t_{réac})$ ?
-
-b) Calculer la nouvelle incertitude élargie sur $t_{réac}$ avec des serveurs à 128 ticks par seconde (les autres incertitudes ne changent pas).
-
-c) Pour mesurer le temps de réaction moyen d'un joueur, le passage à 128 ticks est-il justifié ? Que proposer de moins coûteux pour réduire l'incertitude ?
 
 <div style="page-break-after: always;"></div>
 
@@ -188,11 +174,7 @@ Configuration déclarée par Kr4ken : connexion par fibre optique, ping compris 
 - Dans une étude menée sur près de 1 500 adultes, les participants de 18 à 24 ans mettaient en moyenne environ 200 ms (retards du matériel retirés) pour cliquer dès qu'une cible apparaissait sur un écran.
 - Statistiques du studio, sur des milliers de joueurs : face à un adversaire qui apparaît à l'écran, le temps de réaction d'un joueur entraîné est le plus souvent compris entre 150 ms et 250 ms ; sur une série de 10 duels, l'écart-type des temps de réaction d'un humain dépasse presque toujours 15 ms, même chez les meilleurs professionnels. La fatigue, l'attention ou la position de l'adversaire font varier les réflexes d'un duel à l'autre.
 
-**C1.** Sur la figure 3 :
-
-a) relever les valeurs prises par la durée $t$ chez Kr4ken, et le nombre de duels pour chacune ;
-
-b) dire quelle série est la plus dispersée. Si l'on considérait chaque joueur comme un « appareil » qui produit des tirs, lequel serait le plus **fidèle** ?
+**C1.** Sur la figure 3, quelle série est la plus dispersée ? Si l'on considérait chaque joueur comme un « appareil » qui produit des tirs, lequel serait le plus **fidèle** ?
 
 **C2.** Calculer la durée moyenne $\bar{t}$ et l'écart-type $s$ des duels de Kr4ken. Vérifier que $s \approx 9{,}1$ ms.
 
@@ -200,19 +182,11 @@ b) dire quelle série est la plus dispersée. Si l'on considérait chaque joueur
 
 b) En suivant les mêmes étapes que dans la partie B, calculer $u_A$, puis l'incertitude-type $u(t_{réac})$. Écrire le résultat avec son incertitude élargie. Vérifier que $U \approx 12$ ms.
 
-**C4.** Critère de vitesse.
-
-a) Sur un axe gradué de 80 ms à 300 ms, représenter l'intervalle $[t_{réac} - U\ ;\ t_{réac} + U]$ de Kr4ken, le vôtre, la limite de 100 ms et la zone des joueurs entraînés (document 6).
-
-b) Peut-on affirmer que Kr4ken réagit plus vite qu'un humain ? Justifier.
+**C4.** Critère de vitesse. Calculer les bornes de l'intervalle $[t_{réac} - U\ ;\ t_{réac} + U]$ de Kr4ken, puis les comparer à la limite de 100 ms et à la zone des joueurs entraînés (document 6). Peut-on affirmer que Kr4ken réagit plus vite qu'un humain ? Justifier.
 
 **C5.** Critère de régularité. Comparer l'écart-type de Kr4ken à celui d'un humain (document 6), puis calculer combien de fois il est plus petit que le vôtre. Expliquer pourquoi un triggerbot réglé pour tirer toujours après le même délai donne une série « trop fidèle ».
 
-**C6.** Décision.
-
-a) Faut-il bannir Kr4ken ? Rédiger, en trois ou quatre phrases, la conclusion du rapport d'analyse, en citant les deux critères.
-
-b) Kr4ken conteste : « J'ai la fibre et un écran 240 Hz, c'est pour ça que je suis plus rapide que les autres ! ». Que lui répondre ?
+**C6.** Décision. Faut-il bannir Kr4ken ? Rédiger, en trois ou quatre phrases, la conclusion du rapport d'analyse, en citant les deux critères.
 
 <div style="page-break-after: always;"></div>
 
